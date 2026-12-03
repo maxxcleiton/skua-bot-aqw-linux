@@ -64,14 +64,14 @@ launch_account() {
     pid="$!"
     PIDS+=("$pid")
 
-    # Login and script compilation must finish before starting another client.
-    # This avoids concurrent login failures and ensures each Army client registers.
+    # A successful script compile alone does not prove that AQW login worked.
+    # Wait until the script reaches Army setup before starting another client.
     for _ in $(seq 1 150); do
         if ! kill -0 "$pid" 2>/dev/null; then
             echo "$account's Skua process exited during startup." >&2
             return 1
         fi
-        if grep -aFq "Compiled ArmyFarmVoidAuras.cs successfully" "$logfile"; then
+        if grep -aFq "Waiting for army ready" "$logfile"; then
             ready=1
             break
         fi
@@ -79,7 +79,7 @@ launch_account() {
     done
 
     if [[ "$ready" -ne 1 ]]; then
-        echo "$account did not finish login and script compilation within 150 seconds." >&2
+        echo "$account did not finish login and reach Army setup within 150 seconds." >&2
         return 1
     fi
     sleep 8
