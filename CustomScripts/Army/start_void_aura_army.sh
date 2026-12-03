@@ -92,17 +92,12 @@ launch_account "Bella of Worlds" "bella_of_worlds"
 
 echo "Void Aura Army launcher active for four accounts."
 while :; do
-    alive=0
-    for pid in "${PIDS[@]}"; do
-        if kill -0 "$pid" 2>/dev/null; then
-            alive=1
-            break
+    for i in "${!PIDS[@]}"; do
+        pid="${PIDS[$i]}"
+        if ! kill -0 "$pid" 2>/dev/null; then
+            echo "Army client process $pid exited; restarting the complete group through systemd." >&2
+            exit 1
         fi
     done
-    if (( alive == 0 )); then
-        break
-    fi
     sleep 10
 done
-
-echo "All Void Aura Army clients have exited."

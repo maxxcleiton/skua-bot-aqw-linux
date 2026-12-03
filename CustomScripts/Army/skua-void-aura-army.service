@@ -1,0 +1,22 @@
+[Unit]
+Description=Skua Void Aura Army Supervisor
+After=default.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/max/Skua-Linux
+Environment=DISPLAY=:0.0
+Environment=XAUTHORITY=/home/max/.Xauthority
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=DOTNET_ROOT=/home/max/.dotnet
+Environment=PATH=/home/max/.dotnet:/home/max/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStartPre=/bin/bash -c 'until /usr/bin/xdpyinfo >/dev/null 2>&1; do sleep 5; done'
+ExecStart=/bin/bash /home/max/Skua-Linux/CustomScripts/Army/start_void_aura_army.sh
+Restart=on-failure
+RestartSec=20
+KillMode=control-group
+TimeoutStopSec=45
+
+[Install]
+WantedBy=default.target

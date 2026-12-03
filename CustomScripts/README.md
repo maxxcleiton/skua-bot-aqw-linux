@@ -6,6 +6,11 @@ This folder keeps our locally maintained farm scripts and launcher in the Skua-L
 - `ButlerV4/Butlerv4.cs`: the TCP Butler V4 used by the farm.
 - `HDBoN/HDBoNConsumables.cs`: stocks battle consumables and applies tonic and elixir before combat.
 - `start_farm.sh`: launcher for Bengt and five Butler clients, including Little_mett and Bella of Worlds.
+- `Army/ArmyFarmVoidAuras.cs`: four-account Void Aura Army, synchronized in room 1313.
+- `Army/start_void_aura_army.sh`: sequential launcher; if any Skua process exits, it stops the group so systemd can relaunch all four together.
+- `Army/skua-void-aura-army.service`: persistent user service with restart-on-failure and X11 readiness wait. It is enabled for the user default target.
+
+The Void Aura Army service starts automatically with the user service manager and restarts the complete group after a client process exits. Check it with `systemctl --user status skua-void-aura-army`; stop or start it with `systemctl --user stop skua-void-aura-army` or `systemctl --user start skua-void-aura-army`.
 
 The launcher reads the saved account credentials from the local Skua settings file. In the HDBoN setup, the leader waits for the five helpers to reach the same boss cell and pauses after three leader deaths on a boss. Run it from this checkout with `bash CustomScripts/start_farm.sh`.
 
