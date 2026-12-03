@@ -107,12 +107,17 @@ public class LinuxFlashUtil : IFlashUtil
 
                 string graphics = _settingsService?.Get<string>("LinuxRuffleGraphics", "vulkan") ?? "vulkan";
                 string fps = _settingsService?.Get<string>("LinuxRuffleFps", "60") ?? "60";
-                if (fps is not "15" and not "display" and not "60" and not "120" and not "144" and not "240")
+                if (fps is not "10" and not "15" and not "display" and not "60" and not "120" and not "144" and not "240")
                 {
                     fps = "60";
                 }
 
-                string frameRateArgs = fps == "15" ? "--max-render-rate 60 --frame-rate 15" : $"--max-render-rate {fps}";
+                string frameRateArgs = fps switch
+                {
+                    "10" => "--max-render-rate 60 --frame-rate 10",
+                    "15" => "--max-render-rate 60 --frame-rate 15",
+                    _ => $"--max-render-rate {fps}"
+                };
 
                 psi = new ProcessStartInfo
                 {

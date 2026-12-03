@@ -39,7 +39,7 @@ public class MainWindow : Window
     private readonly TabControl _rightTabs;
     private bool _isDocked = true;
     private bool _fpsBoostEnabled = false;
-    private int _targetFps = 15;
+    private int _targetFps = 10;
     private bool _isFlashFocused = false;
 
     public MainWindow(IServiceProvider services)
@@ -1516,7 +1516,7 @@ public class MainWindow : Window
         string currentEngine = settingsSvc.Get<string>("LinuxFlashEngine", "Ruffle") ?? "Ruffle";
         string currentGfx = settingsSvc.Get<string>("LinuxRuffleGraphics", "vulkan") ?? "vulkan";
         string currentFps = settingsSvc.Get<string>("LinuxRuffleFps", "60") ?? "60";
-        if (currentFps is not "15" and not "display" and not "60" and not "120" and not "144" and not "240")
+        if (currentFps is not "10" and not "15" and not "display" and not "60" and not "120" and not "144" and not "240")
             currentFps = "60";
 
         ComboBox engineCombo = new()
@@ -1555,13 +1555,14 @@ public class MainWindow : Window
 
         ComboBox fpsCombo = new()
         {
-            ItemsSource = new string[] { "60 FPS (Padrão)", "120 FPS", "144 FPS", "Taxa do Monitor (Display Refresh)", "15 FPS (Farm)" },
+            ItemsSource = new string[] { "10 FPS (Economia)", "15 FPS (Farm)", "60 FPS (Padrão)", "120 FPS", "144 FPS", "Taxa do Monitor (Display Refresh)" },
             SelectedIndex = currentFps switch
             {
-                "120" => 1,
-                "144" => 2,
-                "display" => 3,
-                "15" => 4,
+                "15" => 1,
+                "60" => 2,
+                "120" => 3,
+                "144" => 4,
+                "display" => 5,
                 _ => 0
             },
             Width = 260
@@ -1570,11 +1571,12 @@ public class MainWindow : Window
         {
             string chosen = fpsCombo.SelectedIndex switch
             {
-                1 => "120",
-                2 => "144",
-                3 => "display",
-                4 => "15",
-                _ => "60"
+                1 => "15",
+                2 => "60",
+                3 => "120",
+                4 => "144",
+                5 => "display",
+                _ => "10"
             };
             settingsSvc.Set("LinuxRuffleFps", chosen);
         };
