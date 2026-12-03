@@ -1,6 +1,6 @@
 /*
 name: Army Farm Void Auras
-description: Army-synced Void Aura farm for LeesDragon Prime, The Borges Warrion, and Bella of Worlds.
+description: Army-synced Void Aura farm for four coordinated accounts.
 tags: void aura, nsoD, farm, solo, army
 */
 //cs_include Scripts/CoreBots.cs
@@ -34,14 +34,14 @@ public class ArmyFarmVoidAuras
     public List<IOption> Options = new()
     {
         new Option<int>("Quantity", "Void Aura Quantity", "Number of Void Auras to farm.", 7600),
-        new Option<int>("ArmySize", "Army Size", "How many players are in this Void Aura army (including yourself).", 3),
+        new Option<int>("ArmySize", "Army Size", "How many players are in this Void Aura army (including yourself).", 4),
         new Option<bool>("UseArmySync", "Enable Army Sync", "Use army sync to coordinate Void Aura and essence progress.", true),
         new Option<bool>("EnableClassSync", "Enable Class Sync", "Auto-equip classes from the army class presets before farming starts.", true),
         new Option<bool>("DoEnh", "Do Enhancements", "Apply UltraEnhancements for the equipped class before farming.", true),
         new Option<string>("Class1", "Class 1", "Army class preset: ClassName,Username.", "Lord of Order,LeesDragon Prime"),
         new Option<string>("Class2", "Class 2", "Army class preset: ClassName,Username.", "StoneCrusher,The Borges Warrion"),
         new Option<string>("Class3", "Class 3", "Army class preset: ClassName,Username.", "ArchPaladin,Bella of Worlds"),
-        new Option<string>("Class4", "Class 4", "Unused; this army has three accounts.", ""),
+        new Option<string>("Class4", "Class 4", "Optional army class preset: ClassName,Username.", ""),
         CoreBots.Instance.SkipOptions,
     };
 

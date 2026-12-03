@@ -85,11 +85,12 @@ launch_account() {
     sleep 8
 }
 
+launch_account "Anonymous3301" "anonymous3301"
 launch_account "The Borges Warrion" "the_borges_warrion"
 launch_account "LeesDragon Prime" "leesdragon_prime"
 launch_account "Bella of Worlds" "bella_of_worlds"
 
-echo "Void Aura Army launcher active for three accounts."
+echo "Void Aura Army launcher active for four accounts."
 while :; do
     alive=0
     for pid in "${PIDS[@]}"; do
