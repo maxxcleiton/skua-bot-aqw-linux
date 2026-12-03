@@ -45,7 +45,7 @@ public class ArmyFarmVoidAuras
         CoreBots.Instance.SkipOptions,
     };
 
-    private const string ArmyRoom = "100000";
+    private const string ArmyRoom = "1313";
 
     private readonly (string map, int? monsterID, string? monsterName, string essence)[] EssenceStages =
     {
