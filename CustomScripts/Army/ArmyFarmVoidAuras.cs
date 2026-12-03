@@ -45,6 +45,8 @@ public class ArmyFarmVoidAuras
         CoreBots.Instance.SkipOptions,
     };
 
+    private const string ArmyRoom = "100000";
+
     private readonly (string map, int? monsterID, string? monsterName, string essence)[] EssenceStages =
     {
         ("timespace", null, "Astral Ephemerite", "Astral Ephemerite Essence"),
@@ -164,7 +166,7 @@ public class ArmyFarmVoidAuras
 
                 if (!string.IsNullOrEmpty(stage.monsterName))
                 {
-                    Core.Join(stage.map);
+                    Core.Join($"{stage.map}-{ArmyRoom}");
                     Bot.Wait.ForMapLoad(stage.map);
                     Engine.ChooseBestCell(stage.monsterName!);
 
@@ -175,7 +177,7 @@ public class ArmyFarmVoidAuras
                     }
                     else
                     {
-                        Core.HuntMonster(stage.map, stage.monsterName!, stage.essence, essenceQuant, false);
+                        Core.HuntMonster($"{stage.map}-{ArmyRoom}", stage.monsterName!, stage.essence, essenceQuant, false);
                     }
                 }
                 else if (stage.monsterID.HasValue)
@@ -188,7 +190,7 @@ public class ArmyFarmVoidAuras
                     else
                     {
                         Core.HuntMonsterMapID(
-                            stage.map,
+                            $"{stage.map}-{ArmyRoom}",
                             stage.monsterID.Value,
                             stage.essence,
                             essenceQuant,
