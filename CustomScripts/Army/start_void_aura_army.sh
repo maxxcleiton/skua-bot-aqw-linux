@@ -54,12 +54,35 @@ launch_account() {
     local account="$1"
     local slug="$2"
     local password
+    local logfile="$LOG_DIR/void_aura_army_${slug}.log"
+    local pid
+    local ready=0
     password="$(get_password "$account")"
     echo "Starting Void Aura Army account: $account"
     "$SKUA_BIN" -u "$account" -p "$password" -s "Twilly" --run-script "$ARMY_SCRIPT" \
-        > "$LOG_DIR/void_aura_army_${slug}.log" 2>&1 &
-    PIDS+=("$!")
-    sleep 2
+        > "$logfile" 2>&1 &
+    pid="$!"
+    PIDS+=("$pid")
+
+    # Login and script compilation must finish before starting another client.
+    # This avoids concurrent login failures and ensures each Army client registers.
+    for _ in $(seq 1 150); do
+        if ! kill -0 "$pid" 2>/dev/null; then
+            echo "$account's Skua process exited during startup." >&2
+            return 1
+        fi
+        if grep -aFq "Compiled ArmyFarmVoidAuras.cs successfully" "$logfile"; then
+            ready=1
+            break
+        fi
+        sleep 1
+    done
+
+    if [[ "$ready" -ne 1 ]]; then
+        echo "$account did not finish login and script compilation within 150 seconds." >&2
+        return 1
+    fi
+    sleep 8
 }
 
 launch_account "LeesDragon Prime" "leesdragon_prime"
