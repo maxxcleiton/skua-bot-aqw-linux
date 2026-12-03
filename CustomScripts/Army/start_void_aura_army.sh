@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export DISPLAY="${DISPLAY:-:0.0}"
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/1000}"
+export DOTNET_ROOT="${DOTNET_ROOT:-/home/max/.dotnet}"
+export PATH="/home/max/.dotnet:/home/max/.local/bin:$PATH"
+
+SKUA_BIN="/home/max/Skua-Linux/Skua.Linux/bin/Debug/net10.0/Skua"
+ARMY_SCRIPT="/home/max/Skua-Linux/CustomScripts/Army/ArmyFarmVoidAuras.cs"
+SETTINGS="/home/max/.config/Skua/Skua.settings.json"
+LOG_DIR="/home/max/.config/Skua/logs"
+SYNC_DIR="/home/max/.config/Skua/Options"
+mkdir -p "$LOG_DIR" "$SYNC_DIR"
+
+if [[ ! -x "$SKUA_BIN" || ! -f "$ARMY_SCRIPT" ]]; then
+    echo "Skua executable or Army Void Aura script is missing." >&2
+    exit 1
+fi
+
+if pgrep -x Skua >/dev/null; then
+    echo "A Skua process is already running; refusing to create duplicate accounts." >&2
+    exit 1
+fi
+
+get_password() {
+    python3 - "$SETTINGS" "$1" <<'PYTHON'
+import json
+import sys
+
+with open(sys.argv[1]) as settings:
+    accounts = json.load(settings)["manager"]["ManagedAccounts"]
+password = accounts.get(sys.argv[2], {}).get("Password")
+if not password:
+    sys.exit(f"No saved password for {sys.argv[2]}.")
+print(password)
+PYTHON
+}
+
+# This is a fresh shared Army run. Clear only this script's old coordination
+# files, and only after confirming that no Skua client is currently running.
+rm -f "$SYNC_DIR"/ArmyFarmVoidAuras*.sync
+
+PIDS=()
+cleanup() {
+    for pid in "${PIDS[@]:-}"; do
+        kill -TERM "$pid" 2>/dev/null || true
+    done
+    wait 2>/dev/null || true
+}
+trap cleanup SIGINT SIGTERM EXIT
+
+launch_account() {
+    local account="$1"
+    local slug="$2"
+    local password
+    password="$(get_password "$account")"
+    echo "Starting Void Aura Army account: $account"
+    "$SKUA_BIN" -u "$account" -p "$password" -s "Twilly" --run-script "$ARMY_SCRIPT" \
+        > "$LOG_DIR/void_aura_army_${slug}.log" 2>&1 &
+    PIDS+=("$!")
+    sleep 2
+}
+
+launch_account "LeesDragon Prime" "leesdragon_prime"
+launch_account "The Borges Warrion" "the_borges_warrion"
+launch_account "Bella of Worlds" "bella_of_worlds"
+
+echo "Void Aura Army launcher active for three accounts."
+while :; do
+    alive=0
+    for pid in "${PIDS[@]}"; do
+        if kill -0 "$pid" 2>/dev/null; then
+            alive=1
+            break
+        fi
+    done
+    if (( alive == 0 )); then
+        break
+    fi
+    sleep 10
+done
+
+echo "All Void Aura Army clients have exited."
