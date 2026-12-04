@@ -6,7 +6,6 @@ tags: butler, follow, goto, tcp
 
 //cs_include Scripts/CoreBots.cs
 //cs_include Scripts/CoreAdvanced.cs
-//cs_include /home/max/Skua-Linux/CustomScripts/HDBoN/HDBoNConsumables.cs
 
 using System;
 using System.IO;
@@ -43,10 +42,6 @@ public class Butlerv4
         new Option<string>("Leader4Name", "Leader 4 Name", "Name of leader 4.", ""),
         new Option<string>("Leader4Butlers", "Butlers For Leader 4", "Comma-separated butler account names. Example: acc1,acc2,acc3", ""),
         new Option<bool>("AutoEnhance", "Auto Enhance", "Automatically enhance equipped class on startup.", true),
-        new Option<string>("ClassOverrides", "Per-account class overrides", "Account=class pairs separated by semicolons.", ""),
-        new Option<string>("BossGearOverrides", "Per-account boss gear", "Account=item|item pairs separated by semicolons.", ""),
-        new Option<string>("SkipClassPotionCraft", "Skip crafting class potions", "Comma-separated accounts that should use their stocked tonics and elixirs.", ""),
-        new Option<bool>("PrepareBossPotions", "Prepare boss potions", "Stock the class-recommended potions for leader fights.", true),
         new Option<bool>("UseGoto", "Use Goto", "Use Goto to follow instead of direct Join+Jump.", true),
         CoreBots.Instance.SkipOptions,
     };
@@ -75,18 +70,7 @@ public class Butlerv4
     private bool _houseJoined = false;
     private bool _leaderPortLookupFailedLogged = false;
     private bool _wasAlive = true;
-    private readonly HDBoNConsumables _consumables = new();
-    private bool _hdbon;
     private bool _waitingForMemberArea;
-    private bool _preparePotions;
-    private bool _engagingLeaderTarget;
-    private DateTime _nextTargetCheck;
-    private string _visibleBoss = "";
-    private bool _partyPrepared;
-    private string _partyStatusFile = "";
-    private string _lastPartyStatus = "";
-    private DateTime _lastPartyWrite;
-    private const string PotionPrepLockFile = "/home/max/.config/Skua/logs/hdbon_potion_prep.lock";
 
     public void ScriptMain(IScriptInterface bot)
     {
@@ -95,8 +79,6 @@ public class Butlerv4
         Bot.Events.ExtensionPacketReceived += ChatListener;
 
         string myUsername = Bot.Player.Username ?? "";
-        _partyStatusFile = Path.Combine("/home/max/.config/Skua/logs", $"hdbon_party_{SafeAccountSlug(myUsername)}.status");
-        PublishPartyStatus("PREPARING", "", "");
 
         for (int i = 1; i <= 4; i++)
         {
@@ -116,36 +98,6 @@ public class Butlerv4
         }
 
         ConnectToLeader();
-        _hdbon = string.Equals(playerName, "Bengt of Worlds", StringComparison.OrdinalIgnoreCase);
-        _preparePotions = _hdbon && Bot.Config!.Get<bool>("PrepareBossPotions");
-
-        // This helper is dedicated to Bengt's HDBoN team. Apply account-specific
-        // class and damage gear before joining the leader's boss map.
-        if (_hdbon)
-        {
-            string? classOverride = GetAccountOverride("ClassOverrides", myUsername);
-            if (!string.IsNullOrWhiteSpace(classOverride) && Core.CheckInventory(classOverride))
-            {
-                Core.SoloClass = classOverride;
-                Core.EquipClass(ClassType.Solo);
-                Bot.Wait.ForItemEquip(classOverride);
-                Core.Logger($"[Butler] HDBoN class set to {classOverride}.");
-            }
-
-        }
-
-        if (_hdbon)
-        {
-            string? gearOverride = GetAccountOverride("BossGearOverrides", myUsername);
-            string[] gear = (gearOverride ?? "")
-                .Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-            if (gear.Length > 0)
-            {
-                Core.Equip(gear);
-                Core.Logger($"[Butler] HDBoN damage gear equipped: {string.Join(", ", gear)}.");
-            }
-        }
-
         // Auto-enhance equipped class if enabled
         if (Bot.Config!.Get<bool>("AutoEnhance"))
         {
@@ -156,38 +108,6 @@ public class Butlerv4
                 Adv.SmartEnhance(currentClass);
             }
         }
-
-        if (_hdbon)
-            _consumables.ConfigureZubamiGear();
-
-        if (_preparePotions)
-        {
-            string[] skipCraft = (Bot.Config!.Get<string>("SkipClassPotionCraft") ?? "")
-                .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-            bool craftClassPotions = !skipCraft.Contains(myUsername, StringComparer.OrdinalIgnoreCase);
-            using (AcquirePotionPrepLock())
-            {
-                if (!Bot.ShouldExit)
-                    _consumables.Stock(craftClassPotions);
-            }
-            if (!Bot.ShouldExit)
-                _consumables.Prepare();
-        }
-
-        if (_hdbon && string.Equals(Bot.Player.CurrentClass?.Name, "Void Highlord", StringComparison.OrdinalIgnoreCase))
-        {
-            Bot.Skills.StartAdvanced("Void Highlord", "Def", autoEquip: false);
-            Core.Logger("[Butler] Using the Void Highlord defensive skill rotation.");
-        }
-
-        if (_hdbon && string.Equals(Bot.Player.CurrentClass?.Name, "ArchPaladin", StringComparison.OrdinalIgnoreCase))
-        {
-            Bot.Skills.StartAdvanced("3 | 2 | 1");
-            Core.Logger("[Butler] ArchPaladin will keep Righteous Seal and prioritize group healing.");
-        }
-
-        _partyPrepared = true;
-        PublishPartyStatus("WAIT", "", "");
 
         DontAttack();
         FollowLeader();
@@ -204,8 +124,6 @@ public class Butlerv4
                 if (_wasAlive)
                     Core.Logger("[Butler] Player died; waiting for respawn.");
                 _wasAlive = false;
-                _engagingLeaderTarget = false;
-                PublishPartyStatus("WAIT", _tcpMap, _tcpRoom);
                 Core.Sleep(250);
             }
 
@@ -214,7 +132,6 @@ public class Butlerv4
             _wasAlive = true;
 
             PollTcpData();
-            PublishCurrentPartyStatus();
 
             if (_isParked)
             {
@@ -244,13 +161,8 @@ public class Butlerv4
             if (_lockedZone)
             {
                 Core.Logger($"[Butler] Locked zone — tcpMap=[{_tcpMap}] tcpRoom=[{_tcpRoom}]");
-                if (_hdbon)
-                    JoinKnownHdbonRoom(_tcpMap, _tcpRoom, _tcpCell, _tcpPad);
-                else
-                {
-                    JoinLeaderMap(_tcpMap, _tcpRoom);
-                    Core.Jump(_tcpCell, _tcpPad);
-                }
+                JoinLeaderMap(_tcpMap, _tcpRoom);
+                Core.Jump(_tcpCell, _tcpPad);
                 _lockedZone = false;
                 continue;
             }
@@ -306,125 +218,23 @@ public class Butlerv4
 
             TryGotoLeader();
 
-            if ((_tcpInCombat || _tcpHasTarget) && (!_hdbon || InLeaderPosition()))
+            if ((_tcpInCombat || _tcpHasTarget) && InLeaderPosition())
             {
-                string target = BossInCurrentMap() ?? "*";
-                var currentTarget = _hdbon ? Bot.Player.Target : null;
-                bool needsTarget = currentTarget?.Alive != true
-                    || (target != "*" && !string.Equals(currentTarget.Name, target, StringComparison.OrdinalIgnoreCase));
-                if (!_hdbon || !_engagingLeaderTarget || needsTarget)
-                {
-                    bool engaged = Bot.Combat.Attack(target);
-                    if (!engaged && _hdbon && target != "*" && !Bot.Combat.StopAttacking)
-                        engaged = Bot.Combat.SelectMonster(target);
-                    if (_hdbon && engaged && !_engagingLeaderTarget)
-                        Core.Logger($"[Butler] Engaged leader target: {target}.");
-                    _engagingLeaderTarget = engaged;
-                }
-
-                if (_preparePotions)
-                    _consumables.UseInCombat();
+                Bot.Combat.Attack("*");
             }
-            else
+            else if ((Bot.Player?.InCombat == true || Bot.Player?.HasTarget == true) && !IsLeaderInSameCell())
             {
-                _engagingLeaderTarget = false;
-                if ((Bot.Player?.InCombat == true || Bot.Player?.HasTarget == true) && !IsLeaderInSameCell())
-                    QuickDeaggro();
+                QuickDeaggro();
             }
 
             Core.Sleep(500);
         }
     }
 
-    private string? GetAccountOverride(string optionName, string accountName)
-    {
-        string overrides = Bot.Config!.Get<string>(optionName) ?? "";
-        foreach (string entry in overrides.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
-        {
-            string[] pair = entry.Split('=', 2, StringSplitOptions.TrimEntries);
-            if (pair.Length == 2 && pair[0].Equals(accountName, StringComparison.OrdinalIgnoreCase))
-                return pair[1];
-        }
-        return null;
-    }
-
-    private FileStream? AcquirePotionPrepLock()
-    {
-        Directory.CreateDirectory(Path.GetDirectoryName(PotionPrepLockFile)!);
-        while (!Bot.ShouldExit)
-        {
-            try
-            {
-                return new FileStream(PotionPrepLockFile, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
-            }
-            catch (IOException)
-            {
-                Core.Sleep(500);
-            }
-        }
-        return null;
-    }
-
-    private static string SafeAccountSlug(string accountName) =>
-        new string(accountName.ToLowerInvariant().Select(c => char.IsLetterOrDigit(c) ? c : '_').ToArray()).Trim('_');
-
     private bool InLeaderPosition() =>
         _tcp != null && _tcp.Connected && !_isParked && !_roomFull
         && IsLeaderInSameCell()
         && string.Equals(_tcpRoom, Bot.Map?.RoomID.ToString(), StringComparison.Ordinal);
-
-    private string? BossInCurrentMap() => _tcpMap.ToLowerInvariant() switch
-    {
-        "deleuzetundra" when _hdbon => "Blighted Zubami",
-        "voidsalek" when _hdbon => "Salek Sprayer",
-        "voidnerfkitten" when _hdbon => "Sarah the NerfKitten",
-        _ => null,
-    };
-
-    private void PublishCurrentPartyStatus()
-    {
-        bool atPosition = _partyPrepared && InLeaderPosition();
-        string? boss = atPosition ? BossInCurrentMap() : null;
-        if (boss == null)
-            _visibleBoss = "";
-        else if (!string.Equals(_visibleBoss, boss, StringComparison.OrdinalIgnoreCase)
-            && DateTime.UtcNow >= _nextTargetCheck)
-        {
-            _nextTargetCheck = DateTime.UtcNow.AddSeconds(5);
-            var visible = Bot.Flash.Call("availableMonsters");
-            if (visible?.Contains(boss, StringComparison.OrdinalIgnoreCase) == true)
-                _visibleBoss = boss;
-            else
-            {
-                Core.Logger($"[Butler] {boss} is missing from the local cell; reloading {_tcpCell}.");
-                Bot.Map.Jump(_tcpCell, _tcpPad, autoCorrect: false);
-            }
-        }
-
-        string state = atPosition && (boss == null || _visibleBoss == boss) ? "READY" : "WAIT";
-        PublishPartyStatus(state, Bot.Map?.Name ?? "", (Bot.Map?.RoomID ?? 0).ToString());
-    }
-
-    private void PublishPartyStatus(string state, string map, string room)
-    {
-        if (string.IsNullOrWhiteSpace(_partyStatusFile))
-            return;
-
-        string status = $"{state}|{map}|{room}|{Bot.Player?.Cell}";
-        if (status == _lastPartyStatus && DateTime.UtcNow - _lastPartyWrite < TimeSpan.FromSeconds(2))
-            return;
-
-        try
-        {
-            File.WriteAllText(_partyStatusFile, status);
-            _lastPartyStatus = status;
-            _lastPartyWrite = DateTime.UtcNow;
-        }
-        catch (Exception ex)
-        {
-            Core.Logger($"[Butler] Could not publish HDBoN party status: {ex.Message}");
-        }
-    }
 
     private void TryGotoLeader()
     {
@@ -455,8 +265,6 @@ public class Butlerv4
             try
             {
                 if (Bot.ShouldExit) return;
-                if (JoinKnownHdbonRoom(_tcpMap, _tcpRoom, _tcpCell, _tcpPad))
-                    return;
                 if (string.Equals(_tcpMap, Bot.Map?.Name, StringComparison.OrdinalIgnoreCase)
                     && string.Equals(_tcpRoom, Bot.Map?.RoomID.ToString(), StringComparison.Ordinal))
                 {
@@ -497,31 +305,6 @@ public class Butlerv4
     /// detect those placeholder strings here and skip the join, waiting for the
     /// next broadcast (200ms later) when the leader's UI has caught up.
     /// </summary>
-    private bool JoinKnownHdbonRoom(string map, string room, string cell, string pad)
-    {
-        if (!_hdbon || (map != "voidsalek" && map != "voidnerfkitten"))
-            return false;
-
-        try
-        {
-            string file = Path.Combine(Path.GetDirectoryName(PotionPrepLockFile)!, "hdbon_leader_room.status");
-            string[] data = File.ReadAllText(file).Split('|');
-            if (data.Length != 2 || data[0] != room || !data[1].StartsWith(map + "-", StringComparison.OrdinalIgnoreCase)
-                || !int.TryParse(data[1][(map.Length + 1)..], out _))
-                return false;
-
-            if (Bot.Map.RoomID.ToString() != room)
-                Bot.Map.Join(data[1], "Enter", "Spawn", autoCorrect: false);
-            if (Bot.Map.RoomID.ToString() == room && !string.Equals(Bot.Player.Cell, cell, StringComparison.OrdinalIgnoreCase))
-                Core.Jump(cell, pad);
-            return true;
-        }
-        catch (IOException)
-        {
-            return false;
-        }
-    }
-
     private void JoinLeaderMap(string map, string room)
     {
         // Validate map — skip if empty or unknown
