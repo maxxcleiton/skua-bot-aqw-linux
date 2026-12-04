@@ -77,6 +77,7 @@ public class Butlerv4
     private bool _wasAlive = true;
     private readonly HDBoNConsumables _consumables = new();
     private bool _hdbon;
+    private bool _waitingForMemberArea;
     private bool _preparePotions;
     private bool _engagingLeaderTarget;
     private DateTime _nextTargetCheck;
@@ -286,6 +287,23 @@ public class Butlerv4
                 continue;
             }
 
+            // The Ultra Tibicenas cell is Member-only. A non-Member helper
+            // must wait instead of repeatedly trying to jump through its gate.
+            if (string.Equals(_tcpMap, "djinn", StringComparison.OrdinalIgnoreCase)
+                && string.Equals(_tcpCell, "r6", StringComparison.OrdinalIgnoreCase)
+                && !Core.IsMember)
+            {
+                if (!_waitingForMemberArea)
+                {
+                    Core.Logger("[Butler] Ultra Tibicenas requires active membership. Waiting for the leader to leave this cell.");
+                    DontAttack();
+                    _waitingForMemberArea = true;
+                }
+                Core.Sleep(1000);
+                continue;
+            }
+            _waitingForMemberArea = false;
+
             TryGotoLeader();
 
             if ((_tcpInCombat || _tcpHasTarget) && (!_hdbon || InLeaderPosition()))
@@ -439,6 +457,12 @@ public class Butlerv4
                 if (Bot.ShouldExit) return;
                 if (JoinKnownHdbonRoom(_tcpMap, _tcpRoom, _tcpCell, _tcpPad))
                     return;
+                if (string.Equals(_tcpMap, Bot.Map?.Name, StringComparison.OrdinalIgnoreCase)
+                    && string.Equals(_tcpRoom, Bot.Map?.RoomID.ToString(), StringComparison.Ordinal))
+                {
+                    Core.Jump(_tcpCell, _tcpPad);
+                    return;
+                }
                 if (Bot.Config!.Get<bool>("UseGoto"))
                     Bot.Player?.Goto(playerName);
                 else
@@ -455,7 +479,10 @@ public class Butlerv4
                 }
             }
             catch { }
-            _gotoPending = false;
+            finally
+            {
+                _gotoPending = false;
+            }
         });
     }
 
