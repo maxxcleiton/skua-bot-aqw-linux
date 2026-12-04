@@ -57,6 +57,9 @@ public class Butlerv4
     private System.IO.StreamReader? _streamReader;
     private string _tcpMap = "";
     private string _tcpRoom = "";
+    private string _tcpFullMap = "";
+    private bool _leaderMapLocked;
+    private bool _missingFullMapLogged;
     private string _tcpCell = "";
     private string _tcpPad = "";
     private bool _tcpInCombat = false;
@@ -161,8 +164,9 @@ public class Butlerv4
             if (_lockedZone)
             {
                 Core.Logger($"[Butler] Locked zone — tcpMap=[{_tcpMap}] tcpRoom=[{_tcpRoom}]");
-                JoinLeaderMap(_tcpMap, _tcpRoom);
-                Core.Jump(_tcpCell, _tcpPad);
+                _leaderMapLocked = true;
+                if (JoinLeaderMap(_tcpMap, _tcpRoom))
+                    Core.Jump(_tcpCell, _tcpPad);
                 _lockedZone = false;
                 continue;
             }
@@ -176,8 +180,8 @@ public class Butlerv4
             if (_pvpZone)
             {
                 Core.Logger($"[Butler] PvP zone — tcpMap=[{_tcpMap}] tcpRoom=[{_tcpRoom}]");
-                JoinLeaderMap(_tcpMap, _tcpRoom);
-                Core.Jump(_tcpCell, _tcpPad);
+                if (JoinLeaderMap(_tcpMap, _tcpRoom))
+                    Core.Jump(_tcpCell, _tcpPad);
                 _pvpZone = false;
                 continue;
             }
@@ -271,7 +275,7 @@ public class Butlerv4
                     Core.Jump(_tcpCell, _tcpPad);
                     return;
                 }
-                if (Bot.Config!.Get<bool>("UseGoto"))
+                if (Bot.Config!.Get<bool>("UseGoto") && !_leaderMapLocked)
                     Bot.Player?.Goto(playerName);
                 else
                 {
@@ -281,9 +285,8 @@ public class Butlerv4
                     string pad = _tcpPad;
 
                     if (Bot.ShouldExit) return;
-                    JoinLeaderMap(map, room);
-                    if (Bot.ShouldExit) return;
-                    Core.Jump(cell, pad);
+                    if (JoinLeaderMap(map, room) && !Bot.ShouldExit)
+                        Core.Jump(cell, pad);
                 }
             }
             catch { }
@@ -299,48 +302,40 @@ public class Butlerv4
     // ================================================================
 
     /// <summary>
-    /// Joins the leader's map using the TCP-provided map name and room number.
-    /// The plugin sends "(no map)" when FullName isn't loaded yet — that's not
-    /// an error we need to fix in the plugin (it's already shipped). Instead we
-    /// detect those placeholder strings here and skip the join, waiting for the
-    /// next broadcast (200ms later) when the leader's UI has caught up.
+    /// Join the full public/private map name and confirm its internal instance ID.
+    /// Older broadcasters can still be followed with Goto, but do not supply
+    /// enough information to enter a locked map directly.
     /// </summary>
-    private void JoinLeaderMap(string map, string room)
+    private bool JoinLeaderMap(string map, string room)
     {
-        // Validate map — skip if empty or unknown
-        if (string.IsNullOrEmpty(map) || map == "unknown")
+        if (string.IsNullOrWhiteSpace(map) || map == "unknown"
+            || !int.TryParse(room, out int roomId) || roomId <= 0)
+            return false;
+
+        if (Bot.Map.Name.Equals(map, StringComparison.OrdinalIgnoreCase)
+            && Bot.Map.RoomID == roomId)
+            return true;
+
+        string fullMap = _tcpFullMap;
+        string prefix = map + "-";
+        if (!fullMap.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)
+            || !int.TryParse(fullMap[prefix.Length..], out _))
         {
-            Core.Logger($"[Butler] Invalid map data from leader (map='{map}'), skipping join.");
-            return;
+            if (!_missingFullMapLogged)
+            {
+                Core.Logger("[Butler] Waiting for the leader's full map name. Update/restart the leader's client if this persists.");
+                _missingFullMapLogged = true;
+            }
+            return false;
         }
 
-        // Room empty → leader data isn't ready yet, wait for next broadcast
-        if (string.IsNullOrEmpty(room))
-        {
-            Core.Logger($"[Butler] Leader room not yet available, waiting for next broadcast.");
-            return;
-        }
-
-        // Plugin sends "(no map)" when FullName UI element hasn't loaded yet.
-        // This is normal transient state — skip this tick and wait for valid data.
-        if (room.Contains('(') || room.Contains(')'))
-        {
-            Core.Logger($"[Butler] Leader room is a placeholder ('{room}'), map data not ready yet — waiting.");
-            return;
-        }
-
-        // Valid numeric room → join with suffix
-        if (int.TryParse(room, out _))
-        {
-            Bot.Map.Join($"{map}-{room}", "Enter", "Spawn", autoCorrect: false);
-            return;
-        }
-
-        // Non-numeric room with no parentheses → it's the base map name
-        // (e.g., the plugin returns "battleon" when there's no room suffix).
-        // Join the map without a suffix.
-        Core.Logger($"[Butler] Leader room '{room}' is not a number (likely a public/base map), joining directly.");
-        Core.Join(map);
+        Core.Logger($"[Butler] Joining leader room {fullMap} (instance {roomId}).");
+        // JoinPacket also transfers between two instances of the same base map.
+        Bot.Map.JoinPacket(fullMap, "Enter", "Spawn");
+        return Bot.Wait.ForTrue(
+            () => !Bot.Map.Loading && Bot.Map.RoomID == roomId
+                && Bot.Map.Name.Equals(map, StringComparison.OrdinalIgnoreCase),
+            20);
     }
 
     // ================================================================
@@ -425,8 +420,14 @@ public class Butlerv4
                 var parts = line.Split('|');
                 if (parts.Length >= 9)
                 {
+                    if (_tcpMap != parts[0] || _tcpRoom != parts[1])
+                    {
+                        _leaderMapLocked = false;
+                        _missingFullMapLogged = false;
+                    }
                     _tcpMap = parts[0] ?? "";
                     _tcpRoom = parts[1] ?? "";
+                    _tcpFullMap = parts.Length >= 10 ? parts[9] : "";
                     _tcpCell = parts[2] ?? "";
                     _tcpPad = parts[3] ?? "";
                     _tcpInCombat = parts[6] == "1";

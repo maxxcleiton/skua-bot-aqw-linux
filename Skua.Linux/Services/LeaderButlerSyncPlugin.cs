@@ -203,7 +203,7 @@ public class LeaderButlerSyncPlugin : ISkuaPlugin, IDisposable
     private string FormatPayload()
     {
         if (_bot == null || !_bot.Player.LoggedIn)
-            return "unknown|0|Enter|Spawn|0|0|0|0|0";
+            return "unknown|0|Enter|Spawn|0|0|0|0|0|";
 
         string map = _bot.Map?.Name ?? "unknown";
         string room = (_bot.Map?.RoomID ?? 0).ToString();
@@ -212,7 +212,15 @@ public class LeaderButlerSyncPlugin : ISkuaPlugin, IDisposable
         string inCombat = (_bot.Player?.InCombat == true) ? "1" : "0";
         string hasTarget = (_bot.Player?.HasTarget == true) ? "1" : "0";
 
-        return $"{map}|{room}|{cell}|{pad}|0|0|{inCombat}|{hasTarget}|0";
+        string fullMap = _bot.Map?.FullName ?? "";
+        string prefix = map + "-";
+        if (_bot.Map?.Loading != false
+            || !fullMap.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)
+            || !int.TryParse(fullMap[prefix.Length..], out _))
+            fullMap = "";
+
+        // Preserve the first nine fields for clients using the older protocol.
+        return $"{map}|{room}|{cell}|{pad}|0|0|{inCombat}|{hasTarget}|0|{fullMap}";
     }
 
     private async Task BroadcastLoopAsync(CancellationToken token)
