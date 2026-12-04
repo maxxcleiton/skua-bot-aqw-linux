@@ -18,10 +18,23 @@ if [[ ! -x "$SKUA_BIN" || ! -f "$ARMY_SCRIPT" ]]; then
     exit 1
 fi
 
-if pgrep -x Skua >/dev/null; then
-    echo "A Skua process is already running; refusing to create duplicate accounts." >&2
-    exit 1
-fi
+# Other farms may run alongside this Army. Only these four accounts must
+# be absent before resetting their shared coordination files.
+python3 - <<'PYTHON'
+from pathlib import Path
+
+army = {"anonymous3301", "the borges warrion", "leesdragon prime", "bella of worlds"}
+for process in Path("/proc").glob("[0-9]*"):
+    try:
+        if (process / "comm").read_text().strip() != "Skua":
+            continue
+        args = (process / "cmdline").read_bytes().split(b"\0")
+        account = args[args.index(b"-u") + 1].decode()
+    except (OSError, ValueError, IndexError):
+        continue
+    if account.lower() in army:
+        raise SystemExit(f"Army account already running: {account}. Refusing a duplicate.")
+PYTHON
 
 get_password() {
     python3 - "$SETTINGS" "$1" <<'PYTHON'
@@ -38,7 +51,7 @@ PYTHON
 }
 
 # This is a fresh shared Army run. Clear only this script's old coordination
-# files, and only after confirming that no Skua client is currently running.
+# files, and only after confirming that no client from this Army is currently running.
 rm -f "$SYNC_DIR"/ArmyFarmVoidAuras*.sync
 
 PIDS=()
