@@ -6,7 +6,7 @@ from pathlib import Path
 
 settings = Path.home() / ".config/Skua/Skua.settings.json"
 accounts = json.loads(settings.read_text())["manager"]["ManagedAccounts"]
-account = "rafaelxbr99"
+account = "rafaelxbr999"
 password = accounts[account]["Password"]
 executable = "/home/max/Skua-Linux/Skua.Linux/bin/Debug/net10.0/Skua"
 script = "/home/max/Skua-Linux/CustomScripts/Farm/RafaelLevel100.cs"
