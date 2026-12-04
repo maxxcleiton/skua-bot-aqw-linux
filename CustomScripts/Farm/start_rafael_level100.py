@@ -8,7 +8,7 @@ settings = Path.home() / ".config/Skua/Skua.settings.json"
 accounts = json.loads(settings.read_text())["manager"]["ManagedAccounts"]
 account = "rafaelxbr999"
 password = accounts[account]["Password"]
-executable = "/home/max/Skua-Linux/Skua.Linux/bin/Debug/net10.0/Skua"
+executable = os.environ.get("SKUA_RUNTIME_BIN", "/home/max/Skua-Linux/Skua.Linux/bin/Debug/net10.0/Skua")
 script = "/home/max/Skua-Linux/CustomScripts/Farm/RafaelLevel100.cs"
 log = Path.home() / ".config/Skua/logs/rafael_level100.log"
 with log.open("a") as output:
