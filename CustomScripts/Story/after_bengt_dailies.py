@@ -114,7 +114,7 @@ lines = [
 options.write_text("\n".join(lines) + "\n")
 children = []
 try:
-    children.append(launch(LEADER, CONFIG / "Scripts/Story/0AllStories.cs", "bengt"))
+    children.append(launch(LEADER, REPO / "CustomScripts/Story/BengtAllStories.cs", "bengt"))
     time.sleep(30)
     for name, slug in zip(HELPERS, ("mrpresident", "little_mett")):
         children.append(launch(name, REPO / "CustomScripts/ButlerV4/Butlerv4.cs", slug))
