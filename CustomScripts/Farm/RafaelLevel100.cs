@@ -58,7 +58,17 @@ public class RafaelLevel100
         }
         if (bot.Player.Level >= 20 && bot.Player.Level < 100)
             core.Join("icestormarena");
-        new CoreFarms().Experience(100);
+        CoreFarms farms = new();
+        while (!bot.ShouldExit && bot.Player.Level < 100)
+        {
+            if (!bot.Inventory.Items.Any(IsXPBoost) && !bot.Boosts.IsBoostActive(BoostType.Experience))
+            {
+                bot.Boosts.UseExperienceBoost = false;
+                core.Logger("XP boost supply exhausted. Restocking 12 free Fishing boosts before the next level.");
+                farms.GetBoost("XP", 12);
+            }
+            farms.Experience(Math.Min(bot.Player.Level + 1, 100));
+        }
         core.Logger($"Level farm ended at level {bot.Player.Level}.");
         core.SetOptions(false);
     }

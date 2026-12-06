@@ -14,4 +14,4 @@ with (config / "logs/dailies_bengt.log").open("a") as log:
     os.dup2(log.fileno(), 1)
     os.dup2(log.fileno(), 2)
 os.execv(executable, [executable, "-u", account, "-p", profile["Password"],
-                       "-s", "Twilly", "--run-script", str(script)])
+                       "-s", "Twilly", "--run-script", str(script), "--auto-close"])
