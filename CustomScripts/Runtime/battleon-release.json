@@ -1,0 +1,10 @@
+{
+  "package_version": "8.1.0",
+  "published_date": "2026-12-04",
+  "source": "https://www.artix.com/experiments/ArtixExperimentalLauncher",
+  "asset": "https://chaoslabs.artix.com/ruffle/8.1.0/ArtixGamesLauncher-BattleOnEngine-8.1.0-linux-x64.zip",
+  "archive_sha256": "7547ba2787e15c581c3bb9f72a50fa9416ee2a00648c6f7d279fd3600573b9df",
+  "binary_sha256": "97a7dcba91c04f8e65744690037d3e3f07ef42bcd1013564344c753a9d0c5e33",
+  "binary_path_in_package": "usr/bin/ruffle_desktop",
+  "internal_version": "0.7.1-local"
+}

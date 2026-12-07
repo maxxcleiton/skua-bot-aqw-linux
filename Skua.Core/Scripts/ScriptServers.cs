@@ -229,10 +229,16 @@ public partial class ScriptServers : ObservableRecipient, IScriptServers
         }
     }
 
-    private void AddReloginCandidates(List<Server> candidates, List<Server> source)
+    private void AddReloginCandidates(List<Server> candidates, List<Server>? source)
     {
+        if (source is null)
+            return;
+
         foreach (Server server in source)
         {
+            if (server is null)
+                continue;
+
             if (IsServerBlacklistedForRelogin(server))
                 continue;
 
