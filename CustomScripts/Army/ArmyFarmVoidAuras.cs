@@ -41,7 +41,7 @@ public class ArmyFarmVoidAuras
         new Option<string>("Class1", "Class 1", "Army class preset: ClassName,Username.", "Lord of Order,LeesDragon Prime"),
         new Option<string>("Class2", "Class 2", "Army class preset: ClassName,Username.", "StoneCrusher,The Borges Warrion"),
         new Option<string>("Class3", "Class 3", "Army class preset: ClassName,Username.", "ArchPaladin,Bella of Worlds"),
-        new Option<string>("Class4", "Class 4", "Optional army class preset: ClassName,Username.", ""),
+        new Option<string>("Class4", "Class 4", "Optional army class preset: ClassName,Username.", "Void Highlord,Anonymous3301"),
         CoreBots.Instance.SkipOptions,
     };
 
