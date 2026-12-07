@@ -8,6 +8,7 @@ export PATH="/home/max/.dotnet:/home/max/.local/bin:$PATH"
 
 SKUA_BIN="/home/max/Skua-Linux/Skua.Linux/bin/Debug/net10.0/Skua"
 ARMY_SCRIPT="/home/max/Skua-Linux/CustomScripts/Army/ArmyFarmVoidAuras.cs"
+ARMY_SERVER="${SKUA_ARMY_SERVER:-Twig}"
 SETTINGS="/home/max/.config/Skua/Skua.settings.json"
 LOG_DIR="/home/max/.config/Skua/logs"
 SYNC_DIR="/home/max/.config/Skua/Options"
@@ -71,8 +72,8 @@ launch_account() {
     local pid
     local ready=0
     password="$(get_password "$account")"
-    echo "Starting Void Aura Army account: $account"
-    "$SKUA_BIN" -u "$account" -p "$password" -s "Twilly" --run-script "$ARMY_SCRIPT" \
+    echo "Starting Void Aura Army account: $account on $ARMY_SERVER"
+    "$SKUA_BIN" -u "$account" -p "$password" -s "$ARMY_SERVER" --run-script "$ARMY_SCRIPT" \
         > "$logfile" 2>&1 &
     pid="$!"
     PIDS+=("$pid")
