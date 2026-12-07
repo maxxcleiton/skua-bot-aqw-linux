@@ -15,4 +15,4 @@ with log.open("a") as output:
     os.dup2(output.fileno(), 1)
     os.dup2(output.fileno(), 2)
 os.execv(executable, [executable, "-u", account, "-p", password,
-                       "-s", "Twilly", "--run-script", script])
+                       "-s", os.environ.get("SKUA_SERVER", "Twig"), "--run-script", script])

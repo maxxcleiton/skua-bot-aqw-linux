@@ -33,8 +33,7 @@ public class RafaelLevel100
             core.Logger($"XP boost stock: {item.Name}, ID {item.ID}, quantity {item.Quantity}.");
         if (!bot.Inventory.Items.Any(IsXPBoost) && !bot.Boosts.IsBoostActive(BoostType.Experience))
         {
-            core.Logger("No XP boosts left. Collecting 12 free 10-minute boosts through Fishing before leveling.");
-            new CoreFarms().GetBoost("XP", 12);
+            CollectFreeBoosts(bot, core);
             core.Logger($"Fishing boost reserve: {bot.Inventory.GetQuantity("XP Boost! (10 min)")}.");
         }
         using var boostRefresh = new System.Threading.Timer(_ =>
@@ -61,16 +60,30 @@ public class RafaelLevel100
         CoreFarms farms = new();
         while (!bot.ShouldExit && bot.Player.Level < 100)
         {
-            if (!bot.Inventory.Items.Any(IsXPBoost) && !bot.Boosts.IsBoostActive(BoostType.Experience))
-            {
-                bot.Boosts.UseExperienceBoost = false;
-                core.Logger("XP boost supply exhausted. Restocking 12 free Fishing boosts before the next level.");
-                farms.GetBoost("XP", 12);
-            }
             farms.Experience(Math.Min(bot.Player.Level + 1, 100));
         }
         core.Logger($"Level farm ended at level {bot.Player.Level}.");
         core.SetOptions(false);
+    }
+
+    private static void CollectFreeBoosts(IScriptInterface bot, CoreBots core)
+    {
+        CoreFarms farms = new();
+        const string boostName = "XP Boost! (10 min)";
+        core.AddDrop(boostName, "Fishing Dynamite");
+        if (farms.FactionRank("Fishing") < 2)
+            farms.FishingREP(2, false, false, false);
+        DateTime deadline = DateTime.UtcNow.AddMinutes(20);
+        for (int attempt = 1; attempt <= 10 && !bot.ShouldExit && DateTime.UtcNow < deadline
+            && bot.Inventory.GetQuantity(boostName) < 12; attempt++)
+        {
+            core.Logger($"Free XP boost attempt {attempt}/10; stock {bot.Inventory.GetQuantity(boostName)}/12.");
+            core.EnsureAccept(1614);
+            farms.GetFish(10850, 30, 1614);
+            core.HuntMonster("greenguardwest", "Slime", "Slime Sauce", log: false);
+            core.EnsureComplete(1614);
+        }
+        core.Logger($"Free XP boost collection ended with {bot.Inventory.GetQuantity(boostName)} boosts. Resuming level farm.");
     }
 
     private static bool IsXPBoost(InventoryItem item) => item.Quantity > 0
