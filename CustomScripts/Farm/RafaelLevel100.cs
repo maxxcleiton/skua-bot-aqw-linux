@@ -31,11 +31,8 @@ public class RafaelLevel100
             bot.Bank.EnsureToInventory(item.ID, false);
         foreach (var item in bot.Inventory.Items.Where(IsXPBoost))
             core.Logger($"XP boost stock: {item.Name}, ID {item.ID}, quantity {item.Quantity}.");
-        if (!bot.Inventory.Items.Any(IsXPBoost) && !bot.Boosts.IsBoostActive(BoostType.Experience))
-        {
-            CollectFreeBoosts(bot, core);
-            core.Logger($"Fishing boost reserve: {bot.Inventory.GetQuantity("XP Boost! (10 min)")}.");
-        }
+        // Fishing produced no boosts across hundreds of turn-ins. Keep leveling
+        // directly and consume only boosts already available in inventory/bank.
         using var boostRefresh = new System.Threading.Timer(_ =>
         {
             if (bot.ShouldExit || !bot.Player.LoggedIn || bot.Boosts.IsBoostActive(BoostType.Experience))
@@ -64,26 +61,6 @@ public class RafaelLevel100
         }
         core.Logger($"Level farm ended at level {bot.Player.Level}.");
         core.SetOptions(false);
-    }
-
-    private static void CollectFreeBoosts(IScriptInterface bot, CoreBots core)
-    {
-        CoreFarms farms = new();
-        const string boostName = "XP Boost! (10 min)";
-        core.AddDrop(boostName, "Fishing Dynamite");
-        if (farms.FactionRank("Fishing") < 2)
-            farms.FishingREP(2, false, false, false);
-        DateTime deadline = DateTime.UtcNow.AddMinutes(20);
-        for (int attempt = 1; attempt <= 10 && !bot.ShouldExit && DateTime.UtcNow < deadline
-            && bot.Inventory.GetQuantity(boostName) < 12; attempt++)
-        {
-            core.Logger($"Free XP boost attempt {attempt}/10; stock {bot.Inventory.GetQuantity(boostName)}/12.");
-            core.EnsureAccept(1614);
-            farms.GetFish(10850, 30, 1614);
-            core.HuntMonster("greenguardwest", "Slime", "Slime Sauce", log: false);
-            core.EnsureComplete(1614);
-        }
-        core.Logger($"Free XP boost collection ended with {bot.Inventory.GetQuantity(boostName)} boosts. Resuming level farm.");
     }
 
     private static bool IsXPBoost(InventoryItem item) => item.Quantity > 0
