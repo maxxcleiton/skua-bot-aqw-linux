@@ -17,4 +17,4 @@ with (config / f"logs/stories_{slug}.log").open("a") as log:
 executable = "/home/max/Skua-Linux/Skua.Linux/bin/Debug/net10.0/Skua"
 script = "/home/max/Skua-Linux/CustomScripts/ButlerV4/Butlerv4.cs"
 os.execv(executable, [executable, "-u", account, "-p", accounts[account]["Password"],
-                       "-s", "Twilly", "--run-script", script])
+                       "-s", os.environ.get("SKUA_SERVER", "Twilly"), "--run-script", script])
