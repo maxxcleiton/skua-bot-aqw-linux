@@ -1,6 +1,6 @@
 /*
 name: Rafael Level 100
-description: Level Rafael to 100 using CoreFarms experience progression.
+description: Level Rafael to 100 with Shadowbattleon medal quests and standard progression as fallback.
 tags: experience, level
 */
 //cs_include Scripts/CoreBots.cs
@@ -52,15 +52,58 @@ public class RafaelLevel100
             bot.Wait.ForItemEquip(xpCape);
             core.Logger($"XP cape equipped: {bot.Inventory.IsEquipped(xpCape)}.");
         }
-        if (bot.Player.Level >= 20 && bot.Player.Level < 100)
-            core.Join("icestormarena");
         CoreFarms farms = new();
-        while (!bot.ShouldExit && bot.Player.Level < 100)
+        if (bot.Player.Level >= 75 && FarmShadowBattleon(bot, core, farms))
+            core.Logger($"Shadowbattleon level farm ended at level {bot.Player.Level}.");
+        else
         {
-            farms.Experience(Math.Min(bot.Player.Level + 1, 100));
+            while (!bot.ShouldExit && bot.Player.Level < 100)
+                farms.Experience(Math.Min(bot.Player.Level + 1, 100));
         }
         core.Logger($"Level farm ended at level {bot.Player.Level}.");
         core.SetOptions(false);
+    }
+
+    private static bool FarmShadowBattleon(IScriptInterface bot, CoreBots core, CoreFarms farms)
+    {
+        core.PrivateRoomNumber = 1314;
+        core.Join("shadowbattleon");
+        var target = core.FindMonster("shadowbattleon", "Ouro Spawn");
+        if (target == null)
+        {
+            core.Logger("Shadowbattleon target unavailable; falling back to standard experience progression.");
+            return false;
+        }
+        core.EquipClass(ClassType.Farm);
+        core.RegisterQuests(9421, 9422);
+        core.Jump(target.Cell, "Left");
+        farms.ToggleBoost(BoostType.Experience);
+        core.ToggleAggro(true);
+        core.Logger($"Shadowbattleon XP farm: Ouro Spawn in {target.Cell}, quests 9421/9422, starting level {bot.Player.Level}.");
+        try
+        {
+            while (!bot.ShouldExit && bot.Player.Level < 100)
+            {
+                if (!bot.Player.Alive)
+                {
+                    core.Sleep(1000);
+                    continue;
+                }
+                if (bot.Map.Name != "shadowbattleon")
+                    core.Join("shadowbattleon");
+                if (bot.Player.Cell != target.Cell)
+                    core.Jump(target.Cell, "Left");
+                bot.Combat.Attack("Ouro Spawn");
+                core.Sleep(200);
+            }
+        }
+        finally
+        {
+            core.CancelRegisteredQuests();
+            farms.ToggleBoost(BoostType.Experience, false);
+            core.ToggleAggro(false);
+        }
+        return true;
     }
 
     private static bool IsXPBoost(InventoryItem item) => item.Quantity > 0
