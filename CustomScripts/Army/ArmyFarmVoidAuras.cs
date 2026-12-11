@@ -5,10 +5,10 @@ tags: void aura, nsoD, farm, solo, army
 */
 //cs_include Scripts/CoreBots.cs
 //cs_include Scripts/CoreFarms.cs
+//cs_include Scripts/CoreAdvanced.cs
 //cs_include Scripts/Ultrasv3/DependenciesUltras/CoreEnginev3.cs
 //cs_include Scripts/Ultrasv3/DependenciesUltras/CoreUltrav3.cs
 //cs_include Scripts/Ultrasv3/DependenciesUltras/UltraGeneral.cs
-//cs_include Scripts/Ultrasv3/DependenciesUltras/UltraEnhancements.cs
 //cs_include Scripts/Ultrasv3/ArmyDependencies/ArmyGeneral.cs
 
 using System.Collections.Generic;
@@ -24,8 +24,6 @@ public class ArmyFarmVoidAuras
     private static CoreEnginev3 _Engine;
     private static CoreFarms Farm => _Farm ??= new CoreFarms();
     private static CoreFarms _Farm;
-    private static UltraEnhancements Enh => _Enh ??= new UltraEnhancements();
-    private static UltraEnhancements _Enh;
 
     public CoreUltrav3 Ultra = new();
     public bool DontPreconfigure = true;
@@ -37,7 +35,7 @@ public class ArmyFarmVoidAuras
         new Option<int>("ArmySize", "Army Size", "How many players are in this Void Aura army (including yourself).", 4),
         new Option<bool>("UseArmySync", "Enable Army Sync", "Use army sync to coordinate Void Aura and essence progress.", true),
         new Option<bool>("EnableClassSync", "Enable Class Sync", "Auto-equip classes from the army class presets before farming starts.", true),
-        new Option<bool>("DoEnh", "Do Enhancements", "Apply UltraEnhancements for the equipped class before farming.", true),
+        new Option<bool>("DoEnh", "Do Enhancements", "Apply SmartEnhance for the equipped class before farming.", false),
         new Option<string>("Class1", "Class 1", "Army class preset: ClassName,Username.", "Lord of Order,LeesDragon Prime"),
         new Option<string>("Class2", "Class 2", "Army class preset: ClassName,Username.", "StoneCrusher,The Borges Warrion"),
         new Option<string>("Class3", "Class 3", "Army class preset: ClassName,Username.", "ArchPaladin,Bella of Worlds"),
@@ -244,8 +242,8 @@ public class ArmyFarmVoidAuras
 
     private void DoEnhs()
     {
-        Core.Logger("Applying UltraEnhancements...");
-        Enh.Apply();
+        Core.Logger("Applying SmartEnhance...");
+        new CoreAdvanced().SmartEnhance(Bot.Player.CurrentClass?.Name);
     }
 
     private void HuntMonsterBatch(
