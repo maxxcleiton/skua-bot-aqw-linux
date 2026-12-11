@@ -1,0 +1,722 @@
+CONTROLE DAS CONTAS AQW — PADRONIZAÇÃO E PRÓXIMA LEVA DA NSoD
+Atualizado em 11/12/2026 08h32 — America/Maceio
+Texto para consulta/OneDrive. Base estruturada: accounts-state.json, neste mesmo diretório.
+
+COMO LER E ATUALIZAR
+- Ler accounts-state.json e CONTROLE_CONTAS.txt antes de iniciar novos farms.
+- Nunca interpretar informação ausente como item faltante.
+- Não tentar acessar contas sem perfil/autorização; dados dessas contas vêm somente do relato do usuário.
+- Uma ausência no inventário não audita o banco; o dump completo mais antigo também não é garantia de ausência atual.
+- Revalidar itens/quantidades ao acessar, antes de refarmar ou gastar recursos.
+- Não guardar senhas neste controle.
+- Manter accounts-state.json e CONTROLE_CONTAS.txt coerentes a cada atualização; este texto não se atualiza sozinho.
+- Não alterar ou interromper o lote atual com base neste documento.
+- O arquivo controla o que fazer; ele não executa farms nem cadastra credenciais.
+- TEM [arquivo] significa posse observada na data indicada; não é uma auditoria ao vivo.
+- TEM [sua lista] / FALTAVA [sua lista] preservam seu relato antigo, sem inventar uma data de obtenção.
+- NÃO LOCALIZADO [dump antigo] significa apenas ausência naquela fotografia completa de 26/11/2026.
+- A CONFERIR nunca significa 0/1. Verificar inventário E banco antes de farmar.
+- Esta atualização foi feita sem login em contas novas e sem alterar o farm em execução.
+
+RESUMO DA FILA
+Lote atual: The Borges Warrion; Bella of Worlds; LeesDragon Prime; Anonymous3301.
+Próxima leva proposta (4 novas): Blinxiie; Max Cleiton; CorsairMarineer; Ashanyaa.
+Possível quinta: rafaelxbr999, agora nível 100. Sexta ainda precisa ser definida; Kreitus é reserva, não auditada.
+Já têm NSoD: MrPresident BR e Little_mett. Bengt, a principal, também já possui.
+Perfis/acessos a preparar: Blinxiie; Max Cleiton; CorsairMarineer; Ashanyaa.
+Opcional: confirmar Kreitus. Não houve tentativa de entrar nessas contas.
+
+PADRÃO GERAL DE COLEÇÃO (não é uma lista de bloqueios para a NSoD)
+Nível 100; Glacial Berserker; Frostval Barbarian; Northlands Monk; StoneCrusher; Eternal Inversionist;
+Legion Revenant; Void Highlord; ArchPaladin; Lord of Order; Yami no Ronin; Dragon of Time; Legion DoomKnight.
+Equipamentos/metas: Cape of Awe; Archfiend DeathLord; Hollowborn Reaper's Scythe; Blinding Light of Destiny;
+Blade of Awe; Drakath Armor; Shogun Paragon Pet; NSoD. Itens de aniversário de Dage: falta especificar os nomes.
+Stone foi unificado com StoneCrusher; não existe uma segunda tarefa Stone. Elemental Inversionist foi normalizado para Eternal Inversionist.
+
+ORDEM DE PREPARAÇÃO DA PRÓXIMA TURMA
+1. Quando os perfis estiverem preparados, auditar inventário, banco, nível, classes, ouro/ACs e acesso às missões.
+2. Aproveitar classes e equipamentos já existentes; não repetir LR/VHL/BLoD só porque a anotação antiga estava incompleta.
+3. Conferir/desbloquear Mine Crafting e juntar 4 Barium para a NSoD do zero; sua reserva padrão fica em 5.
+4. Preparar uma composição equilibrada. Exemplo a validar: Blinxiie VHL; Max Cleiton SC; CorsairMarineer AP; Ashanyaa LoO.
+   AP/LoO das duas últimas são tarefas condicionais: primeiro confirmar se já possuem. LoO usa 10 missões diárias.
+5. Nível 100 é o padrão desejado. Rafael já concluiu; Ashanyaa foi informada como 100. Não inferir o nível das demais.
+6. Confirmar bônus de dano/XP e enhancements adequados; planejar o suporte coletivo, sem exigir todas as classes em todas antes de começar.
+7. Depois de o lote atual terminar, trocar a lista/presets do lançador e validar sala, servidor e progresso conjunto.
+8. Após as auras, conferir os componentes e executar a montagem completa; 7.500 auras sozinhas não são a arma pronta.
+Não é necessário concluir Drakath Armor, BLoD completo, VHL e todas as classes opcionais antes de iniciar auras com um grupo viável.
+Para seis novas beneficiárias: falta definir a sexta e adaptar o lançador, hoje fixo em quatro. Não basta mudar ArmySize.
+MrPresident/Little_mett podem ajudar, mas já têm a arma: não entram na contagem de novas NSoDs.
+
+DIÁRIAS E RESERVAS: O QUE SERVE PARA QUÊ
+- Barium: mínimo 4 para NSoD do zero; reserva pedida 5. Prioridade real para a próxima turma.
+- Copper 1 / Silver 1 / Aluminum 1: sua reserva de preparação, não tratar os três como exigências diretas da NSoD.
+- Elders' Blood 17: relacionado à VHL; se VHL já existe, não bloquear NSoD para recompor esse estoque.
+- Dage's Scroll Fragment 13: diária Embrace Your Chaos, para Drakath Armor; não é a insígnia semanal de Ultra Dage.
+- LoO: 10 missões diárias, priorizar em pelo menos uma nova conta se faltar suporte no próximo quarteto.
+- Itens sazonais: conferir disponibilidade antes de enfileirar; Northlands Monk e itens de aniversário não devem bloquear o plano principal.
+- Max Cleiton/CorsairMarineer/Ashanyaa tinham 700 ACs anotados, sem saldo atual confirmado. Legion usa compra de 1.200 ACs:
+  confirmar se já são membros da Legion e o saldo antes de planejar compras. Entrar na Legion não é requisito da NSoD.
+
+CORREÇÕES IMPORTANTES DA LISTA ANTIGA
+- The Borges Warrion: Legion Revenant já consta como obtido em arquivo (10/12/2026 21h53).
+- LeesDragon Prime: Legion Revenant já consta como obtido em arquivo (10/12/2026 21h53).
+- Anonymous3301: Legion Revenant já consta como obtido em arquivo (10/12/2026 21h52).
+- Anonymous3301: Dragon of Time já consta como obtido em arquivo (10/12/2026 21h52).
+
+============================================================================
+Blinxiie — proximo lote
+============================================================================
+Perfil local salvo: não; aguardar cadastro/confirmação de acesso
+Nível: A CONFERIR
+
+TEM [sua lista]:
+- StoneCrusher
+- Legion Revenant
+- Void Highlord
+- ArchPaladin
+- Yami no Ronin
+- Legion DoomKnight
+- Blinding Light of Destiny
+- Shogun Paragon Pet
+- Dage's Birthday Items (conjunto não especificado)
+
+FALTAVA [sua lista]:
+- Drakath Armor
+
+A CONFERIR:
+- Glacial Berserker
+- Frostval Barbarian
+- Northlands Monk
+- Eternal Inversionist
+- Lord of Order
+- Dragon of Time
+- Cape of Awe
+- Archfiend DeathLord
+- Hollowborn Reaper's Scythe
+- Blade of Awe
+- Necrotic Sword of Doom
+
+Reservas/material registrado:
+- Barium: A CONFERIR; reserva padrão 5 [a_conferir, Sem contagem informada.]
+- Copper: A CONFERIR; reserva padrão 1 [a_conferir, Sem contagem informada.]
+- Silver: A CONFERIR; reserva padrão 1 [a_conferir, Sem contagem informada.]
+- Aluminum: A CONFERIR; reserva padrão 1 [a_conferir, Sem contagem informada.]
+- Elders' Blood: A CONFERIR; reserva padrão 17 [a_conferir, Sem contagem informada.]
+- Dage's Scroll Fragment: A CONFERIR; reserva padrão 13 [a_conferir, Sem contagem informada.]
+- Gold: A CONFERIR [a_conferir, Sem contagem informada.]
+
+Próximos passos:
+- Aguardar perfil/acesso preparado pelo usuário; não tentar login.
+- Auditar inventário, banco, nível, ouro e acesso às missões antes de programar farms.
+- Conferir Barium e desbloqueio do Mine Crafting; preparar a função da conta no grupo.
+- Nota: Anotação /join voidflibbi preservada como lembrete; não comprova acesso nem missão concluída.
+
+============================================================================
+The Borges Warrion — lote atual
+============================================================================
+Perfil local salvo: sim (credencial não testada nesta atualização)
+Nível: 100 [confirmado]
+Void Auras: 2455/7500 — entrega registrada em 11/12/2026 07h14.
+
+TEM [arquivo]:
+- Glacial Berserker (Inventário; 10/12/2026 21h53)
+- Frostval Barbarian (Inventário; 10/12/2026 21h53)
+- Northlands Monk (Inventário; 10/12/2026 21h53)
+- StoneCrusher (Inventário; 10/12/2026 21h53)
+- Eternal Inversionist (Inventário; 10/12/2026 21h53)
+- Legion Revenant (Inventário; 10/12/2026 21h53)
+- Void Highlord (Inventário; 10/12/2026 21h53)
+- ArchPaladin (Inventário; 10/12/2026 21h53)
+- Lord of Order (Inventário; 10/12/2026 21h53)
+- Dragon of Time (Inventário; 10/12/2026 21h53)
+- Legion DoomKnight (Inventário; 10/12/2026 21h53)
+- Cape of Awe (Inventário; 10/12/2026 21h53)
+- Archfiend DeathLord (Inventário; 10/12/2026 21h53)
+- Hollowborn Reaper's Scythe (Inventário; 10/12/2026 21h53)
+- Blade of Awe (Inventário; 10/12/2026 21h53)
+- Shogun Paragon Pet (Inventário; 10/12/2026 21h53)
+
+TEM [sua lista]:
+- Dage's Birthday Items (conjunto não especificado)
+
+FALTAVA [sua lista]:
+- Yami no Ronin
+- Blinding Light of Destiny
+
+NÃO LOCALIZADO [dump antigo; conferir]:
+- Drakath Armor
+- Necrotic Sword of Doom
+
+Reservas/material registrado:
+- Barium: 7; reserva padrão 5; diferença para a reserva: 0 [observado, 10/12/2026 21h53, Inventário; banco atual não auditado, contagem só do inventário]
+- Copper: 10; reserva padrão 1; diferença para a reserva: 0 [observado, 2026-11-26, Banco]
+- Silver: 10; reserva padrão 1; diferença para a reserva: 0 [observado, 2026-11-26, Banco]
+- Aluminum: 9; reserva padrão 1; diferença para a reserva: 0 [observado, 2026-11-26, Banco]
+- Elders' Blood: 20; reserva padrão 17; diferença para a reserva: 0 [observado, 10/12/2026 21h53, Inventário; banco atual não auditado, contagem só do inventário]
+- Dage's Scroll Fragment: 13; reserva padrão 13; diferença para a reserva: 0 [observado, 2026-11-26, Banco]
+- Gold: 10 [observado, 2026-11-26, Banco]
+
+Alternativas funcionais já observadas:
+- Dark Star Cape — cp:1.25,rep:1.25,gold:1.25,exp:1.25
+
+Próximos passos:
+- Manter auras no Army atual; não parar para padronização agora.
+- Depois das auras, conferir banco, Barium e componentes antes de executar a montagem completa.
+Fontes locais:
+- /home/max/.config/Skua/account_dumps/the_borges_warrion_full_account.json | 2026-11-26 | Inventário e banco; fotografia histórica
+- /home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz | 10/12/2026 21h53 | Somente inventário
+
+============================================================================
+Bella of Worlds — lote atual
+============================================================================
+Perfil local salvo: sim (credencial não testada nesta atualização)
+Nível: 100 [confirmado]
+Void Auras: 2653/7500 — entrega registrada em 11/12/2026 07h14.
+
+TEM [arquivo]:
+- Glacial Berserker (Inventário; 10/12/2026 21h54)
+- Frostval Barbarian (Inventário; 10/12/2026 21h54)
+- Northlands Monk (Inventário; 10/12/2026 21h54)
+- StoneCrusher (Inventário; 10/12/2026 21h54)
+- Eternal Inversionist (Inventário; 10/12/2026 21h54)
+- Legion Revenant (Inventário; 10/12/2026 21h54)
+- Void Highlord (Inventário; 10/12/2026 21h54)
+- ArchPaladin (Inventário; 10/12/2026 21h54)
+- Lord of Order (Inventário; 10/12/2026 21h54)
+- Yami no Ronin (Inventário; 10/12/2026 21h54)
+- Dragon of Time (Inventário; 10/12/2026 21h54)
+- Legion DoomKnight (Inventário; 10/12/2026 21h54)
+- Cape of Awe (Inventário; 10/12/2026 21h54)
+- Hollowborn Reaper's Scythe (Inventário; 10/12/2026 21h54)
+- Blade of Awe (Inventário; 10/12/2026 21h54)
+- Shogun Paragon Pet (Inventário; 10/12/2026 21h54)
+
+TEM [sua lista]:
+- Dage's Birthday Items (conjunto não especificado)
+
+FALTAVA [sua lista]:
+- Blinding Light of Destiny
+- Drakath Armor
+
+A CONFERIR:
+- Archfiend DeathLord
+- Necrotic Sword of Doom
+
+Reservas/material registrado:
+- Barium: 7; reserva padrão 5; diferença para a reserva: 0 [observado, 10/12/2026 21h54, Inventário; banco atual não auditado, contagem só do inventário]
+- Copper: A CONFERIR; reserva padrão 1 [a_conferir, Sem contagem informada.]
+- Silver: A CONFERIR; reserva padrão 1 [a_conferir, Sem contagem informada.]
+- Aluminum: A CONFERIR; reserva padrão 1 [a_conferir, Sem contagem informada.]
+- Elders' Blood: 20; reserva padrão 17; diferença para a reserva: 0 [observado, 10/12/2026 21h54, Inventário; banco atual não auditado, contagem só do inventário]
+- Dage's Scroll Fragment: A CONFERIR; reserva padrão 13 [a_conferir, Sem contagem informada.]
+- Gold: A CONFERIR [a_conferir, Sem contagem informada.]
+
+Próximos passos:
+- Manter auras no Army atual; não parar para padronização agora.
+- Depois das auras, conferir banco, Barium e componentes antes de executar a montagem completa.
+Fontes locais:
+- /home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz | 10/12/2026 21h54 | Somente inventário
+
+============================================================================
+LeesDragon Prime — lote atual
+============================================================================
+Perfil local salvo: sim (credencial não testada nesta atualização)
+Nível: 100 [confirmado]
+Void Auras: 3981/7500 — entrega registrada em 11/12/2026 07h14.
+
+TEM [arquivo]:
+- Glacial Berserker (Inventário; 10/12/2026 21h53)
+- Frostval Barbarian (Inventário; 10/12/2026 21h53)
+- Northlands Monk (Inventário; 10/12/2026 21h53)
+- StoneCrusher (Inventário; 10/12/2026 21h53)
+- Eternal Inversionist (Inventário; 10/12/2026 21h53)
+- Legion Revenant (Inventário; 10/12/2026 21h53)
+- Void Highlord (Inventário; 10/12/2026 21h53)
+- Lord of Order (Inventário; 10/12/2026 21h53)
+- Dragon of Time (Inventário; 10/12/2026 21h53)
+- Legion DoomKnight (Inventário; 10/12/2026 21h53)
+- Cape of Awe (Inventário; 10/12/2026 21h53)
+- Archfiend DeathLord (Inventário; 10/12/2026 21h53)
+- Hollowborn Reaper's Scythe (Inventário; 10/12/2026 21h53)
+- Blade of Awe (Inventário; 10/12/2026 21h53)
+- Shogun Paragon Pet (Inventário; 10/12/2026 21h53)
+
+TEM [sua lista]:
+- Dage's Birthday Items (conjunto não especificado)
+
+FALTAVA [sua lista]:
+- ArchPaladin
+- Yami no Ronin
+
+NÃO LOCALIZADO [dump antigo; conferir]:
+- Blinding Light of Destiny
+- Drakath Armor
+- Necrotic Sword of Doom
+
+Reservas/material registrado:
+- Barium: 10; reserva padrão 5; diferença para a reserva: 0 [observado, 2026-11-26, Banco]
+- Copper: 10; reserva padrão 1; diferença para a reserva: 0 [observado, 2026-11-26, Banco]
+- Silver: 10; reserva padrão 1; diferença para a reserva: 0 [observado, 2026-11-26, Banco]
+- Aluminum: 9; reserva padrão 1; diferença para a reserva: 0 [observado, 2026-11-26, Banco]
+- Elders' Blood: 20; reserva padrão 17; diferença para a reserva: 0 [observado, 10/12/2026 21h53, Inventário; banco atual não auditado, contagem só do inventário]
+- Dage's Scroll Fragment: 13; reserva padrão 13; diferença para a reserva: 0 [observado, 2026-11-26, Banco]
+- Gold: 10 [observado, 2026-11-26, Banco]
+  Barium 10 é dado do banco de 26/11: revalidar antes da montagem; não foi auditado o banco atual.
+
+Alternativas funcionais já observadas:
+- Dark Star Cape — cp:1.25,rep:1.25,gold:1.25,exp:1.25
+
+Próximos passos:
+- Manter auras no Army atual; não parar para padronização agora.
+- Depois das auras, conferir banco, Barium e componentes antes de executar a montagem completa.
+Fontes locais:
+- /home/max/.config/Skua/account_dumps/leesdragon_prime_full_account.json | 2026-11-26 | Inventário e banco; fotografia histórica
+- /home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz | 10/12/2026 21h53 | Somente inventário
+
+============================================================================
+Anonymous3301 — lote atual
+============================================================================
+Perfil local salvo: sim (credencial não testada nesta atualização)
+Nível: 100 [confirmado]
+Void Auras: 2545/7500 — entrega registrada em 11/12/2026 07h14.
+
+TEM [arquivo]:
+- Glacial Berserker (Inventário; 10/12/2026 21h52)
+- Northlands Monk (Inventário; 10/12/2026 21h52)
+- StoneCrusher (Inventário; 10/12/2026 21h52)
+- Eternal Inversionist (Inventário; 10/12/2026 21h52)
+- Legion Revenant (Inventário; 10/12/2026 21h52)
+- Void Highlord (Inventário; 10/12/2026 21h52)
+- Lord of Order (Inventário; 10/12/2026 21h52)
+- Dragon of Time (Inventário; 10/12/2026 21h52)
+- Legion DoomKnight (Inventário; 10/12/2026 21h52)
+- Cape of Awe (Inventário; 10/12/2026 21h52)
+- Hollowborn Reaper's Scythe (Inventário; 10/12/2026 21h52)
+- Shogun Paragon Pet (Inventário; 10/12/2026 21h52)
+
+TEM [sua lista]:
+- Dage's Birthday Items (conjunto não especificado)
+
+FALTAVA [sua lista]:
+- Yami no Ronin
+
+A CONFERIR:
+- Frostval Barbarian
+- ArchPaladin
+- Archfiend DeathLord
+- Blinding Light of Destiny
+- Drakath Armor
+- Blade of Awe
+- Necrotic Sword of Doom
+
+Reservas/material registrado:
+- Barium: 8; reserva padrão 5; diferença para a reserva: 0 [observado, 10/12/2026 21h52, Inventário; banco atual não auditado, contagem só do inventário]
+- Copper: A CONFERIR; reserva padrão 1 [a_conferir, Sem contagem informada.]
+- Silver: A CONFERIR; reserva padrão 1 [a_conferir, Sem contagem informada.]
+- Aluminum: A CONFERIR; reserva padrão 1 [a_conferir, Sem contagem informada.]
+- Elders' Blood: 20; reserva padrão 17; diferença para a reserva: 0 [observado, 10/12/2026 21h52, Inventário; banco atual não auditado, contagem só do inventário]
+- Dage's Scroll Fragment: A CONFERIR; reserva padrão 13 [a_conferir, Sem contagem informada.]
+- Gold: A CONFERIR [a_conferir, Sem contagem informada.]
+
+Próximos passos:
+- Manter auras no Army atual; não parar para padronização agora.
+- Depois das auras, conferir banco, Barium e componentes antes de executar a montagem completa.
+- Nota: Meta Legion 25k marcada como concluída na anotação antiga; não equivale a saldo atual de 25.000 tokens.
+Fontes locais:
+- /home/max/.config/Skua/logs/void_aura_army_anonymous3301.log-20261211.gz | 10/12/2026 21h52 | Somente inventário
+
+============================================================================
+Max Cleiton — proximo lote
+============================================================================
+Perfil local salvo: não; aguardar cadastro/confirmação de acesso
+Nível: A CONFERIR
+ACs: 700 informados na anotação antiga; saldo atual A CONFERIR.
+
+TEM [sua lista]:
+- Glacial Berserker
+- Northlands Monk
+- StoneCrusher
+- Eternal Inversionist
+- Cape of Awe
+- Archfiend DeathLord
+- Hollowborn Reaper's Scythe
+
+A CONFERIR:
+- Frostval Barbarian
+- Legion Revenant
+- Void Highlord
+- ArchPaladin
+- Lord of Order
+- Yami no Ronin
+- Dragon of Time
+- Legion DoomKnight
+- Blinding Light of Destiny
+- Drakath Armor
+- Blade of Awe
+- Necrotic Sword of Doom
+- Shogun Paragon Pet
+- Dage's Birthday Items (conjunto não especificado)
+
+Reservas/material registrado:
+- Barium: A CONFERIR; reserva padrão 5 [a_conferir, Sem contagem informada.]
+- Copper: A CONFERIR; reserva padrão 1 [a_conferir, Sem contagem informada.]
+- Silver: A CONFERIR; reserva padrão 1 [a_conferir, Sem contagem informada.]
+- Aluminum: A CONFERIR; reserva padrão 1 [a_conferir, Sem contagem informada.]
+- Elders' Blood: A CONFERIR; reserva padrão 17 [a_conferir, Sem contagem informada.]
+- Dage's Scroll Fragment: A CONFERIR; reserva padrão 13 [a_conferir, Sem contagem informada.]
+- Gold: A CONFERIR [a_conferir, Sem contagem informada.]
+
+Próximos passos:
+- Aguardar perfil/acesso preparado pelo usuário; não tentar login.
+- Auditar inventário, banco, nível, ouro e acesso às missões antes de programar farms.
+- Conferir Barium e desbloqueio do Mine Crafting; preparar a função da conta no grupo.
+- Nota: Combat Trophy informado como obtido, sem quantidade.
+- Nota: Deathlord normalizado para a armadura Archfiend DeathLord pelo contexto da sua lista; confirmar nome ao auditar.
+
+============================================================================
+CorsairMarineer — proximo lote
+============================================================================
+Perfil local salvo: não; aguardar cadastro/confirmação de acesso
+Nível: A CONFERIR
+ACs: 700 informados na anotação antiga; saldo atual A CONFERIR.
+
+TEM [sua lista]:
+- Glacial Berserker
+- Northlands Monk
+- StoneCrusher
+- Eternal Inversionist
+- Cape of Awe
+- Archfiend DeathLord
+- Hollowborn Reaper's Scythe
+
+A CONFERIR:
+- Frostval Barbarian
+- Legion Revenant
+- Void Highlord
+- ArchPaladin
+- Lord of Order
+- Yami no Ronin
+- Dragon of Time
+- Legion DoomKnight
+- Blinding Light of Destiny
+- Drakath Armor
+- Blade of Awe
+- Necrotic Sword of Doom
+- Shogun Paragon Pet
+- Dage's Birthday Items (conjunto não especificado)
+
+Reservas/material registrado:
+- Barium: A CONFERIR; reserva padrão 5 [a_conferir, Sem contagem informada.]
+- Copper: A CONFERIR; reserva padrão 1 [a_conferir, Sem contagem informada.]
+- Silver: A CONFERIR; reserva padrão 1 [a_conferir, Sem contagem informada.]
+- Aluminum: A CONFERIR; reserva padrão 1 [a_conferir, Sem contagem informada.]
+- Elders' Blood: A CONFERIR; reserva padrão 17 [a_conferir, Sem contagem informada.]
+- Dage's Scroll Fragment: A CONFERIR; reserva padrão 13 [a_conferir, Sem contagem informada.]
+- Gold: A CONFERIR [a_conferir, Sem contagem informada.]
+
+Próximos passos:
+- Aguardar perfil/acesso preparado pelo usuário; não tentar login.
+- Auditar inventário, banco, nível, ouro e acesso às missões antes de programar farms.
+- Conferir Barium e desbloqueio do Mine Crafting; preparar a função da conta no grupo.
+- Nota: Combat Trophy informado como obtido, sem quantidade.
+- Nota: Deathlord normalizado para a armadura Archfiend DeathLord pelo contexto da sua lista; confirmar nome ao auditar.
+
+============================================================================
+Ashanyaa — proximo lote
+============================================================================
+Perfil local salvo: não; aguardar cadastro/confirmação de acesso
+Nível: 100 [informado]
+ACs: 700 informados na anotação antiga; saldo atual A CONFERIR.
+
+TEM [sua lista]:
+- Glacial Berserker
+- Northlands Monk
+- StoneCrusher
+- Eternal Inversionist
+- Cape of Awe
+
+A CONFERIR:
+- Frostval Barbarian
+- Legion Revenant
+- Void Highlord
+- ArchPaladin
+- Lord of Order
+- Yami no Ronin
+- Dragon of Time
+- Legion DoomKnight
+- Archfiend DeathLord
+- Blinding Light of Destiny
+- Hollowborn Reaper's Scythe
+- Drakath Armor
+- Blade of Awe
+- Necrotic Sword of Doom
+- Shogun Paragon Pet
+- Dage's Birthday Items (conjunto não especificado)
+
+Reservas/material registrado:
+- Barium: 2; reserva padrão 5; diferença para a reserva: 3 [informado, Sua anotação antiga, sem data original.]
+- Copper: 0; reserva padrão 1; diferença para a reserva: 1 [informado, Sua anotação antiga, sem data original.]
+- Silver: A CONFERIR; reserva padrão 1 [a_conferir, Sem contagem informada.]
+- Aluminum: 0; reserva padrão 1; diferença para a reserva: 1 [informado, Sua anotação antiga, sem data original.]
+- Elders' Blood: 5; reserva padrão 17; diferença para a reserva: 12 [informado, Sua anotação antiga, sem data original.]
+- Dage's Scroll Fragment: 3; reserva padrão 13; diferença para a reserva: 10 [informado, Sua anotação antiga, sem data original.]
+- Gold: 0 [informado, Sua anotação antiga, sem data original.]
+  Pela anotação: faltariam 2 Barium para o mínimo da NSoD, ou 3 para a reserva de 5; 12 Elders' Blood e 10 fragmentos para as metas opcionais. Revalidar tudo ao acessar.
+
+Próximos passos:
+- Aguardar perfil/acesso preparado pelo usuário; não tentar login.
+- Auditar inventário, banco, nível, ouro e acesso às missões antes de programar farms.
+- Conferir Barium e desbloqueio do Mine Crafting; preparar a função da conta no grupo.
+- Nota: Dage Scroll x3 interpretado como Dage's Scroll Fragment a partir do seu padrão de 13; confirmar o item antes de gastar.
+- Nota: A lista de classes estava truncada após Stone. Não foram copiados para esta conta os itens de Max Cleiton/CorsairMarineer.
+
+============================================================================
+rafaelxbr999 — candidata extra
+============================================================================
+Perfil local salvo: sim (credencial não testada nesta atualização)
+Nível: 100 [confirmado]
+
+TEM [arquivo]:
+- Eternal Inversionist (Inventário; 10/12/2026 08h45)
+
+A CONFERIR:
+- Glacial Berserker
+- Frostval Barbarian
+- Northlands Monk
+- StoneCrusher
+- Legion Revenant
+- Void Highlord
+- ArchPaladin
+- Lord of Order
+- Yami no Ronin
+- Dragon of Time
+- Legion DoomKnight
+- Cape of Awe
+- Archfiend DeathLord
+- Blinding Light of Destiny
+- Hollowborn Reaper's Scythe
+- Drakath Armor
+- Blade of Awe
+- Necrotic Sword of Doom
+- Shogun Paragon Pet
+- Dage's Birthday Items (conjunto não especificado)
+
+Reservas/material registrado:
+- Barium: A CONFERIR; reserva padrão 5 [a_conferir, Sem contagem informada.]
+- Copper: A CONFERIR; reserva padrão 1 [a_conferir, Sem contagem informada.]
+- Silver: A CONFERIR; reserva padrão 1 [a_conferir, Sem contagem informada.]
+- Aluminum: A CONFERIR; reserva padrão 1 [a_conferir, Sem contagem informada.]
+- Elders' Blood: A CONFERIR; reserva padrão 17 [a_conferir, Sem contagem informada.]
+- Dage's Scroll Fragment: A CONFERIR; reserva padrão 13 [a_conferir, Sem contagem informada.]
+- Gold: A CONFERIR [a_conferir, Sem contagem informada.]
+
+Alternativas funcionais já observadas:
+- Dark Star Cape — cp:1.25,rep:1.25,gold:1.25,exp:1.25
+
+Próximos passos:
+- Nível 100 concluído: não rodar leveling novamente.
+- Auditar banco e bônus de dano antes de entrar como quinta candidata à NSoD.
+- Preparar uma classe/rotação adequada à função escolhida; EI está confirmada, suportes avançados não foram localizados no inventário parcial.
+- Nota: Nível 100 confirmado pelo servidor em 10/12/2026 às 16h03, horário de Maceió.
+- Nota: Dark Star Cape tem exp:1.25; já atende à função de bônus de XP, embora Cape of Awe seja um item diferente.
+Fontes locais:
+- /home/max/.config/Skua/logs/rafael_level100.log-20261211.gz | 10/12/2026 08h45 | Somente inventário
+
+============================================================================
+MrPresident BR — apoio com nsod
+============================================================================
+Perfil local salvo: sim (credencial não testada nesta atualização)
+Nível: 100 [confirmado]
+
+TEM [arquivo]:
+- Glacial Berserker (Inventário; 10/12/2026 08h45)
+- Frostval Barbarian (Inventário; 10/12/2026 08h45)
+- Northlands Monk (Inventário; 10/12/2026 08h45)
+- StoneCrusher (Inventário; 10/12/2026 08h45)
+- Legion Revenant (Inventário; 10/12/2026 08h45)
+- Void Highlord (Inventário; 10/12/2026 08h45)
+- ArchPaladin (Inventário; 10/12/2026 08h45)
+- Lord of Order (Inventário; 10/12/2026 08h45)
+- Yami no Ronin (Inventário; 10/12/2026 08h45)
+- Dragon of Time (Inventário; 10/12/2026 08h45)
+- Legion DoomKnight (Inventário; 10/12/2026 08h45)
+- Archfiend DeathLord (Inventário; 10/12/2026 08h45)
+- Blinding Light of Destiny (Banco; 2026-11-26)
+- Drakath Armor (Banco; 2026-11-26)
+- Necrotic Sword of Doom (Inventário; 10/12/2026 08h45)
+- Shogun Paragon Pet (Inventário; 10/12/2026 08h45)
+
+NÃO LOCALIZADO [dump antigo; conferir]:
+- Eternal Inversionist
+- Cape of Awe
+- Hollowborn Reaper's Scythe
+- Blade of Awe
+- Dage's Birthday Items (conjunto não especificado)
+
+Reservas/material registrado:
+- Barium: 10; reserva padrão 5; diferença para a reserva: 0 [observado, 2026-11-26, Banco]
+- Copper: 10; reserva padrão 1; diferença para a reserva: 0 [observado, 2026-11-26, Banco]
+- Silver: 10; reserva padrão 1; diferença para a reserva: 0 [observado, 2026-11-26, Banco]
+- Aluminum: 10; reserva padrão 1; diferença para a reserva: 0 [observado, 2026-11-26, Banco]
+- Elders' Blood: 20; reserva padrão 17; diferença para a reserva: 0 [observado, 10/12/2026 08h45, Inventário; banco atual não auditado, contagem só do inventário]
+- Dage's Scroll Fragment: 13; reserva padrão 13; diferença para a reserva: 0 [observado, 2026-11-26, Banco]
+- Gold: 10 [observado, 2026-11-26, Banco]
+
+Próximos passos:
+- Não refazer a NSoD. Usar como referência ou apoio quando solicitado.
+- Nota: Já possui NSoD: não refazer a arma para formar a próxima turma.
+Fontes locais:
+- /home/max/.config/Skua/account_dumps/mrpresident_br_full_account.json | 2026-11-26 | Inventário e banco; fotografia histórica
+- /home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz | 10/12/2026 08h45 | Somente inventário
+
+============================================================================
+Little_mett — apoio com nsod
+============================================================================
+Perfil local salvo: sim (credencial não testada nesta atualização)
+Nível: A CONFERIR
+
+TEM [arquivo]:
+- Frostval Barbarian (Inventário; 2026-11-26)
+- Northlands Monk (Inventário; 2026-11-26)
+- StoneCrusher (Inventário; 2026-11-26)
+- Legion Revenant (Inventário; 2026-11-26)
+- Void Highlord (Inventário; 2026-11-26)
+- ArchPaladin (Inventário; 2026-11-26)
+- Lord of Order (Inventário; 2026-11-26)
+- Yami no Ronin (Inventário; 2026-11-26)
+- Dragon of Time (Inventário; 2026-11-26)
+- Legion DoomKnight (Inventário; 2026-11-26)
+- Cape of Awe (Banco; 2026-11-26)
+- Archfiend DeathLord (Inventário; 2026-11-26)
+- Hollowborn Reaper's Scythe (Banco; 2026-11-26)
+- Drakath Armor (Banco; 2026-11-26)
+- Necrotic Sword of Doom (Inventário; 2026-11-26)
+- Shogun Paragon Pet (Banco; 2026-11-26)
+
+NÃO LOCALIZADO [dump antigo; conferir]:
+- Glacial Berserker
+- Eternal Inversionist
+- Blinding Light of Destiny
+- Blade of Awe
+- Dage's Birthday Items (conjunto não especificado)
+
+Reservas/material registrado:
+- Barium: 10; reserva padrão 5; diferença para a reserva: 0 [observado, 2026-11-26, Banco]
+- Copper: 10; reserva padrão 1; diferença para a reserva: 0 [observado, 2026-11-26, Banco]
+- Silver: 10; reserva padrão 1; diferença para a reserva: 0 [observado, 2026-11-26, Banco]
+- Aluminum: 10; reserva padrão 1; diferença para a reserva: 0 [observado, 2026-11-26, Banco]
+- Elders' Blood: 20; reserva padrão 17; diferença para a reserva: 0 [observado, 2026-11-26, Inventário]
+- Dage's Scroll Fragment: 13; reserva padrão 13; diferença para a reserva: 0 [observado, 2026-11-26, Banco]
+- Gold: 10 [observado, 2026-11-26, Banco]
+
+Alternativas funcionais já observadas:
+- Ascended Light of Destiny — Undead:1.75,rep:1.05
+
+Próximos passos:
+- Não refazer a NSoD. Usar como referência ou apoio quando solicitado.
+- Nota: Já possui NSoD: não refazer a arma.
+- Nota: Ascended Light of Destiny está no dump com Undead:1.75; atende à função de dano contra mortos-vivos, sem comprovar posse do BLoD original.
+Fontes locais:
+- /home/max/.config/Skua/account_dumps/little_mett_full_account.json | 2026-11-26 | Inventário e banco; fotografia histórica
+
+============================================================================
+bengt of worlds — principal
+============================================================================
+Perfil local salvo: não; aguardar cadastro/confirmação de acesso
+Nível: A CONFERIR
+
+TEM [arquivo]:
+- Glacial Berserker (Inventário; 2026-11-26)
+- Frostval Barbarian (Inventário; 2026-11-26)
+- Northlands Monk (Inventário; 2026-11-26)
+- StoneCrusher (Inventário; 2026-11-26)
+- Eternal Inversionist (Inventário; 2026-11-26)
+- Legion Revenant (Inventário; 2026-11-26)
+- Void Highlord (Inventário; 2026-11-26)
+- ArchPaladin (Inventário; 2026-11-26)
+- Lord of Order (Inventário; 2026-11-26)
+- Yami no Ronin (Inventário; 2026-11-26)
+- Dragon of Time (Inventário; 2026-11-26)
+- Legion DoomKnight (Inventário; 2026-11-26)
+- Cape of Awe (Inventário; 2026-11-26)
+- Blinding Light of Destiny (Banco; 2026-11-26)
+- Drakath Armor (Banco; 2026-11-26)
+- Blade of Awe (Banco; 2026-11-26)
+- Necrotic Sword of Doom (Inventário; 2026-11-26)
+- Shogun Paragon Pet (Banco; 2026-11-26)
+
+NÃO LOCALIZADO [dump antigo; conferir]:
+- Archfiend DeathLord
+- Hollowborn Reaper's Scythe
+- Dage's Birthday Items (conjunto não especificado)
+
+Reservas/material registrado:
+- Barium: 10; reserva padrão 5; diferença para a reserva: 0 [observado, 2026-11-26, Banco]
+- Copper: 10; reserva padrão 1; diferença para a reserva: 0 [observado, 2026-11-26, Banco]
+- Silver: 10; reserva padrão 1; diferença para a reserva: 0 [observado, 2026-11-26, Banco]
+- Aluminum: 10; reserva padrão 1; diferença para a reserva: 0 [observado, 2026-11-26, Banco]
+- Elders' Blood: 13; reserva padrão 17; diferença para a reserva: 4 [observado, 2026-11-26, Inventário]
+- Dage's Scroll Fragment: 13; reserva padrão 13; diferença para a reserva: 0 [observado, 2026-11-26, Banco]
+- Gold: 10 [observado, 2026-11-26, Banco]
+
+Alternativas funcionais já observadas:
+- Ascended Light of Destiny — Undead:1.75,rep:1.05
+
+Próximos passos:
+- Não refazer a NSoD. Usar como referência ou apoio quando solicitado.
+- Nota: Conta principal; já possui NSoD. Separada da fila de alts.
+- Nota: Acesso anterior documentado na conversa, mas sem perfil próprio listado no gerenciador atual.
+Fontes locais:
+- /home/max/.config/Skua/account_dumps/bengt_of_worlds_full_account.json | 2026-11-26 | Inventário e banco; fotografia histórica
+
+============================================================================
+Kreitus — reserva nao auditada
+============================================================================
+Perfil local salvo: não; aguardar cadastro/confirmação de acesso
+Nível: A CONFERIR
+
+A CONFERIR:
+- Glacial Berserker
+- Frostval Barbarian
+- Northlands Monk
+- StoneCrusher
+- Eternal Inversionist
+- Legion Revenant
+- Void Highlord
+- ArchPaladin
+- Lord of Order
+- Yami no Ronin
+- Dragon of Time
+- Legion DoomKnight
+- Cape of Awe
+- Archfiend DeathLord
+- Blinding Light of Destiny
+- Hollowborn Reaper's Scythe
+- Drakath Armor
+- Blade of Awe
+- Necrotic Sword of Doom
+- Shogun Paragon Pet
+- Dage's Birthday Items (conjunto não especificado)
+
+Reservas/material registrado:
+- Barium: A CONFERIR; reserva padrão 5 [a_conferir, Sem contagem informada.]
+- Copper: A CONFERIR; reserva padrão 1 [a_conferir, Sem contagem informada.]
+- Silver: A CONFERIR; reserva padrão 1 [a_conferir, Sem contagem informada.]
+- Aluminum: A CONFERIR; reserva padrão 1 [a_conferir, Sem contagem informada.]
+- Elders' Blood: A CONFERIR; reserva padrão 17 [a_conferir, Sem contagem informada.]
+- Dage's Scroll Fragment: A CONFERIR; reserva padrão 13 [a_conferir, Sem contagem informada.]
+- Gold: A CONFERIR [a_conferir, Sem contagem informada.]
+
+Próximos passos:
+- Aguardar confirmação de uso e cadastro local; não tentar acessar.
+- Nota: Conta citada anteriormente na conversa; sem perfil salvo nem dump completo localizado.
+- Nota: Não incluída entre as quatro novas escolhidas; candidata a sexta somente se você confirmar e autorizar auditoria.
+
+FONTES PARA OS REQUISITOS DO JOGO
+Legion: guia oficial (Undead Warrior 1200 ACs): https://www.aq.com/lore/guides/legionguide
+Lord of Order: 10 missões diárias (oficial): https://www.aq.com/gamedesignnotes/lordoforderclass-7599
+Dage's Scroll Fragment: diário para Drakath Armor: https://aqwwiki.wikidot.com/dage-s-scroll-fragment
+Receitas de montagem da NSoD: https://aqwwiki.wikidot.com/necrotic-sword-of-doom-shop
+Northlands Monk: sazonal: https://aqwwiki.wikidot.com/northlands-monk-class-free-player
+
+Próxima atualização: registrar a data e a origem de cada confirmação, atualizar accounts-state.json e gerar/revisar novamente este texto.

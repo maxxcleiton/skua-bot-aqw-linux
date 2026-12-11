@@ -1,0 +1,4429 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-11T08:32:02.377848-03:00",
+  "purpose": "Controle de padronização das contas e planejamento da próxima leva da NSoD; não é um handoff.",
+  "instructions_for_future_updates": [
+    "Ler accounts-state.json e CONTROLE_CONTAS.txt antes de iniciar novos farms.",
+    "Nunca interpretar informação ausente como item faltante.",
+    "Não tentar acessar contas sem perfil/autorização; dados dessas contas vêm somente do relato do usuário.",
+    "Uma ausência no inventário não audita o banco; o dump completo mais antigo também não é garantia de ausência atual.",
+    "Revalidar itens/quantidades ao acessar, antes de refarmar ou gastar recursos.",
+    "Não guardar senhas neste controle.",
+    "Manter accounts-state.json e CONTROLE_CONTAS.txt coerentes a cada atualização; este texto não se atualiza sozinho.",
+    "Não alterar ou interromper o lote atual com base neste documento.",
+    "O arquivo controla o que fazer; ele não executa farms nem cadastra credenciais."
+  ],
+  "normalizations": {
+    "Stone": "StoneCrusher (confirmado pelo usuário)",
+    "Elemental Inversionist": "Eternal Inversionist (normalização pelo contexto)",
+    "Revenant": "Legion Revenant",
+    "LDK": "Legion DoomKnight",
+    "BLOD": "Blinding Light of Destiny",
+    "Deathlord": "Archfiend DeathLord; confirmar nome exato nas duas contas com anotação abreviada"
+  },
+  "standard": {
+    "level_target": 100,
+    "class_keys": [
+      "glacial",
+      "frostval",
+      "northlands",
+      "sc",
+      "ei",
+      "lr",
+      "vhl",
+      "ap",
+      "loo",
+      "yami",
+      "dot",
+      "ldk"
+    ],
+    "gear_keys": [
+      "cape",
+      "deathlord",
+      "blod",
+      "scythe",
+      "drakath",
+      "blade_awe",
+      "shogun",
+      "nsod"
+    ],
+    "resources": {
+      "barium": {
+        "name": "Barium",
+        "reserve_target": 5
+      },
+      "copper": {
+        "name": "Copper",
+        "reserve_target": 1
+      },
+      "silver": {
+        "name": "Silver",
+        "reserve_target": 1
+      },
+      "aluminum": {
+        "name": "Aluminum",
+        "reserve_target": 1
+      },
+      "elders": {
+        "name": "Elders' Blood",
+        "reserve_target": 17
+      },
+      "dage_scroll": {
+        "name": "Dage's Scroll Fragment",
+        "reserve_target": 13
+      },
+      "gold_ore": {
+        "name": "Gold",
+        "reserve_target": null
+      }
+    },
+    "nsod_void_aura_target": 7500,
+    "nsod_barium_minimum_from_scratch": 4,
+    "barium_reserve": 5,
+    "nsod_notes": [
+      "O Army coleta auras; não executa toda a montagem da arma.",
+      "BLoD completo, Drakath Armor, VHL, LR e pets da Legion não são exigências universais para começar a coletar auras.",
+      "Mine Crafting/Barium deve ser preparado em paralelo; desbloquear a diária não equivale a farmar BLoD completo.",
+      "Elders' Blood 17 é meta relacionada a VHL; não é material da NSoD.",
+      "Dage's Scroll Fragment 13 é diária para Drakath Armor; não confundir com Dage Insignia/Ultra Dage.",
+      "Ouro, reputações, histórias e demais componentes da NSoD continuam pendentes de auditoria individual."
+    ]
+  },
+  "next_wave": {
+    "first_four": [
+      "Blinxiie",
+      "Max Cleiton",
+      "CorsairMarineer",
+      "Ashanyaa"
+    ],
+    "possible_fifth": "rafaelxbr999",
+    "sixth": "Ainda não definida; Kreitus é somente uma reserva citada, sem auditoria.",
+    "supports_already_own_nsod": [
+      "MrPresident BR",
+      "Little_mett"
+    ],
+    "example_roles_pending_audit": {
+      "Blinxiie": "Void Highlord (informada)",
+      "Max Cleiton": "StoneCrusher (informada)",
+      "CorsairMarineer": "ArchPaladin se realmente ausente, ou redistribuir depois da auditoria",
+      "Ashanyaa": "Lord of Order se realmente ausente; iniciar as 10 diárias quando houver acesso"
+    },
+    "implementation_pending": [
+      "O lançador atual tem quatro nomes fixos e só quatro presets de classe.",
+      "Uma leva de seis novas contas exige sexta candidata, seis perfis preparados e adaptação do lançador/presets/sincronização.",
+      "Quatro novas contas mais dois ajudantes com NSoD significam quatro armas novas, não seis.",
+      "Começar pela nova leva de quatro é a opção inicial proposta para manter a carga do notebook controlada."
+    ]
+  },
+  "credentials_to_prepare": [
+    "Blinxiie",
+    "Max Cleiton",
+    "CorsairMarineer",
+    "Ashanyaa"
+  ],
+  "optional_profile_to_confirm": [
+    "Kreitus"
+  ],
+  "accounts": [
+    {
+      "name": "Blinxiie",
+      "group": "proximo_lote",
+      "reported_present": [
+        "lr",
+        "dage_items",
+        "shogun",
+        "ldk",
+        "blod",
+        "vhl",
+        "sc",
+        "yami",
+        "ap"
+      ],
+      "reported_missing": [
+        "drakath"
+      ],
+      "notes": [
+        "Anotação /join voidflibbi preservada como lembrete; não comprova acesso nem missão concluída."
+      ],
+      "access": {
+        "saved_profile": false,
+        "credentials_validated_this_task": false,
+        "no_login_attempted": true
+      },
+      "items": {
+        "glacial": {
+          "name": "Glacial Berserker",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "frostval": {
+          "name": "Frostval Barbarian",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "northlands": {
+          "name": "Northlands Monk",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "sc": {
+          "name": "StoneCrusher",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        },
+        "ei": {
+          "name": "Eternal Inversionist",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "lr": {
+          "name": "Legion Revenant",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        },
+        "vhl": {
+          "name": "Void Highlord",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        },
+        "ap": {
+          "name": "ArchPaladin",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        },
+        "loo": {
+          "name": "Lord of Order",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "yami": {
+          "name": "Yami no Ronin",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        },
+        "dot": {
+          "name": "Dragon of Time",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "ldk": {
+          "name": "Legion DoomKnight",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        },
+        "cape": {
+          "name": "Cape of Awe",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "deathlord": {
+          "name": "Archfiend DeathLord",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "blod": {
+          "name": "Blinding Light of Destiny",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        },
+        "scythe": {
+          "name": "Hollowborn Reaper's Scythe",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "drakath": {
+          "name": "Drakath Armor",
+          "status": "faltava_informado",
+          "source": "Sua anotação; revalidar antes de farmar."
+        },
+        "blade_awe": {
+          "name": "Blade of Awe",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "nsod": {
+          "name": "Necrotic Sword of Doom",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "shogun": {
+          "name": "Shogun Paragon Pet",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        },
+        "dage_items": {
+          "name": "Dage's Birthday Items (conjunto não especificado)",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        }
+      },
+      "resources": {
+        "barium": {
+          "name": "Barium",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 5,
+          "nsod_minimum_from_scratch": 4
+        },
+        "copper": {
+          "name": "Copper",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 1
+        },
+        "silver": {
+          "name": "Silver",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 1
+        },
+        "aluminum": {
+          "name": "Aluminum",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 1
+        },
+        "elders": {
+          "name": "Elders' Blood",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 17
+        },
+        "dage_scroll": {
+          "name": "Dage's Scroll Fragment",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 13
+        },
+        "gold_ore": {
+          "name": "Gold",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": null
+        }
+      },
+      "evidence": [],
+      "level": {
+        "value": null,
+        "status": "a_conferir",
+        "source": "Sem nível real auditado."
+      },
+      "notable_alternatives": [],
+      "next_actions": [
+        "Aguardar perfil/acesso preparado pelo usuário; não tentar login.",
+        "Auditar inventário, banco, nível, ouro e acesso às missões antes de programar farms.",
+        "Conferir Barium e desbloqueio do Mine Crafting; preparar a função da conta no grupo."
+      ]
+    },
+    {
+      "name": "The Borges Warrion",
+      "group": "lote_atual",
+      "reported_present": [
+        "dage_items",
+        "shogun",
+        "ldk",
+        "vhl",
+        "sc",
+        "ap"
+      ],
+      "reported_missing": [
+        "lr",
+        "blod",
+        "yami"
+      ],
+      "dump": "the_borges_warrion",
+      "access": {
+        "saved_profile": true,
+        "credentials_validated_this_task": false,
+        "no_login_attempted": true
+      },
+      "items": {
+        "glacial": {
+          "name": "Glacial Berserker",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Glacial Berserker",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "163",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:00Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "frostval": {
+          "name": "Frostval Barbarian",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Frostval Barbarian",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1813",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:00Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "northlands": {
+          "name": "Northlands Monk",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Northlands Monk",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1830",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:00Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "sc": {
+          "name": "StoneCrusher",
+          "status": "confirmado",
+          "evidence": {
+            "name": "StoneCrusher",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "127",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:00Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "ei": {
+          "name": "Eternal Inversionist",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Eternal Inversionist",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "156",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:00Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "lr": {
+          "name": "Legion Revenant",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Legion Revenant",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1820",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:00Z",
+              "scope": "Somente inventário"
+            }
+          },
+          "correction": "A anotação antiga dizia que faltava; posse observada em arquivo."
+        },
+        "vhl": {
+          "name": "Void Highlord",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Void Highlord",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1857",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:00Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "ap": {
+          "name": "ArchPaladin",
+          "status": "confirmado",
+          "evidence": {
+            "name": "ArchPaladin",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "161",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:00Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "loo": {
+          "name": "Lord of Order",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Lord of Order",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1827",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:00Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "yami": {
+          "name": "Yami no Ronin",
+          "status": "faltava_informado",
+          "source": "Sua anotação; revalidar antes de farmar."
+        },
+        "dot": {
+          "name": "Dragon of Time",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Dragon of Time",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1838",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:00Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "ldk": {
+          "name": "Legion DoomKnight",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Legion DoomKnight",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "227",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:00Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "cape": {
+          "name": "Cape of Awe",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Cape of Awe",
+            "quantity": 1,
+            "category": "Cape",
+            "location": "Inventário",
+            "meta": "cp:1.25,gold:1.25,rep:1.25,exp:1.25",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:00Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "deathlord": {
+          "name": "Archfiend DeathLord",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Archfiend DeathLord",
+            "quantity": 1,
+            "category": "Armor",
+            "location": "Inventário",
+            "meta": "Dragonkin:1.30,Elemental:1.30,Human:1.30,Undead:1.30,Chaos:1.30,AutoAdd",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:00Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "blod": {
+          "name": "Blinding Light of Destiny",
+          "status": "faltava_informado",
+          "source": "Sua anotação; revalidar antes de farmar."
+        },
+        "scythe": {
+          "name": "Hollowborn Reaper's Scythe",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Hollowborn Reaper's Scythe",
+            "quantity": 1,
+            "category": "Polearm",
+            "location": "Inventário",
+            "meta": "dmgAll:1.40",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:00Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "drakath": {
+          "name": "Drakath Armor",
+          "status": "nao_localizado_dump",
+          "source": "Dump completo de 26/11/2026; pode ter sido adquirido depois."
+        },
+        "blade_awe": {
+          "name": "Blade of Awe",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Blade of Awe",
+            "quantity": 1,
+            "category": "Sword",
+            "location": "Inventário",
+            "meta": "Undead:1.10,Dragonkin:1.10,Human:1.10,Elemental:1.10,Chaos:1.10",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:00Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "nsod": {
+          "name": "Necrotic Sword of Doom",
+          "status": "nao_localizado_dump",
+          "source": "Dump completo de 26/11/2026; pode ter sido adquirido depois."
+        },
+        "shogun": {
+          "name": "Shogun Paragon Pet",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Shogun Paragon Pet",
+            "quantity": 1,
+            "category": "Pet",
+            "location": "Inventário",
+            "meta": "NoSell",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:00Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "dage_items": {
+          "name": "Dage's Birthday Items (conjunto não especificado)",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        }
+      },
+      "resources": {
+        "barium": {
+          "name": "Barium",
+          "quantity": 7,
+          "status": "observado",
+          "source": {
+            "type": "log_passivo",
+            "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
+            "observed_at": "2026-12-11T00:53:00Z",
+            "scope": "Somente inventário"
+          },
+          "location": "Inventário",
+          "total_account_unknown": true,
+          "reserve_target": 5,
+          "gap_vs_recorded_quantity": 0,
+          "nsod_minimum_from_scratch": 4
+        },
+        "copper": {
+          "name": "Copper",
+          "quantity": 10,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/the_borges_warrion_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Banco",
+          "reserve_target": 1,
+          "gap_vs_recorded_quantity": 0
+        },
+        "silver": {
+          "name": "Silver",
+          "quantity": 10,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/the_borges_warrion_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Banco",
+          "reserve_target": 1,
+          "gap_vs_recorded_quantity": 0
+        },
+        "aluminum": {
+          "name": "Aluminum",
+          "quantity": 9,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/the_borges_warrion_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Banco",
+          "reserve_target": 1,
+          "gap_vs_recorded_quantity": 0
+        },
+        "elders": {
+          "name": "Elders' Blood",
+          "quantity": 20,
+          "status": "observado",
+          "source": {
+            "type": "log_passivo",
+            "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
+            "observed_at": "2026-12-11T00:53:00Z",
+            "scope": "Somente inventário"
+          },
+          "location": "Inventário",
+          "total_account_unknown": true,
+          "reserve_target": 17,
+          "gap_vs_recorded_quantity": 0
+        },
+        "dage_scroll": {
+          "name": "Dage's Scroll Fragment",
+          "quantity": 13,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/the_borges_warrion_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Banco",
+          "reserve_target": 13,
+          "gap_vs_recorded_quantity": 0
+        },
+        "gold_ore": {
+          "name": "Gold",
+          "quantity": 10,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/the_borges_warrion_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Banco",
+          "reserve_target": null
+        }
+      },
+      "evidence": [
+        {
+          "type": "dump_completo",
+          "path": "/home/max/.config/Skua/account_dumps/the_borges_warrion_full_account.json",
+          "observed_at": "2026-11-26",
+          "scope": "Inventário e banco; fotografia histórica",
+          "item_count": 404
+        },
+        {
+          "type": "log_passivo",
+          "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
+          "observed_at": "2026-12-11T00:53:00Z",
+          "scope": "Somente inventário",
+          "item_count": 121
+        }
+      ],
+      "level": {
+        "value": 100,
+        "status": "confirmado",
+        "source": {
+          "value": 100,
+          "time": "2026-12-11T00:52:59Z",
+          "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz"
+        }
+      },
+      "notable_alternatives": [
+        {
+          "name": "Dark Star Cape",
+          "meta": "cp:1.25,rep:1.25,gold:1.25,exp:1.25",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/the_borges_warrion_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          }
+        }
+      ],
+      "next_actions": [
+        "Manter auras no Army atual; não parar para padronização agora.",
+        "Depois das auras, conferir banco, Barium e componentes antes de executar a montagem completa."
+      ],
+      "void_auras": {
+        "quantity": 2455,
+        "target": 7500,
+        "observed_at": "2026-12-11T10:14:18+00:00",
+        "source": "/home/max/.config/Skua/Options/ArmyFarmVoidAuras_VoidAura.sync"
+      }
+    },
+    {
+      "name": "Bella of Worlds",
+      "group": "lote_atual",
+      "reported_present": [
+        "lr",
+        "dage_items",
+        "shogun",
+        "ldk",
+        "vhl",
+        "sc",
+        "yami",
+        "ap"
+      ],
+      "reported_missing": [
+        "blod",
+        "drakath"
+      ],
+      "access": {
+        "saved_profile": true,
+        "credentials_validated_this_task": false,
+        "no_login_attempted": true
+      },
+      "items": {
+        "glacial": {
+          "name": "Glacial Berserker",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Glacial Berserker",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "163",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
+              "observed_at": "2026-12-11T00:54:18Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "frostval": {
+          "name": "Frostval Barbarian",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Frostval Barbarian",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1813",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
+              "observed_at": "2026-12-11T00:54:18Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "northlands": {
+          "name": "Northlands Monk",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Northlands Monk",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1830",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
+              "observed_at": "2026-12-11T00:54:18Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "sc": {
+          "name": "StoneCrusher",
+          "status": "confirmado",
+          "evidence": {
+            "name": "StoneCrusher",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "127",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
+              "observed_at": "2026-12-11T00:54:18Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "ei": {
+          "name": "Eternal Inversionist",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Eternal Inversionist",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "156",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
+              "observed_at": "2026-12-11T00:54:18Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "lr": {
+          "name": "Legion Revenant",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Legion Revenant",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1820",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
+              "observed_at": "2026-12-11T00:54:18Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "vhl": {
+          "name": "Void Highlord",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Void Highlord",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1857",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
+              "observed_at": "2026-12-11T00:54:18Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "ap": {
+          "name": "ArchPaladin",
+          "status": "confirmado",
+          "evidence": {
+            "name": "ArchPaladin",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "161",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
+              "observed_at": "2026-12-11T00:54:18Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "loo": {
+          "name": "Lord of Order",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Lord of Order",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1827",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
+              "observed_at": "2026-12-11T00:54:18Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "yami": {
+          "name": "Yami no Ronin",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Yami no Ronin",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1831",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
+              "observed_at": "2026-12-11T00:54:18Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "dot": {
+          "name": "Dragon of Time",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Dragon of Time",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1838",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
+              "observed_at": "2026-12-11T00:54:18Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "ldk": {
+          "name": "Legion DoomKnight",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Legion DoomKnight",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "227",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
+              "observed_at": "2026-12-11T00:54:18Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "cape": {
+          "name": "Cape of Awe",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Cape of Awe",
+            "quantity": 1,
+            "category": "Cape",
+            "location": "Inventário",
+            "meta": "cp:1.25,gold:1.25,rep:1.25,exp:1.25",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
+              "observed_at": "2026-12-11T00:54:18Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "deathlord": {
+          "name": "Archfiend DeathLord",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "blod": {
+          "name": "Blinding Light of Destiny",
+          "status": "faltava_informado",
+          "source": "Sua anotação; revalidar antes de farmar."
+        },
+        "scythe": {
+          "name": "Hollowborn Reaper's Scythe",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Hollowborn Reaper's Scythe",
+            "quantity": 1,
+            "category": "Polearm",
+            "location": "Inventário",
+            "meta": "dmgAll:1.40",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
+              "observed_at": "2026-12-11T00:54:18Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "drakath": {
+          "name": "Drakath Armor",
+          "status": "faltava_informado",
+          "source": "Sua anotação; revalidar antes de farmar."
+        },
+        "blade_awe": {
+          "name": "Blade of Awe",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Blade of Awe",
+            "quantity": 1,
+            "category": "Sword",
+            "location": "Inventário",
+            "meta": "Undead:1.10,Dragonkin:1.10,Human:1.10,Elemental:1.10,Chaos:1.10",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
+              "observed_at": "2026-12-11T00:54:18Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "nsod": {
+          "name": "Necrotic Sword of Doom",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "shogun": {
+          "name": "Shogun Paragon Pet",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Shogun Paragon Pet",
+            "quantity": 1,
+            "category": "Pet",
+            "location": "Inventário",
+            "meta": "NoSell",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
+              "observed_at": "2026-12-11T00:54:18Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "dage_items": {
+          "name": "Dage's Birthday Items (conjunto não especificado)",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        }
+      },
+      "resources": {
+        "barium": {
+          "name": "Barium",
+          "quantity": 7,
+          "status": "observado",
+          "source": {
+            "type": "log_passivo",
+            "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
+            "observed_at": "2026-12-11T00:54:18Z",
+            "scope": "Somente inventário"
+          },
+          "location": "Inventário",
+          "total_account_unknown": true,
+          "reserve_target": 5,
+          "gap_vs_recorded_quantity": 0,
+          "nsod_minimum_from_scratch": 4
+        },
+        "copper": {
+          "name": "Copper",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 1
+        },
+        "silver": {
+          "name": "Silver",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 1
+        },
+        "aluminum": {
+          "name": "Aluminum",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 1
+        },
+        "elders": {
+          "name": "Elders' Blood",
+          "quantity": 20,
+          "status": "observado",
+          "source": {
+            "type": "log_passivo",
+            "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
+            "observed_at": "2026-12-11T00:54:18Z",
+            "scope": "Somente inventário"
+          },
+          "location": "Inventário",
+          "total_account_unknown": true,
+          "reserve_target": 17,
+          "gap_vs_recorded_quantity": 0
+        },
+        "dage_scroll": {
+          "name": "Dage's Scroll Fragment",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 13
+        },
+        "gold_ore": {
+          "name": "Gold",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": null
+        }
+      },
+      "evidence": [
+        {
+          "type": "log_passivo",
+          "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
+          "observed_at": "2026-12-11T00:54:18Z",
+          "scope": "Somente inventário",
+          "item_count": 117
+        }
+      ],
+      "level": {
+        "value": 100,
+        "status": "confirmado",
+        "source": {
+          "value": 100,
+          "time": "2026-12-11T00:54:18Z",
+          "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz"
+        }
+      },
+      "notable_alternatives": [],
+      "next_actions": [
+        "Manter auras no Army atual; não parar para padronização agora.",
+        "Depois das auras, conferir banco, Barium e componentes antes de executar a montagem completa."
+      ],
+      "void_auras": {
+        "quantity": 2653,
+        "target": 7500,
+        "observed_at": "2026-12-11T10:14:17+00:00",
+        "source": "/home/max/.config/Skua/Options/ArmyFarmVoidAuras_VoidAura.sync"
+      }
+    },
+    {
+      "name": "LeesDragon Prime",
+      "group": "lote_atual",
+      "reported_present": [
+        "dage_items",
+        "shogun",
+        "ldk",
+        "vhl",
+        "sc"
+      ],
+      "reported_missing": [
+        "lr",
+        "yami",
+        "ap"
+      ],
+      "dump": "leesdragon_prime",
+      "access": {
+        "saved_profile": true,
+        "credentials_validated_this_task": false,
+        "no_login_attempted": true
+      },
+      "items": {
+        "glacial": {
+          "name": "Glacial Berserker",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Glacial Berserker",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "163",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:38Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "frostval": {
+          "name": "Frostval Barbarian",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Frostval Barbarian",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1813",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:38Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "northlands": {
+          "name": "Northlands Monk",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Northlands Monk",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1830",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:38Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "sc": {
+          "name": "StoneCrusher",
+          "status": "confirmado",
+          "evidence": {
+            "name": "StoneCrusher",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "127",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:38Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "ei": {
+          "name": "Eternal Inversionist",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Eternal Inversionist",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "156",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:38Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "lr": {
+          "name": "Legion Revenant",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Legion Revenant",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1820",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:38Z",
+              "scope": "Somente inventário"
+            }
+          },
+          "correction": "A anotação antiga dizia que faltava; posse observada em arquivo."
+        },
+        "vhl": {
+          "name": "Void Highlord",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Void Highlord",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1857",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:38Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "ap": {
+          "name": "ArchPaladin",
+          "status": "faltava_informado",
+          "source": "Sua anotação; revalidar antes de farmar."
+        },
+        "loo": {
+          "name": "Lord of Order",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Lord of Order",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1827",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:38Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "yami": {
+          "name": "Yami no Ronin",
+          "status": "faltava_informado",
+          "source": "Sua anotação; revalidar antes de farmar."
+        },
+        "dot": {
+          "name": "Dragon of Time",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Dragon of Time",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1838",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:38Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "ldk": {
+          "name": "Legion DoomKnight",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Legion DoomKnight",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "227",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:38Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "cape": {
+          "name": "Cape of Awe",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Cape of Awe",
+            "quantity": 1,
+            "category": "Cape",
+            "location": "Inventário",
+            "meta": "cp:1.25,gold:1.25,rep:1.25,exp:1.25",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:38Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "deathlord": {
+          "name": "Archfiend DeathLord",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Archfiend DeathLord",
+            "quantity": 1,
+            "category": "Armor",
+            "location": "Inventário",
+            "meta": "Dragonkin:1.30,Elemental:1.30,Human:1.30,Undead:1.30,Chaos:1.30,AutoAdd",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:38Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "blod": {
+          "name": "Blinding Light of Destiny",
+          "status": "nao_localizado_dump",
+          "source": "Dump completo de 26/11/2026; pode ter sido adquirido depois."
+        },
+        "scythe": {
+          "name": "Hollowborn Reaper's Scythe",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Hollowborn Reaper's Scythe",
+            "quantity": 1,
+            "category": "Polearm",
+            "location": "Inventário",
+            "meta": "dmgAll:1.40",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:38Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "drakath": {
+          "name": "Drakath Armor",
+          "status": "nao_localizado_dump",
+          "source": "Dump completo de 26/11/2026; pode ter sido adquirido depois."
+        },
+        "blade_awe": {
+          "name": "Blade of Awe",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Blade of Awe",
+            "quantity": 1,
+            "category": "Sword",
+            "location": "Inventário",
+            "meta": "Undead:1.10,Dragonkin:1.10,Human:1.10,Elemental:1.10,Chaos:1.10",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:38Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "nsod": {
+          "name": "Necrotic Sword of Doom",
+          "status": "nao_localizado_dump",
+          "source": "Dump completo de 26/11/2026; pode ter sido adquirido depois."
+        },
+        "shogun": {
+          "name": "Shogun Paragon Pet",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Shogun Paragon Pet",
+            "quantity": 1,
+            "category": "Pet",
+            "location": "Inventário",
+            "meta": "NoSell",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz",
+              "observed_at": "2026-12-11T00:53:38Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "dage_items": {
+          "name": "Dage's Birthday Items (conjunto não especificado)",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        }
+      },
+      "resources": {
+        "barium": {
+          "name": "Barium",
+          "quantity": 10,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/leesdragon_prime_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Banco",
+          "reserve_target": 5,
+          "gap_vs_recorded_quantity": 0,
+          "nsod_minimum_from_scratch": 4
+        },
+        "copper": {
+          "name": "Copper",
+          "quantity": 10,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/leesdragon_prime_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Banco",
+          "reserve_target": 1,
+          "gap_vs_recorded_quantity": 0
+        },
+        "silver": {
+          "name": "Silver",
+          "quantity": 10,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/leesdragon_prime_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Banco",
+          "reserve_target": 1,
+          "gap_vs_recorded_quantity": 0
+        },
+        "aluminum": {
+          "name": "Aluminum",
+          "quantity": 9,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/leesdragon_prime_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Banco",
+          "reserve_target": 1,
+          "gap_vs_recorded_quantity": 0
+        },
+        "elders": {
+          "name": "Elders' Blood",
+          "quantity": 20,
+          "status": "observado",
+          "source": {
+            "type": "log_passivo",
+            "path": "/home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz",
+            "observed_at": "2026-12-11T00:53:38Z",
+            "scope": "Somente inventário"
+          },
+          "location": "Inventário",
+          "total_account_unknown": true,
+          "reserve_target": 17,
+          "gap_vs_recorded_quantity": 0
+        },
+        "dage_scroll": {
+          "name": "Dage's Scroll Fragment",
+          "quantity": 13,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/leesdragon_prime_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Banco",
+          "reserve_target": 13,
+          "gap_vs_recorded_quantity": 0
+        },
+        "gold_ore": {
+          "name": "Gold",
+          "quantity": 10,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/leesdragon_prime_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Banco",
+          "reserve_target": null
+        }
+      },
+      "evidence": [
+        {
+          "type": "dump_completo",
+          "path": "/home/max/.config/Skua/account_dumps/leesdragon_prime_full_account.json",
+          "observed_at": "2026-11-26",
+          "scope": "Inventário e banco; fotografia histórica",
+          "item_count": 363
+        },
+        {
+          "type": "log_passivo",
+          "path": "/home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz",
+          "observed_at": "2026-12-11T00:53:38Z",
+          "scope": "Somente inventário",
+          "item_count": 122
+        }
+      ],
+      "level": {
+        "value": 100,
+        "status": "confirmado",
+        "source": {
+          "value": 100,
+          "time": "2026-12-11T00:53:37Z",
+          "path": "/home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz"
+        }
+      },
+      "notable_alternatives": [
+        {
+          "name": "Dark Star Cape",
+          "meta": "cp:1.25,rep:1.25,gold:1.25,exp:1.25",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/leesdragon_prime_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          }
+        }
+      ],
+      "next_actions": [
+        "Manter auras no Army atual; não parar para padronização agora.",
+        "Depois das auras, conferir banco, Barium e componentes antes de executar a montagem completa."
+      ],
+      "void_auras": {
+        "quantity": 3981,
+        "target": 7500,
+        "observed_at": "2026-12-11T10:14:15+00:00",
+        "source": "/home/max/.config/Skua/Options/ArmyFarmVoidAuras_VoidAura.sync"
+      }
+    },
+    {
+      "name": "Anonymous3301",
+      "group": "lote_atual",
+      "reported_present": [
+        "dage_items",
+        "shogun",
+        "ldk",
+        "vhl",
+        "sc"
+      ],
+      "reported_missing": [
+        "lr",
+        "yami",
+        "dot"
+      ],
+      "notes": [
+        "Meta Legion 25k marcada como concluída na anotação antiga; não equivale a saldo atual de 25.000 tokens."
+      ],
+      "access": {
+        "saved_profile": true,
+        "credentials_validated_this_task": false,
+        "no_login_attempted": true
+      },
+      "items": {
+        "glacial": {
+          "name": "Glacial Berserker",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Glacial Berserker",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "163",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_anonymous3301.log-20261211.gz",
+              "observed_at": "2026-12-11T00:52:19Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "frostval": {
+          "name": "Frostval Barbarian",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "northlands": {
+          "name": "Northlands Monk",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Northlands Monk",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1830",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_anonymous3301.log-20261211.gz",
+              "observed_at": "2026-12-11T00:52:19Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "sc": {
+          "name": "StoneCrusher",
+          "status": "confirmado",
+          "evidence": {
+            "name": "StoneCrusher",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "127",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_anonymous3301.log-20261211.gz",
+              "observed_at": "2026-12-11T00:52:19Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "ei": {
+          "name": "Eternal Inversionist",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Eternal Inversionist",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "156",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_anonymous3301.log-20261211.gz",
+              "observed_at": "2026-12-11T00:52:19Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "lr": {
+          "name": "Legion Revenant",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Legion Revenant",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1820",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_anonymous3301.log-20261211.gz",
+              "observed_at": "2026-12-11T00:52:19Z",
+              "scope": "Somente inventário"
+            }
+          },
+          "correction": "A anotação antiga dizia que faltava; posse observada em arquivo."
+        },
+        "vhl": {
+          "name": "Void Highlord",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Void Highlord",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1857",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_anonymous3301.log-20261211.gz",
+              "observed_at": "2026-12-11T00:52:19Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "ap": {
+          "name": "ArchPaladin",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "loo": {
+          "name": "Lord of Order",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Lord of Order",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1827",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_anonymous3301.log-20261211.gz",
+              "observed_at": "2026-12-11T00:52:19Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "yami": {
+          "name": "Yami no Ronin",
+          "status": "faltava_informado",
+          "source": "Sua anotação; revalidar antes de farmar."
+        },
+        "dot": {
+          "name": "Dragon of Time",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Dragon of Time",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1838",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_anonymous3301.log-20261211.gz",
+              "observed_at": "2026-12-11T00:52:19Z",
+              "scope": "Somente inventário"
+            }
+          },
+          "correction": "A anotação antiga dizia que faltava; posse observada em arquivo."
+        },
+        "ldk": {
+          "name": "Legion DoomKnight",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Legion DoomKnight",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "227",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_anonymous3301.log-20261211.gz",
+              "observed_at": "2026-12-11T00:52:19Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "cape": {
+          "name": "Cape of Awe",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Cape of Awe",
+            "quantity": 1,
+            "category": "Cape",
+            "location": "Inventário",
+            "meta": "cp:1.25,gold:1.25,rep:1.25,exp:1.25",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_anonymous3301.log-20261211.gz",
+              "observed_at": "2026-12-11T00:52:19Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "deathlord": {
+          "name": "Archfiend DeathLord",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "blod": {
+          "name": "Blinding Light of Destiny",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "scythe": {
+          "name": "Hollowborn Reaper's Scythe",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Hollowborn Reaper's Scythe",
+            "quantity": 1,
+            "category": "Polearm",
+            "location": "Inventário",
+            "meta": "dmgAll:1.40",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_anonymous3301.log-20261211.gz",
+              "observed_at": "2026-12-11T00:52:19Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "drakath": {
+          "name": "Drakath Armor",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "blade_awe": {
+          "name": "Blade of Awe",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "nsod": {
+          "name": "Necrotic Sword of Doom",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "shogun": {
+          "name": "Shogun Paragon Pet",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Shogun Paragon Pet",
+            "quantity": 1,
+            "category": "Pet",
+            "location": "Inventário",
+            "meta": "NoSell",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/void_aura_army_anonymous3301.log-20261211.gz",
+              "observed_at": "2026-12-11T00:52:19Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "dage_items": {
+          "name": "Dage's Birthday Items (conjunto não especificado)",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        }
+      },
+      "resources": {
+        "barium": {
+          "name": "Barium",
+          "quantity": 8,
+          "status": "observado",
+          "source": {
+            "type": "log_passivo",
+            "path": "/home/max/.config/Skua/logs/void_aura_army_anonymous3301.log-20261211.gz",
+            "observed_at": "2026-12-11T00:52:19Z",
+            "scope": "Somente inventário"
+          },
+          "location": "Inventário",
+          "total_account_unknown": true,
+          "reserve_target": 5,
+          "gap_vs_recorded_quantity": 0,
+          "nsod_minimum_from_scratch": 4
+        },
+        "copper": {
+          "name": "Copper",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 1
+        },
+        "silver": {
+          "name": "Silver",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 1
+        },
+        "aluminum": {
+          "name": "Aluminum",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 1
+        },
+        "elders": {
+          "name": "Elders' Blood",
+          "quantity": 20,
+          "status": "observado",
+          "source": {
+            "type": "log_passivo",
+            "path": "/home/max/.config/Skua/logs/void_aura_army_anonymous3301.log-20261211.gz",
+            "observed_at": "2026-12-11T00:52:19Z",
+            "scope": "Somente inventário"
+          },
+          "location": "Inventário",
+          "total_account_unknown": true,
+          "reserve_target": 17,
+          "gap_vs_recorded_quantity": 0
+        },
+        "dage_scroll": {
+          "name": "Dage's Scroll Fragment",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 13
+        },
+        "gold_ore": {
+          "name": "Gold",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": null
+        }
+      },
+      "evidence": [
+        {
+          "type": "log_passivo",
+          "path": "/home/max/.config/Skua/logs/void_aura_army_anonymous3301.log-20261211.gz",
+          "observed_at": "2026-12-11T00:52:19Z",
+          "scope": "Somente inventário",
+          "item_count": 57
+        }
+      ],
+      "level": {
+        "value": 100,
+        "status": "confirmado",
+        "source": {
+          "value": 100,
+          "time": "2026-12-11T00:52:18Z",
+          "path": "/home/max/.config/Skua/logs/void_aura_army_anonymous3301.log-20261211.gz"
+        }
+      },
+      "notable_alternatives": [],
+      "next_actions": [
+        "Manter auras no Army atual; não parar para padronização agora.",
+        "Depois das auras, conferir banco, Barium e componentes antes de executar a montagem completa."
+      ],
+      "void_auras": {
+        "quantity": 2545,
+        "target": 7500,
+        "observed_at": "2026-12-11T10:14:16+00:00",
+        "source": "/home/max/.config/Skua/Options/ArmyFarmVoidAuras_VoidAura.sync"
+      }
+    },
+    {
+      "name": "Max Cleiton",
+      "group": "proximo_lote",
+      "reported_present": [
+        "glacial",
+        "northlands",
+        "ei",
+        "cape",
+        "sc",
+        "scythe",
+        "deathlord"
+      ],
+      "reported_missing": [],
+      "reported_acs": 700,
+      "notes": [
+        "Combat Trophy informado como obtido, sem quantidade.",
+        "Deathlord normalizado para a armadura Archfiend DeathLord pelo contexto da sua lista; confirmar nome ao auditar."
+      ],
+      "access": {
+        "saved_profile": false,
+        "credentials_validated_this_task": false,
+        "no_login_attempted": true
+      },
+      "items": {
+        "glacial": {
+          "name": "Glacial Berserker",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        },
+        "frostval": {
+          "name": "Frostval Barbarian",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "northlands": {
+          "name": "Northlands Monk",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        },
+        "sc": {
+          "name": "StoneCrusher",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        },
+        "ei": {
+          "name": "Eternal Inversionist",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        },
+        "lr": {
+          "name": "Legion Revenant",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "vhl": {
+          "name": "Void Highlord",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "ap": {
+          "name": "ArchPaladin",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "loo": {
+          "name": "Lord of Order",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "yami": {
+          "name": "Yami no Ronin",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "dot": {
+          "name": "Dragon of Time",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "ldk": {
+          "name": "Legion DoomKnight",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "cape": {
+          "name": "Cape of Awe",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        },
+        "deathlord": {
+          "name": "Archfiend DeathLord",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        },
+        "blod": {
+          "name": "Blinding Light of Destiny",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "scythe": {
+          "name": "Hollowborn Reaper's Scythe",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        },
+        "drakath": {
+          "name": "Drakath Armor",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "blade_awe": {
+          "name": "Blade of Awe",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "nsod": {
+          "name": "Necrotic Sword of Doom",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "shogun": {
+          "name": "Shogun Paragon Pet",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "dage_items": {
+          "name": "Dage's Birthday Items (conjunto não especificado)",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        }
+      },
+      "resources": {
+        "barium": {
+          "name": "Barium",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 5,
+          "nsod_minimum_from_scratch": 4
+        },
+        "copper": {
+          "name": "Copper",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 1
+        },
+        "silver": {
+          "name": "Silver",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 1
+        },
+        "aluminum": {
+          "name": "Aluminum",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 1
+        },
+        "elders": {
+          "name": "Elders' Blood",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 17
+        },
+        "dage_scroll": {
+          "name": "Dage's Scroll Fragment",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 13
+        },
+        "gold_ore": {
+          "name": "Gold",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": null
+        }
+      },
+      "evidence": [],
+      "level": {
+        "value": null,
+        "status": "a_conferir",
+        "source": "Sem nível real auditado."
+      },
+      "notable_alternatives": [],
+      "next_actions": [
+        "Aguardar perfil/acesso preparado pelo usuário; não tentar login.",
+        "Auditar inventário, banco, nível, ouro e acesso às missões antes de programar farms.",
+        "Conferir Barium e desbloqueio do Mine Crafting; preparar a função da conta no grupo."
+      ]
+    },
+    {
+      "name": "CorsairMarineer",
+      "group": "proximo_lote",
+      "reported_present": [
+        "glacial",
+        "northlands",
+        "ei",
+        "cape",
+        "sc",
+        "scythe",
+        "deathlord"
+      ],
+      "reported_missing": [],
+      "reported_acs": 700,
+      "notes": [
+        "Combat Trophy informado como obtido, sem quantidade.",
+        "Deathlord normalizado para a armadura Archfiend DeathLord pelo contexto da sua lista; confirmar nome ao auditar."
+      ],
+      "access": {
+        "saved_profile": false,
+        "credentials_validated_this_task": false,
+        "no_login_attempted": true
+      },
+      "items": {
+        "glacial": {
+          "name": "Glacial Berserker",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        },
+        "frostval": {
+          "name": "Frostval Barbarian",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "northlands": {
+          "name": "Northlands Monk",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        },
+        "sc": {
+          "name": "StoneCrusher",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        },
+        "ei": {
+          "name": "Eternal Inversionist",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        },
+        "lr": {
+          "name": "Legion Revenant",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "vhl": {
+          "name": "Void Highlord",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "ap": {
+          "name": "ArchPaladin",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "loo": {
+          "name": "Lord of Order",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "yami": {
+          "name": "Yami no Ronin",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "dot": {
+          "name": "Dragon of Time",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "ldk": {
+          "name": "Legion DoomKnight",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "cape": {
+          "name": "Cape of Awe",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        },
+        "deathlord": {
+          "name": "Archfiend DeathLord",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        },
+        "blod": {
+          "name": "Blinding Light of Destiny",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "scythe": {
+          "name": "Hollowborn Reaper's Scythe",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        },
+        "drakath": {
+          "name": "Drakath Armor",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "blade_awe": {
+          "name": "Blade of Awe",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "nsod": {
+          "name": "Necrotic Sword of Doom",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "shogun": {
+          "name": "Shogun Paragon Pet",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "dage_items": {
+          "name": "Dage's Birthday Items (conjunto não especificado)",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        }
+      },
+      "resources": {
+        "barium": {
+          "name": "Barium",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 5,
+          "nsod_minimum_from_scratch": 4
+        },
+        "copper": {
+          "name": "Copper",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 1
+        },
+        "silver": {
+          "name": "Silver",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 1
+        },
+        "aluminum": {
+          "name": "Aluminum",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 1
+        },
+        "elders": {
+          "name": "Elders' Blood",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 17
+        },
+        "dage_scroll": {
+          "name": "Dage's Scroll Fragment",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 13
+        },
+        "gold_ore": {
+          "name": "Gold",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": null
+        }
+      },
+      "evidence": [],
+      "level": {
+        "value": null,
+        "status": "a_conferir",
+        "source": "Sem nível real auditado."
+      },
+      "notable_alternatives": [],
+      "next_actions": [
+        "Aguardar perfil/acesso preparado pelo usuário; não tentar login.",
+        "Auditar inventário, banco, nível, ouro e acesso às missões antes de programar farms.",
+        "Conferir Barium e desbloqueio do Mine Crafting; preparar a função da conta no grupo."
+      ]
+    },
+    {
+      "name": "Ashanyaa",
+      "group": "proximo_lote",
+      "reported_present": [
+        "glacial",
+        "northlands",
+        "ei",
+        "cape",
+        "sc"
+      ],
+      "reported_missing": [],
+      "reported_level": 100,
+      "reported_acs": 700,
+      "reported_resources": {
+        "barium": 2,
+        "aluminum": 0,
+        "elders": 5,
+        "copper": 0,
+        "gold_ore": 0,
+        "dage_scroll": 3
+      },
+      "notes": [
+        "Dage Scroll x3 interpretado como Dage's Scroll Fragment a partir do seu padrão de 13; confirmar o item antes de gastar.",
+        "A lista de classes estava truncada após Stone. Não foram copiados para esta conta os itens de Max Cleiton/CorsairMarineer."
+      ],
+      "access": {
+        "saved_profile": false,
+        "credentials_validated_this_task": false,
+        "no_login_attempted": true
+      },
+      "items": {
+        "glacial": {
+          "name": "Glacial Berserker",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        },
+        "frostval": {
+          "name": "Frostval Barbarian",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "northlands": {
+          "name": "Northlands Monk",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        },
+        "sc": {
+          "name": "StoneCrusher",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        },
+        "ei": {
+          "name": "Eternal Inversionist",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        },
+        "lr": {
+          "name": "Legion Revenant",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "vhl": {
+          "name": "Void Highlord",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "ap": {
+          "name": "ArchPaladin",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "loo": {
+          "name": "Lord of Order",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "yami": {
+          "name": "Yami no Ronin",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "dot": {
+          "name": "Dragon of Time",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "ldk": {
+          "name": "Legion DoomKnight",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "cape": {
+          "name": "Cape of Awe",
+          "status": "informado",
+          "source": "Sua anotação; data original não informada."
+        },
+        "deathlord": {
+          "name": "Archfiend DeathLord",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "blod": {
+          "name": "Blinding Light of Destiny",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "scythe": {
+          "name": "Hollowborn Reaper's Scythe",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "drakath": {
+          "name": "Drakath Armor",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "blade_awe": {
+          "name": "Blade of Awe",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "nsod": {
+          "name": "Necrotic Sword of Doom",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "shogun": {
+          "name": "Shogun Paragon Pet",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "dage_items": {
+          "name": "Dage's Birthday Items (conjunto não especificado)",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        }
+      },
+      "resources": {
+        "barium": {
+          "name": "Barium",
+          "quantity": 2,
+          "status": "informado",
+          "source": "Sua anotação antiga, sem data original.",
+          "reserve_target": 5,
+          "gap_vs_recorded_quantity": 3,
+          "nsod_minimum_from_scratch": 4
+        },
+        "copper": {
+          "name": "Copper",
+          "quantity": 0,
+          "status": "informado",
+          "source": "Sua anotação antiga, sem data original.",
+          "reserve_target": 1,
+          "gap_vs_recorded_quantity": 1
+        },
+        "silver": {
+          "name": "Silver",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 1
+        },
+        "aluminum": {
+          "name": "Aluminum",
+          "quantity": 0,
+          "status": "informado",
+          "source": "Sua anotação antiga, sem data original.",
+          "reserve_target": 1,
+          "gap_vs_recorded_quantity": 1
+        },
+        "elders": {
+          "name": "Elders' Blood",
+          "quantity": 5,
+          "status": "informado",
+          "source": "Sua anotação antiga, sem data original.",
+          "reserve_target": 17,
+          "gap_vs_recorded_quantity": 12
+        },
+        "dage_scroll": {
+          "name": "Dage's Scroll Fragment",
+          "quantity": 3,
+          "status": "informado",
+          "source": "Sua anotação antiga, sem data original.",
+          "reserve_target": 13,
+          "gap_vs_recorded_quantity": 10
+        },
+        "gold_ore": {
+          "name": "Gold",
+          "quantity": 0,
+          "status": "informado",
+          "source": "Sua anotação antiga, sem data original.",
+          "reserve_target": null
+        }
+      },
+      "evidence": [],
+      "level": {
+        "value": 100,
+        "status": "informado",
+        "source": "Sua anotação"
+      },
+      "notable_alternatives": [],
+      "next_actions": [
+        "Aguardar perfil/acesso preparado pelo usuário; não tentar login.",
+        "Auditar inventário, banco, nível, ouro e acesso às missões antes de programar farms.",
+        "Conferir Barium e desbloqueio do Mine Crafting; preparar a função da conta no grupo."
+      ]
+    },
+    {
+      "name": "rafaelxbr999",
+      "group": "candidata_extra",
+      "reported_present": [],
+      "reported_missing": [],
+      "notes": [
+        "Nível 100 confirmado pelo servidor em 10/12/2026 às 16h03, horário de Maceió.",
+        "Dark Star Cape tem exp:1.25; já atende à função de bônus de XP, embora Cape of Awe seja um item diferente."
+      ],
+      "access": {
+        "saved_profile": true,
+        "credentials_validated_this_task": false,
+        "no_login_attempted": true
+      },
+      "items": {
+        "glacial": {
+          "name": "Glacial Berserker",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "frostval": {
+          "name": "Frostval Barbarian",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "northlands": {
+          "name": "Northlands Monk",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "sc": {
+          "name": "StoneCrusher",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "ei": {
+          "name": "Eternal Inversionist",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Eternal Inversionist",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "156",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/rafael_level100.log-20261211.gz",
+              "observed_at": "2026-12-10T11:45:15Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "lr": {
+          "name": "Legion Revenant",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "vhl": {
+          "name": "Void Highlord",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "ap": {
+          "name": "ArchPaladin",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "loo": {
+          "name": "Lord of Order",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "yami": {
+          "name": "Yami no Ronin",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "dot": {
+          "name": "Dragon of Time",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "ldk": {
+          "name": "Legion DoomKnight",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "cape": {
+          "name": "Cape of Awe",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "deathlord": {
+          "name": "Archfiend DeathLord",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "blod": {
+          "name": "Blinding Light of Destiny",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "scythe": {
+          "name": "Hollowborn Reaper's Scythe",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "drakath": {
+          "name": "Drakath Armor",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "blade_awe": {
+          "name": "Blade of Awe",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "nsod": {
+          "name": "Necrotic Sword of Doom",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "shogun": {
+          "name": "Shogun Paragon Pet",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "dage_items": {
+          "name": "Dage's Birthday Items (conjunto não especificado)",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        }
+      },
+      "resources": {
+        "barium": {
+          "name": "Barium",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 5,
+          "nsod_minimum_from_scratch": 4
+        },
+        "copper": {
+          "name": "Copper",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 1
+        },
+        "silver": {
+          "name": "Silver",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 1
+        },
+        "aluminum": {
+          "name": "Aluminum",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 1
+        },
+        "elders": {
+          "name": "Elders' Blood",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 17
+        },
+        "dage_scroll": {
+          "name": "Dage's Scroll Fragment",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 13
+        },
+        "gold_ore": {
+          "name": "Gold",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": null
+        }
+      },
+      "evidence": [
+        {
+          "type": "log_passivo",
+          "path": "/home/max/.config/Skua/logs/rafael_level100.log-20261211.gz",
+          "observed_at": "2026-12-10T11:45:15Z",
+          "scope": "Somente inventário",
+          "item_count": 48
+        }
+      ],
+      "level": {
+        "value": 100,
+        "status": "confirmado",
+        "source": {
+          "value": 100,
+          "time": "2026-12-10T19:03:12Z",
+          "path": "/home/max/.config/Skua/logs/rafael_level100.log-20261211.gz"
+        }
+      },
+      "notable_alternatives": [
+        {
+          "name": "Dark Star Cape",
+          "meta": "cp:1.25,rep:1.25,gold:1.25,exp:1.25",
+          "source": {
+            "type": "log_passivo",
+            "path": "/home/max/.config/Skua/logs/rafael_level100.log-20261211.gz",
+            "observed_at": "2026-12-10T11:45:15Z",
+            "scope": "Somente inventário"
+          }
+        }
+      ],
+      "next_actions": [
+        "Nível 100 concluído: não rodar leveling novamente.",
+        "Auditar banco e bônus de dano antes de entrar como quinta candidata à NSoD.",
+        "Preparar uma classe/rotação adequada à função escolhida; EI está confirmada, suportes avançados não foram localizados no inventário parcial."
+      ]
+    },
+    {
+      "name": "MrPresident BR",
+      "group": "apoio_com_nsod",
+      "reported_present": [],
+      "reported_missing": [],
+      "dump": "mrpresident_br",
+      "notes": [
+        "Já possui NSoD: não refazer a arma para formar a próxima turma."
+      ],
+      "access": {
+        "saved_profile": true,
+        "credentials_validated_this_task": false,
+        "no_login_attempted": true
+      },
+      "items": {
+        "glacial": {
+          "name": "Glacial Berserker",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Glacial Berserker",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "163",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz",
+              "observed_at": "2026-12-10T11:45:12Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "frostval": {
+          "name": "Frostval Barbarian",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Frostval Barbarian",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1813",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz",
+              "observed_at": "2026-12-10T11:45:12Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "northlands": {
+          "name": "Northlands Monk",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Northlands Monk",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1830",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz",
+              "observed_at": "2026-12-10T11:45:12Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "sc": {
+          "name": "StoneCrusher",
+          "status": "confirmado",
+          "evidence": {
+            "name": "StoneCrusher",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "127",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz",
+              "observed_at": "2026-12-10T11:45:12Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "ei": {
+          "name": "Eternal Inversionist",
+          "status": "nao_localizado_dump",
+          "source": "Dump completo de 26/11/2026; pode ter sido adquirido depois."
+        },
+        "lr": {
+          "name": "Legion Revenant",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Legion Revenant",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1820",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz",
+              "observed_at": "2026-12-10T11:45:12Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "vhl": {
+          "name": "Void Highlord",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Void Highlord",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1857",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz",
+              "observed_at": "2026-12-10T11:45:12Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "ap": {
+          "name": "ArchPaladin",
+          "status": "confirmado",
+          "evidence": {
+            "name": "ArchPaladin",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "161",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz",
+              "observed_at": "2026-12-10T11:45:12Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "loo": {
+          "name": "Lord of Order",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Lord of Order",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1827",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz",
+              "observed_at": "2026-12-10T11:45:12Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "yami": {
+          "name": "Yami no Ronin",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Yami no Ronin",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1831",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz",
+              "observed_at": "2026-12-10T11:45:12Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "dot": {
+          "name": "Dragon of Time",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Dragon of Time",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1838",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz",
+              "observed_at": "2026-12-10T11:45:12Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "ldk": {
+          "name": "Legion DoomKnight",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Legion DoomKnight",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "227",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz",
+              "observed_at": "2026-12-10T11:45:12Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "cape": {
+          "name": "Cape of Awe",
+          "status": "nao_localizado_dump",
+          "source": "Dump completo de 26/11/2026; pode ter sido adquirido depois."
+        },
+        "deathlord": {
+          "name": "Archfiend DeathLord",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Archfiend DeathLord",
+            "quantity": 1,
+            "category": "Armor",
+            "location": "Inventário",
+            "meta": "Dragonkin:1.30,Elemental:1.30,Human:1.30,Undead:1.30,Chaos:1.30,AutoAdd",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz",
+              "observed_at": "2026-12-10T11:45:12Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "blod": {
+          "name": "Blinding Light of Destiny",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Blinding Light of Destiny",
+            "quantity": 1,
+            "category": "Axe",
+            "location": "Banco",
+            "meta": "Undead:1.75",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/mrpresident_br_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "scythe": {
+          "name": "Hollowborn Reaper's Scythe",
+          "status": "nao_localizado_dump",
+          "source": "Dump completo de 26/11/2026; pode ter sido adquirido depois."
+        },
+        "drakath": {
+          "name": "Drakath Armor",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Drakath Armor",
+            "quantity": 1,
+            "category": "Armor",
+            "location": "Banco",
+            "meta": "Chaos:1.40",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/mrpresident_br_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "blade_awe": {
+          "name": "Blade of Awe",
+          "status": "nao_localizado_dump",
+          "source": "Dump completo de 26/11/2026; pode ter sido adquirido depois."
+        },
+        "nsod": {
+          "name": "Necrotic Sword of Doom",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Necrotic Sword of Doom",
+            "quantity": 1,
+            "category": "Sword",
+            "location": "Inventário",
+            "meta": "dmgAll:1.51,NoUndo",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz",
+              "observed_at": "2026-12-10T11:45:12Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "shogun": {
+          "name": "Shogun Paragon Pet",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Shogun Paragon Pet",
+            "quantity": 1,
+            "category": "Pet",
+            "location": "Inventário",
+            "meta": "NoSell",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz",
+              "observed_at": "2026-12-10T11:45:12Z",
+              "scope": "Somente inventário"
+            }
+          }
+        },
+        "dage_items": {
+          "name": "Dage's Birthday Items (conjunto não especificado)",
+          "status": "nao_localizado_dump",
+          "source": "Dump completo de 26/11/2026; pode ter sido adquirido depois."
+        }
+      },
+      "resources": {
+        "barium": {
+          "name": "Barium",
+          "quantity": 10,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/mrpresident_br_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Banco",
+          "reserve_target": 5,
+          "gap_vs_recorded_quantity": 0,
+          "nsod_minimum_from_scratch": 4
+        },
+        "copper": {
+          "name": "Copper",
+          "quantity": 10,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/mrpresident_br_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Banco",
+          "reserve_target": 1,
+          "gap_vs_recorded_quantity": 0
+        },
+        "silver": {
+          "name": "Silver",
+          "quantity": 10,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/mrpresident_br_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Banco",
+          "reserve_target": 1,
+          "gap_vs_recorded_quantity": 0
+        },
+        "aluminum": {
+          "name": "Aluminum",
+          "quantity": 10,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/mrpresident_br_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Banco",
+          "reserve_target": 1,
+          "gap_vs_recorded_quantity": 0
+        },
+        "elders": {
+          "name": "Elders' Blood",
+          "quantity": 20,
+          "status": "observado",
+          "source": {
+            "type": "log_passivo",
+            "path": "/home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz",
+            "observed_at": "2026-12-10T11:45:12Z",
+            "scope": "Somente inventário"
+          },
+          "location": "Inventário",
+          "total_account_unknown": true,
+          "reserve_target": 17,
+          "gap_vs_recorded_quantity": 0
+        },
+        "dage_scroll": {
+          "name": "Dage's Scroll Fragment",
+          "quantity": 13,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/mrpresident_br_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Banco",
+          "reserve_target": 13,
+          "gap_vs_recorded_quantity": 0
+        },
+        "gold_ore": {
+          "name": "Gold",
+          "quantity": 10,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/mrpresident_br_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Banco",
+          "reserve_target": null
+        }
+      },
+      "evidence": [
+        {
+          "type": "dump_completo",
+          "path": "/home/max/.config/Skua/account_dumps/mrpresident_br_full_account.json",
+          "observed_at": "2026-11-26",
+          "scope": "Inventário e banco; fotografia histórica",
+          "item_count": 609
+        },
+        {
+          "type": "log_passivo",
+          "path": "/home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz",
+          "observed_at": "2026-12-10T11:45:12Z",
+          "scope": "Somente inventário",
+          "item_count": 186
+        }
+      ],
+      "level": {
+        "value": 100,
+        "status": "confirmado",
+        "source": {
+          "value": 100,
+          "time": "2026-12-10T11:45:11Z",
+          "path": "/home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz"
+        }
+      },
+      "notable_alternatives": [],
+      "next_actions": [
+        "Não refazer a NSoD. Usar como referência ou apoio quando solicitado."
+      ]
+    },
+    {
+      "name": "Little_mett",
+      "group": "apoio_com_nsod",
+      "reported_present": [],
+      "reported_missing": [],
+      "dump": "little_mett",
+      "notes": [
+        "Já possui NSoD: não refazer a arma.",
+        "Ascended Light of Destiny está no dump com Undead:1.75; atende à função de dano contra mortos-vivos, sem comprovar posse do BLoD original."
+      ],
+      "access": {
+        "saved_profile": true,
+        "credentials_validated_this_task": false,
+        "no_login_attempted": true
+      },
+      "items": {
+        "glacial": {
+          "name": "Glacial Berserker",
+          "status": "nao_localizado_dump",
+          "source": "Dump completo de 26/11/2026; pode ter sido adquirido depois."
+        },
+        "frostval": {
+          "name": "Frostval Barbarian",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Frostval Barbarian",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1813",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "northlands": {
+          "name": "Northlands Monk",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Northlands Monk",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1830",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "sc": {
+          "name": "StoneCrusher",
+          "status": "confirmado",
+          "evidence": {
+            "name": "StoneCrusher",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "127",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "ei": {
+          "name": "Eternal Inversionist",
+          "status": "nao_localizado_dump",
+          "source": "Dump completo de 26/11/2026; pode ter sido adquirido depois."
+        },
+        "lr": {
+          "name": "Legion Revenant",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Legion Revenant",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1820",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "vhl": {
+          "name": "Void Highlord",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Void Highlord",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1857",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "ap": {
+          "name": "ArchPaladin",
+          "status": "confirmado",
+          "evidence": {
+            "name": "ArchPaladin",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "161",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "loo": {
+          "name": "Lord of Order",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Lord of Order",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1827",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "yami": {
+          "name": "Yami no Ronin",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Yami no Ronin",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1831",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "dot": {
+          "name": "Dragon of Time",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Dragon of Time",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1838",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "ldk": {
+          "name": "Legion DoomKnight",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Legion DoomKnight",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "227",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "cape": {
+          "name": "Cape of Awe",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Cape of Awe",
+            "quantity": 1,
+            "category": "Cape",
+            "location": "Banco",
+            "meta": "cp:1.25,gold:1.25,rep:1.25,exp:1.25",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "deathlord": {
+          "name": "Archfiend DeathLord",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Archfiend DeathLord",
+            "quantity": 1,
+            "category": "Armor",
+            "location": "Inventário",
+            "meta": "Dragonkin:1.30,Elemental:1.30,Human:1.30,Undead:1.30,Chaos:1.30,AutoAdd",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "blod": {
+          "name": "Blinding Light of Destiny",
+          "status": "nao_localizado_dump",
+          "source": "Dump completo de 26/11/2026; pode ter sido adquirido depois."
+        },
+        "scythe": {
+          "name": "Hollowborn Reaper's Scythe",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Hollowborn Reaper's Scythe",
+            "quantity": 1,
+            "category": "Polearm",
+            "location": "Banco",
+            "meta": "dmgAll:1.40",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "drakath": {
+          "name": "Drakath Armor",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Drakath Armor",
+            "quantity": 1,
+            "category": "Armor",
+            "location": "Banco",
+            "meta": "Chaos:1.40",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "blade_awe": {
+          "name": "Blade of Awe",
+          "status": "nao_localizado_dump",
+          "source": "Dump completo de 26/11/2026; pode ter sido adquirido depois."
+        },
+        "nsod": {
+          "name": "Necrotic Sword of Doom",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Necrotic Sword of Doom",
+            "quantity": 1,
+            "category": "Sword",
+            "location": "Inventário",
+            "meta": "dmgAll:1.51,NoUndo",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "shogun": {
+          "name": "Shogun Paragon Pet",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Shogun Paragon Pet",
+            "quantity": 1,
+            "category": "Pet",
+            "location": "Banco",
+            "meta": "NoSell",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "dage_items": {
+          "name": "Dage's Birthday Items (conjunto não especificado)",
+          "status": "nao_localizado_dump",
+          "source": "Dump completo de 26/11/2026; pode ter sido adquirido depois."
+        }
+      },
+      "resources": {
+        "barium": {
+          "name": "Barium",
+          "quantity": 10,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Banco",
+          "reserve_target": 5,
+          "gap_vs_recorded_quantity": 0,
+          "nsod_minimum_from_scratch": 4
+        },
+        "copper": {
+          "name": "Copper",
+          "quantity": 10,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Banco",
+          "reserve_target": 1,
+          "gap_vs_recorded_quantity": 0
+        },
+        "silver": {
+          "name": "Silver",
+          "quantity": 10,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Banco",
+          "reserve_target": 1,
+          "gap_vs_recorded_quantity": 0
+        },
+        "aluminum": {
+          "name": "Aluminum",
+          "quantity": 10,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Banco",
+          "reserve_target": 1,
+          "gap_vs_recorded_quantity": 0
+        },
+        "elders": {
+          "name": "Elders' Blood",
+          "quantity": 20,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Inventário",
+          "reserve_target": 17,
+          "gap_vs_recorded_quantity": 0
+        },
+        "dage_scroll": {
+          "name": "Dage's Scroll Fragment",
+          "quantity": 13,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Banco",
+          "reserve_target": 13,
+          "gap_vs_recorded_quantity": 0
+        },
+        "gold_ore": {
+          "name": "Gold",
+          "quantity": 10,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Banco",
+          "reserve_target": null
+        }
+      },
+      "evidence": [
+        {
+          "type": "dump_completo",
+          "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
+          "observed_at": "2026-11-26",
+          "scope": "Inventário e banco; fotografia histórica",
+          "item_count": 732
+        }
+      ],
+      "level": {
+        "value": null,
+        "status": "a_conferir",
+        "source": "Sem nível real auditado."
+      },
+      "notable_alternatives": [
+        {
+          "name": "Ascended Light of Destiny",
+          "meta": "Undead:1.75,rep:1.05",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          }
+        }
+      ],
+      "next_actions": [
+        "Não refazer a NSoD. Usar como referência ou apoio quando solicitado."
+      ]
+    },
+    {
+      "name": "bengt of worlds",
+      "group": "principal",
+      "reported_present": [],
+      "reported_missing": [],
+      "dump": "bengt_of_worlds",
+      "notes": [
+        "Conta principal; já possui NSoD. Separada da fila de alts.",
+        "Acesso anterior documentado na conversa, mas sem perfil próprio listado no gerenciador atual."
+      ],
+      "access": {
+        "saved_profile": false,
+        "credentials_validated_this_task": false,
+        "no_login_attempted": true
+      },
+      "items": {
+        "glacial": {
+          "name": "Glacial Berserker",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Glacial Berserker",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "163",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/bengt_of_worlds_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "frostval": {
+          "name": "Frostval Barbarian",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Frostval Barbarian",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1813",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/bengt_of_worlds_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "northlands": {
+          "name": "Northlands Monk",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Northlands Monk",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1830",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/bengt_of_worlds_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "sc": {
+          "name": "StoneCrusher",
+          "status": "confirmado",
+          "evidence": {
+            "name": "StoneCrusher",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "127",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/bengt_of_worlds_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "ei": {
+          "name": "Eternal Inversionist",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Eternal Inversionist",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "156",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/bengt_of_worlds_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "lr": {
+          "name": "Legion Revenant",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Legion Revenant",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1820",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/bengt_of_worlds_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "vhl": {
+          "name": "Void Highlord",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Void Highlord",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1857",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/bengt_of_worlds_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "ap": {
+          "name": "ArchPaladin",
+          "status": "confirmado",
+          "evidence": {
+            "name": "ArchPaladin",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "161",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/bengt_of_worlds_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "loo": {
+          "name": "Lord of Order",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Lord of Order",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1827",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/bengt_of_worlds_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "yami": {
+          "name": "Yami no Ronin",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Yami no Ronin",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1831",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/bengt_of_worlds_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "dot": {
+          "name": "Dragon of Time",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Dragon of Time",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "1838",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/bengt_of_worlds_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "ldk": {
+          "name": "Legion DoomKnight",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Legion DoomKnight",
+            "quantity": 302500,
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "227",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/bengt_of_worlds_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "cape": {
+          "name": "Cape of Awe",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Cape of Awe",
+            "quantity": 1,
+            "category": "Cape",
+            "location": "Inventário",
+            "meta": "cp:1.25,gold:1.25,rep:1.25,exp:1.25",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/bengt_of_worlds_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "deathlord": {
+          "name": "Archfiend DeathLord",
+          "status": "nao_localizado_dump",
+          "source": "Dump completo de 26/11/2026; pode ter sido adquirido depois."
+        },
+        "blod": {
+          "name": "Blinding Light of Destiny",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Blinding Light of Destiny",
+            "quantity": 1,
+            "category": "Axe",
+            "location": "Banco",
+            "meta": "Undead:1.75",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/bengt_of_worlds_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "scythe": {
+          "name": "Hollowborn Reaper's Scythe",
+          "status": "nao_localizado_dump",
+          "source": "Dump completo de 26/11/2026; pode ter sido adquirido depois."
+        },
+        "drakath": {
+          "name": "Drakath Armor",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Drakath Armor",
+            "quantity": 1,
+            "category": "Armor",
+            "location": "Banco",
+            "meta": "Chaos:1.40",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/bengt_of_worlds_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "blade_awe": {
+          "name": "Blade of Awe",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Blade of Awe",
+            "quantity": 1,
+            "category": "Sword",
+            "location": "Banco",
+            "meta": "Undead:1.10,Dragonkin:1.10,Human:1.10,Elemental:1.10,Chaos:1.10",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/bengt_of_worlds_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "nsod": {
+          "name": "Necrotic Sword of Doom",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Necrotic Sword of Doom",
+            "quantity": 1,
+            "category": "Sword",
+            "location": "Inventário",
+            "meta": "dmgAll:1.51,NoUndo",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/bengt_of_worlds_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "shogun": {
+          "name": "Shogun Paragon Pet",
+          "status": "confirmado",
+          "evidence": {
+            "name": "Shogun Paragon Pet",
+            "quantity": 1,
+            "category": "Pet",
+            "location": "Banco",
+            "meta": "NoSell",
+            "source": {
+              "type": "dump_completo",
+              "path": "/home/max/.config/Skua/account_dumps/bengt_of_worlds_full_account.json",
+              "observed_at": "2026-11-26",
+              "scope": "Inventário e banco; fotografia histórica"
+            }
+          }
+        },
+        "dage_items": {
+          "name": "Dage's Birthday Items (conjunto não especificado)",
+          "status": "nao_localizado_dump",
+          "source": "Dump completo de 26/11/2026; pode ter sido adquirido depois."
+        }
+      },
+      "resources": {
+        "barium": {
+          "name": "Barium",
+          "quantity": 10,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/bengt_of_worlds_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Banco",
+          "reserve_target": 5,
+          "gap_vs_recorded_quantity": 0,
+          "nsod_minimum_from_scratch": 4
+        },
+        "copper": {
+          "name": "Copper",
+          "quantity": 10,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/bengt_of_worlds_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Banco",
+          "reserve_target": 1,
+          "gap_vs_recorded_quantity": 0
+        },
+        "silver": {
+          "name": "Silver",
+          "quantity": 10,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/bengt_of_worlds_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Banco",
+          "reserve_target": 1,
+          "gap_vs_recorded_quantity": 0
+        },
+        "aluminum": {
+          "name": "Aluminum",
+          "quantity": 10,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/bengt_of_worlds_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Banco",
+          "reserve_target": 1,
+          "gap_vs_recorded_quantity": 0
+        },
+        "elders": {
+          "name": "Elders' Blood",
+          "quantity": 13,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/bengt_of_worlds_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Inventário",
+          "reserve_target": 17,
+          "gap_vs_recorded_quantity": 4
+        },
+        "dage_scroll": {
+          "name": "Dage's Scroll Fragment",
+          "quantity": 13,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/bengt_of_worlds_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Banco",
+          "reserve_target": 13,
+          "gap_vs_recorded_quantity": 0
+        },
+        "gold_ore": {
+          "name": "Gold",
+          "quantity": 10,
+          "status": "observado",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/bengt_of_worlds_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          },
+          "location": "Banco",
+          "reserve_target": null
+        }
+      },
+      "evidence": [
+        {
+          "type": "dump_completo",
+          "path": "/home/max/.config/Skua/account_dumps/bengt_of_worlds_full_account.json",
+          "observed_at": "2026-11-26",
+          "scope": "Inventário e banco; fotografia histórica",
+          "item_count": 1764
+        }
+      ],
+      "level": {
+        "value": null,
+        "status": "a_conferir",
+        "source": "Sem nível real auditado."
+      },
+      "notable_alternatives": [
+        {
+          "name": "Ascended Light of Destiny",
+          "meta": "Undead:1.75,rep:1.05",
+          "source": {
+            "type": "dump_completo",
+            "path": "/home/max/.config/Skua/account_dumps/bengt_of_worlds_full_account.json",
+            "observed_at": "2026-11-26",
+            "scope": "Inventário e banco; fotografia histórica"
+          }
+        }
+      ],
+      "next_actions": [
+        "Não refazer a NSoD. Usar como referência ou apoio quando solicitado."
+      ]
+    },
+    {
+      "name": "Kreitus",
+      "group": "reserva_nao_auditada",
+      "reported_present": [],
+      "reported_missing": [],
+      "notes": [
+        "Conta citada anteriormente na conversa; sem perfil salvo nem dump completo localizado.",
+        "Não incluída entre as quatro novas escolhidas; candidata a sexta somente se você confirmar e autorizar auditoria."
+      ],
+      "access": {
+        "saved_profile": false,
+        "credentials_validated_this_task": false,
+        "no_login_attempted": true
+      },
+      "items": {
+        "glacial": {
+          "name": "Glacial Berserker",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "frostval": {
+          "name": "Frostval Barbarian",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "northlands": {
+          "name": "Northlands Monk",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "sc": {
+          "name": "StoneCrusher",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "ei": {
+          "name": "Eternal Inversionist",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "lr": {
+          "name": "Legion Revenant",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "vhl": {
+          "name": "Void Highlord",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "ap": {
+          "name": "ArchPaladin",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "loo": {
+          "name": "Lord of Order",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "yami": {
+          "name": "Yami no Ronin",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "dot": {
+          "name": "Dragon of Time",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "ldk": {
+          "name": "Legion DoomKnight",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "cape": {
+          "name": "Cape of Awe",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "deathlord": {
+          "name": "Archfiend DeathLord",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "blod": {
+          "name": "Blinding Light of Destiny",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "scythe": {
+          "name": "Hollowborn Reaper's Scythe",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "drakath": {
+          "name": "Drakath Armor",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "blade_awe": {
+          "name": "Blade of Awe",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "nsod": {
+          "name": "Necrotic Sword of Doom",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "shogun": {
+          "name": "Shogun Paragon Pet",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        },
+        "dage_items": {
+          "name": "Dage's Birthday Items (conjunto não especificado)",
+          "status": "a_conferir",
+          "source": "Sem informação suficiente; inventário parcial não audita banco."
+        }
+      },
+      "resources": {
+        "barium": {
+          "name": "Barium",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 5,
+          "nsod_minimum_from_scratch": 4
+        },
+        "copper": {
+          "name": "Copper",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 1
+        },
+        "silver": {
+          "name": "Silver",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 1
+        },
+        "aluminum": {
+          "name": "Aluminum",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 1
+        },
+        "elders": {
+          "name": "Elders' Blood",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 17
+        },
+        "dage_scroll": {
+          "name": "Dage's Scroll Fragment",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": 13
+        },
+        "gold_ore": {
+          "name": "Gold",
+          "quantity": null,
+          "status": "a_conferir",
+          "source": "Sem contagem informada.",
+          "reserve_target": null
+        }
+      },
+      "evidence": [],
+      "level": {
+        "value": null,
+        "status": "a_conferir",
+        "source": "Sem nível real auditado."
+      },
+      "notable_alternatives": [],
+      "next_actions": [
+        "Aguardar confirmação de uso e cadastro local; não tentar acessar."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Legion: guia oficial (Undead Warrior 1200 ACs)",
+      "url": "https://www.aq.com/lore/guides/legionguide"
+    },
+    {
+      "title": "Lord of Order: 10 missões diárias (oficial)",
+      "url": "https://www.aq.com/gamedesignnotes/lordoforderclass-7599"
+    },
+    {
+      "title": "Dage's Scroll Fragment: diário para Drakath Armor",
+      "url": "https://aqwwiki.wikidot.com/dage-s-scroll-fragment"
+    },
+    {
+      "title": "Receitas de montagem da NSoD",
+      "url": "https://aqwwiki.wikidot.com/necrotic-sword-of-doom-shop"
+    },
+    {
+      "title": "Northlands Monk: sazonal",
+      "url": "https://aqwwiki.wikidot.com/northlands-monk-class-free-player"
+    }
+  ]
+}
