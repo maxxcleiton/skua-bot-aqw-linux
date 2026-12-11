@@ -105,7 +105,7 @@ launch_account "LeesDragon Prime" "leesdragon_prime"
 launch_account "Bella of Worlds" "bella_of_worlds"
 
 echo "Void Aura Army launcher active for four accounts."
-logout_loop_since=-1
+health_failure_since=-1
 while :; do
     for i in "${!PIDS[@]}"; do
         pid="${PIDS[$i]}"
@@ -114,19 +114,20 @@ while :; do
             exit 1
         fi
     done
-    # A disconnected Flash process can remain alive while repeatedly logging
-    # out. Restart the group only if that state persists for two minutes.
+    # Recover logout loops or a member whose stage heartbeat is stale for
+    # 30 minutes while peers have moved ahead. Require two minutes of failure.
     if python3 /home/max/Skua-Linux/CustomScripts/Runtime/check_logout_loop.py \
+        --stage-sync "$SYNC_DIR/ArmyFarmVoidAuras_stage.sync" \
         "$LOG_DIR/void_aura_army_anonymous3301.log" \
         "$LOG_DIR/void_aura_army_the_borges_warrion.log" \
         "$LOG_DIR/void_aura_army_leesdragon_prime.log" \
         "$LOG_DIR/void_aura_army_bella_of_worlds.log"; then
-        logout_loop_since=-1
+        health_failure_since=-1
     else
-        if ((logout_loop_since < 0)); then
-            logout_loop_since=$SECONDS
-        elif ((SECONDS - logout_loop_since >= 120)); then
-            echo "Army logout loop persisted for two minutes; restarting the group."
+        if ((health_failure_since < 0)); then
+            health_failure_since=$SECONDS
+        elif ((SECONDS - health_failure_since >= 120)); then
+            echo "Army health failure persisted for two minutes; restarting the group."
             exit 1
         fi
     fi

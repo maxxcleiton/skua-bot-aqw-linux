@@ -33,7 +33,7 @@ public class ArmyFarmVoidAuras
 
     public List<IOption> Options = new()
     {
-        new Option<int>("Quantity", "Void Aura Quantity", "Number of Void Auras to farm.", 7600),
+        new Option<int>("Quantity", "Void Aura Quantity", "Number of Void Auras to farm (inventory limit: 7500).", 7500),
         new Option<int>("ArmySize", "Army Size", "How many players are in this Void Aura army (including yourself).", 4),
         new Option<bool>("UseArmySync", "Enable Army Sync", "Use army sync to coordinate Void Aura and essence progress.", true),
         new Option<bool>("EnableClassSync", "Enable Class Sync", "Auto-equip classes from the army class presets before farming starts.", true),
@@ -65,7 +65,7 @@ public class ArmyFarmVoidAuras
     {
         Core.SetOptions();
 
-        int quant = Bot.Config!.Get<int>("Quantity");
+        int quant = System.Math.Clamp(Bot.Config!.Get<int>("Quantity"), 1, 7500);
         int armySize = Bot.Config.Get<int>("ArmySize");
         bool useArmySync = Bot.Config.Get<bool>("UseArmySync");
         bool enableClassSync = Bot.Config.Get<bool>("EnableClassSync");
@@ -81,7 +81,7 @@ public class ArmyFarmVoidAuras
         Core.SetOptions(false);
     }
 
-    public void VoidAuras(int quant = 7600, bool useArmySync = false)
+    public void VoidAuras(int quant = 7500, bool useArmySync = false)
     {
         if (!useArmySync && Core.CheckInventory("Void Aura", quant))
             return;
@@ -91,7 +91,7 @@ public class ArmyFarmVoidAuras
         RetrieveVoidAuras(quant, useArmySync);
     }
 
-    public void RetrieveVoidAuras(int quant = 7600, bool useArmySync = false)
+    public void RetrieveVoidAuras(int quant = 7500, bool useArmySync = false)
     {
         if (!useArmySync && Core.CheckInventory("Void Aura", quant))
             return;
