@@ -1,0 +1,16 @@
+Scripts-base: https://github.com/auqw/Scripts/tree/Skua
+Commit consultado: 4377acca3f6dc440496b252f53cee4a029a3b14f
+Copiados em 11/12/2026 para preservar a seleção usada neste farm.
+
+NorthlandsMonk.cs: Seasonal/Frostvale/NorthlandsMonk.cs
+FrostvalBarbarian.cs: Seasonal/Frostvale/FrostvalBarbarian.cs
+GlacialBerserker.cs: Other/Classes/REP-based/GlacialBerserker.cs
+StoneCrusher.cs: Other/Classes/REP-based/StoneCrusher.cs
+
+Orquestração própria: ../RafaelClasses.cs.
+Usa os Core/dependências oficiais já instalados em ~/.config/Skua/Scripts.
+Não sobrescreve o repositório de scripts oficial.
+Frostval Barbarian fica pendente enquanto não houver 5 Crypto Tokens ou Infernal Ice Heart.
+A diária é tentada em cada execução; o script não reinicia automaticamente a cada dia.
+Relançar: python3 /home/max/Skua-Linux/CustomScripts/Farm/start_rafael_classes.py
+Ajudante: mesmo comando com argumento "MrPresident BR" (não duplicar sessões).

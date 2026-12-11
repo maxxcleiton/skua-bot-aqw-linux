@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11T08:32:02.377848-03:00",
+  "updated_at": "2026-12-11T08:46:06.891677-03:00",
   "purpose": "Controle de padronização das contas e planejamento da próxima leva da NSoD; não é um handoff.",
   "instructions_for_future_updates": [
     "Ler accounts-state.json e CONTROLE_CONTAS.txt antes de iniciar novos farms.",
@@ -2858,10 +2858,30 @@
         }
       ],
       "next_actions": [
-        "Nível 100 concluído: não rodar leveling novamente.",
-        "Auditar banco e bônus de dano antes de entrar como quinta candidata à NSoD.",
-        "Preparar uma classe/rotação adequada à função escolhida; EI está confirmada, suportes avançados não foram localizados no inventário parcial."
-      ]
+        "Concluir a preparação de classes solicitada em current_request.",
+        "Verificar os resultados no log rafael_classes.log; só marcar posse com confirmação.",
+        "Se Frostval Barbarian ficar pendente por Crypto Tokens, completar diárias restantes antes de repetir o script.",
+        "Depois, retomar a auditoria/preparação da próxima leva da NSoD."
+      ],
+      "current_request": {
+        "requested_at": "2026-12-11",
+        "goal": [
+          "Northlands Monk",
+          "Frostval Barbarian",
+          "Glacial Berserker",
+          "StoneCrusher"
+        ],
+        "helper": "MrPresident BR",
+        "helper_class": "Legion Revenant",
+        "server": "Twig",
+        "private_room": 1314,
+        "script": "/home/max/Skua-Linux/CustomScripts/Farm/RafaelClasses.cs",
+        "launcher": "/home/max/Skua-Linux/CustomScripts/Farm/start_rafael_classes.py",
+        "status": "Em execução: diária Crypto Token concluída e token guardado; Rafael e MrPresident BR confirmadas na mesma sala frozensoul-1314, célula r4, ambas em combate contra a Frozensoul Queen para Northlands Monk.",
+        "daily_gate": "Frostval Barbarian: 5 Crypto Tokens ou Infernal Ice Heart; tentar diária e adiar esta classe se faltar material.",
+        "validated_at": "2026-12-11T08:50:07.418951-03:00",
+        "validation_source": "Logs rafael_classes.log / rafael_classes_helper.log e snapshots TCP locais das duas contas."
+      }
     },
     {
       "name": "MrPresident BR",
