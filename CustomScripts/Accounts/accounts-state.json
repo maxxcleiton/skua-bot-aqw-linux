@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11T08:46:06.891677-03:00",
+  "updated_at": "2026-12-11T12:57:32.875664-03:00",
   "purpose": "Controle de padronização das contas e planejamento da próxima leva da NSoD; não é um handoff.",
   "instructions_for_future_updates": [
     "Ler accounts-state.json e CONTROLE_CONTAS.txt antes de iniciar novos farms.",
@@ -2858,10 +2858,8 @@
         }
       ],
       "next_actions": [
-        "Concluir a preparação de classes solicitada em current_request.",
-        "Verificar os resultados no log rafael_classes.log; só marcar posse com confirmação.",
-        "Se Frostval Barbarian ficar pendente por Crypto Tokens, completar diárias restantes antes de repetir o script.",
-        "Depois, retomar a auditoria/preparação da próxima leva da NSoD."
+        "Manter fechada até nova solicitação.",
+        "Ao retomar, conferir as classes obtidas durante o farm de inverno interrompido."
       ],
       "current_request": {
         "requested_at": "2026-12-11",
@@ -2877,7 +2875,7 @@
         "private_room": 1314,
         "script": "/home/max/Skua-Linux/CustomScripts/Farm/RafaelClasses.cs",
         "launcher": "/home/max/Skua-Linux/CustomScripts/Farm/start_rafael_classes.py",
-        "status": "Em execução: diária Crypto Token concluída e token guardado; Rafael e MrPresident BR confirmadas na mesma sala frozensoul-1314, célula r4, ambas em combate contra a Frozensoul Queen para Northlands Monk.",
+        "status": "Pausado por solicitação do usuário em 11/12/2026; conta fechada para dar lugar à rafaelx99.",
         "daily_gate": "Frostval Barbarian: 5 Crypto Tokens ou Infernal Ice Heart; tentar diária e adiar esta classe se faltar material.",
         "validated_at": "2026-12-11T08:50:07.418951-03:00",
         "validation_source": "Logs rafael_classes.log / rafael_classes_helper.log e snapshots TCP locais das duas contas."
@@ -4422,6 +4420,200 @@
       "next_actions": [
         "Aguardar confirmação de uso e cadastro local; não tentar acessar."
       ]
+    },
+    {
+      "name": "rafaelx99",
+      "group": "leveling",
+      "reported_present": [],
+      "reported_missing": [],
+      "notes": [
+        "Conta diferente de rafaelxbr999, que já chegou ao nível 100."
+      ],
+      "access": {
+        "saved_profile": true,
+        "credentials_validated_this_task": false,
+        "no_login_attempted": false,
+        "last_authentication_result": "Login/senha recusados pelo endpoint oficial em 11/12/2026; não repetir tentativas até o usuário ajustar."
+      },
+      "items": {
+        "glacial": {
+          "name": "Glacial Berserker",
+          "status": "a_conferir",
+          "source": "Conta nova neste controle; inventário e banco não auditados."
+        },
+        "frostval": {
+          "name": "Frostval Barbarian",
+          "status": "a_conferir",
+          "source": "Conta nova neste controle; inventário e banco não auditados."
+        },
+        "northlands": {
+          "name": "Northlands Monk",
+          "status": "a_conferir",
+          "source": "Conta nova neste controle; inventário e banco não auditados."
+        },
+        "sc": {
+          "name": "StoneCrusher",
+          "status": "a_conferir",
+          "source": "Conta nova neste controle; inventário e banco não auditados."
+        },
+        "ei": {
+          "name": "Eternal Inversionist",
+          "status": "a_conferir",
+          "source": "Conta nova neste controle; inventário e banco não auditados."
+        },
+        "lr": {
+          "name": "Legion Revenant",
+          "status": "a_conferir",
+          "source": "Conta nova neste controle; inventário e banco não auditados."
+        },
+        "vhl": {
+          "name": "Void Highlord",
+          "status": "a_conferir",
+          "source": "Conta nova neste controle; inventário e banco não auditados."
+        },
+        "ap": {
+          "name": "ArchPaladin",
+          "status": "a_conferir",
+          "source": "Conta nova neste controle; inventário e banco não auditados."
+        },
+        "loo": {
+          "name": "Lord of Order",
+          "status": "a_conferir",
+          "source": "Conta nova neste controle; inventário e banco não auditados."
+        },
+        "yami": {
+          "name": "Yami no Ronin",
+          "status": "a_conferir",
+          "source": "Conta nova neste controle; inventário e banco não auditados."
+        },
+        "dot": {
+          "name": "Dragon of Time",
+          "status": "a_conferir",
+          "source": "Conta nova neste controle; inventário e banco não auditados."
+        },
+        "ldk": {
+          "name": "Legion DoomKnight",
+          "status": "a_conferir",
+          "source": "Conta nova neste controle; inventário e banco não auditados."
+        },
+        "cape": {
+          "name": "Cape of Awe",
+          "status": "a_conferir",
+          "source": "Conta nova neste controle; inventário e banco não auditados."
+        },
+        "deathlord": {
+          "name": "Archfiend DeathLord",
+          "status": "a_conferir",
+          "source": "Conta nova neste controle; inventário e banco não auditados."
+        },
+        "blod": {
+          "name": "Blinding Light of Destiny",
+          "status": "a_conferir",
+          "source": "Conta nova neste controle; inventário e banco não auditados."
+        },
+        "scythe": {
+          "name": "Hollowborn Reaper's Scythe",
+          "status": "a_conferir",
+          "source": "Conta nova neste controle; inventário e banco não auditados."
+        },
+        "drakath": {
+          "name": "Drakath Armor",
+          "status": "a_conferir",
+          "source": "Conta nova neste controle; inventário e banco não auditados."
+        },
+        "blade_awe": {
+          "name": "Blade of Awe",
+          "status": "a_conferir",
+          "source": "Conta nova neste controle; inventário e banco não auditados."
+        },
+        "nsod": {
+          "name": "Necrotic Sword of Doom",
+          "status": "a_conferir",
+          "source": "Conta nova neste controle; inventário e banco não auditados."
+        },
+        "shogun": {
+          "name": "Shogun Paragon Pet",
+          "status": "a_conferir",
+          "source": "Conta nova neste controle; inventário e banco não auditados."
+        },
+        "dage_items": {
+          "name": "Dage's Birthday Items (conjunto não especificado)",
+          "status": "a_conferir",
+          "source": "Conta nova neste controle; inventário e banco não auditados."
+        }
+      },
+      "resources": {
+        "barium": {
+          "name": "Barium",
+          "quantity": null,
+          "status": "a_conferir",
+          "reserve_target": 5,
+          "source": "Não auditado."
+        },
+        "copper": {
+          "name": "Copper",
+          "quantity": null,
+          "status": "a_conferir",
+          "reserve_target": 1,
+          "source": "Não auditado."
+        },
+        "silver": {
+          "name": "Silver",
+          "quantity": null,
+          "status": "a_conferir",
+          "reserve_target": 1,
+          "source": "Não auditado."
+        },
+        "aluminum": {
+          "name": "Aluminum",
+          "quantity": null,
+          "status": "a_conferir",
+          "reserve_target": 1,
+          "source": "Não auditado."
+        },
+        "elders": {
+          "name": "Elders' Blood",
+          "quantity": null,
+          "status": "a_conferir",
+          "reserve_target": 17,
+          "source": "Não auditado."
+        },
+        "dage_scroll": {
+          "name": "Dage's Scroll Fragment",
+          "quantity": null,
+          "status": "a_conferir",
+          "reserve_target": 13,
+          "source": "Não auditado."
+        },
+        "gold_ore": {
+          "name": "Gold",
+          "quantity": null,
+          "status": "a_conferir",
+          "reserve_target": null,
+          "source": "Não auditado."
+        }
+      },
+      "evidence": [],
+      "level": {
+        "value": null,
+        "status": "a_conferir",
+        "source": "Aguardando login para obter o nível real."
+      },
+      "notable_alternatives": [],
+      "next_actions": [
+        "Aguardar o usuário corrigir o acesso e solicitar retomada.",
+        "Depois validar nível real e usar o farm preparado com ajuda da MrPresident."
+      ],
+      "current_request": {
+        "requested_at": "2026-12-11",
+        "goal": "Nível 100",
+        "helper": "MrPresident BR",
+        "helper_class": "Legion Revenant",
+        "server": "Twig",
+        "private_room": 1314,
+        "script": "/home/max/Skua-Linux/CustomScripts/Farm/RafaelLevel100.cs",
+        "status": "Pausado pelo usuário: somente Army deve ficar ligado enquanto ele ajusta o acesso da rafaelx99. Rafael e MrPresident fechadas."
+      }
     }
   ],
   "sources": [

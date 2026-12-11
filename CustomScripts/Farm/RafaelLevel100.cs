@@ -53,7 +53,12 @@ public class RafaelLevel100
             core.Logger($"XP cape equipped: {bot.Inventory.IsEquipped(xpCape)}.");
         }
         CoreFarms farms = new();
-        if (bot.Player.Level >= 75 && FarmShadowBattleon(bot, core, farms))
+        core.PrivateRooms = true;
+        core.PrivateRoomNumber = 1314;
+        // Reach the map's level requirement first, then switch to medal quests.
+        while (!bot.ShouldExit && bot.Player.Level < 75)
+            farms.Experience(Math.Min(bot.Player.Level + 1, 75));
+        if (!bot.ShouldExit && bot.Player.Level >= 75 && FarmShadowBattleon(bot, core, farms))
             core.Logger($"Shadowbattleon level farm ended at level {bot.Player.Level}.");
         else
         {

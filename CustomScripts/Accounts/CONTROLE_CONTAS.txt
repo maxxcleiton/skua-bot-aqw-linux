@@ -18,14 +18,13 @@ COMO LER E ATUALIZAR
 - A CONFERIR nunca significa 0/1. Verificar inventário E banco antes de farmar.
 - Esta atualização foi feita sem login em contas novas e sem alterar o farm em execução.
 
-PEDIDO EM EXECUÇÃO — RAFAEL (11/12/2026)
-Northlands Monk, Frostval Barbarian, Glacial Berserker e StoneCrusher.
-MrPresident BR como ajudante de Legion Revenant, servidor Twig, sala privada 1314.
-Validado: diária Crypto Token concluída; Rafael e MrPresident juntas em frozensoul-1314, célula r4, ambas em combate pelo Northlands Monk.
-Classes ainda NÃO marcadas como obtidas.
-Frostval Barbarian depende de 5 Crypto Tokens ou Infernal Ice Heart; a diária é tentada e a classe fica pendente se faltar material.
-Script: /home/max/Skua-Linux/CustomScripts/Farm/RafaelClasses.cs
-Log: /home/max/.config/Skua/logs/rafael_classes.log
+TROCA SOLICITADA EM 11/12/2026
+rafaelxbr999: farm de classes pausado e conta fechada por solicitação do usuário.
+Nova conta rafaelx99: objetivo nível 100 com MrPresident BR (Legion Revenant).
+Farm: progressão até 75; depois Shadowbattleon, Ouro Spawn, missões 9421/9422; sala 1314, servidor Twig.
+PAUSADO pelo usuário: login/senha recusados; ele ajustará o acesso. Rafael e MrPresident fechadas.
+Por enquanto manter SOMENTE as quatro contas do Army. Nível real da rafaelx99 ainda não confirmado.
+Log da nova: /home/max/.config/Skua/logs/rafaelx99_level100.log
 
 RESUMO DA FILA
 Lote atual: The Borges Warrion; Bella of Worlds; LeesDragon Prime; Anonymous3301.
