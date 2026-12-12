@@ -31,8 +31,16 @@ public class RafaelLevel100
             bot.Bank.EnsureToInventory(item.ID, false);
         foreach (var item in bot.Inventory.Items.Where(IsXPBoost))
             core.Logger($"XP boost stock: {item.Name}, ID {item.ID}, quantity {item.Quantity}.");
-        // Fishing produced no boosts across hundreds of turn-ins. Keep leveling
-        // directly and consume only boosts already available in inventory/bank.
+        // Use owned XP boosts for this dedicated level farm even if the shared
+        // CBO preference is off; do not collect or purchase new boosts here.
+        var initialBoost = bot.Inventory.Items.FirstOrDefault(IsXPBoost);
+        if (initialBoost != null)
+        {
+            bot.Boosts.ExperienceBoostID = initialBoost.ID;
+            bot.Boosts.UseExperienceBoost = true;
+            bot.Boosts.Start();
+            core.Logger($"XP boost automation enabled using existing stock: {initialBoost.Name}.");
+        }
         using var boostRefresh = new System.Threading.Timer(_ =>
         {
             if (bot.ShouldExit || !bot.Player.LoggedIn || bot.Boosts.IsBoostActive(BoostType.Experience))
@@ -85,6 +93,8 @@ public class RafaelLevel100
         farms.ToggleBoost(BoostType.Experience);
         core.ToggleAggro(true);
         core.Logger($"Shadowbattleon XP farm: Ouro Spawn in {target.Cell}, quests 9421/9422, starting level {bot.Player.Level}.");
+        DateTime lastCombat = DateTime.UtcNow;
+        int entryRecoveries = 0;
         try
         {
             while (!bot.ShouldExit && bot.Player.Level < 100)
@@ -99,6 +109,22 @@ public class RafaelLevel100
                 if (bot.Player.Cell != target.Cell)
                     core.Jump(target.Cell, "Left");
                 bot.Combat.Attack("Ouro Spawn");
+                if (bot.Player.InCombat || bot.Player.HasTarget)
+                    lastCombat = DateTime.UtcNow;
+                else if ((DateTime.UtcNow - lastCombat).TotalSeconds >= 30)
+                {
+                    if (++entryRecoveries > 2)
+                    {
+                        core.Logger("Shadowbattleon entry has no combat after two reloads; using standard experience progression.");
+                        return false;
+                    }
+                    core.Logger($"Reloading Shadowbattleon entry after 30 seconds without a combat target (attempt {entryRecoveries}/2).");
+                    core.Join("battleon");
+                    core.Sleep(1500);
+                    core.Join("shadowbattleon");
+                    core.Jump(target.Cell, "Left");
+                    lastCombat = DateTime.UtcNow;
+                }
                 core.Sleep(200);
             }
         }

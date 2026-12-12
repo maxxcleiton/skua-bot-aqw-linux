@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11T12:57:32.875664-03:00",
+  "updated_at": "2026-12-12T09:09:18.555892-03:00",
   "purpose": "Controle de padronização das contas e planejamento da próxima leva da NSoD; não é um handoff.",
   "instructions_for_future_updates": [
     "Ler accounts-state.json e CONTROLE_CONTAS.txt antes de iniciar novos farms.",
@@ -4431,9 +4431,9 @@
       ],
       "access": {
         "saved_profile": true,
-        "credentials_validated_this_task": false,
+        "credentials_validated_this_task": true,
         "no_login_attempted": false,
-        "last_authentication_result": "Login/senha recusados pelo endpoint oficial em 11/12/2026; não repetir tentativas até o usuário ajustar."
+        "last_authentication_result": "Login confirmado em 12/12/2026 após correção local; credencial omitida do controle."
       },
       "items": {
         "glacial": {
@@ -4468,8 +4468,20 @@
         },
         "vhl": {
           "name": "Void Highlord",
-          "status": "a_conferir",
-          "source": "Conta nova neste controle; inventário e banco não auditados."
+          "status": "confirmado",
+          "source": "Conta nova neste controle; inventário e banco não auditados.",
+          "evidence": {
+            "name": "Void Highlord",
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/rafaelx99_level100.log",
+              "observed_at": "2026-12-12T09:09:18.555892-03:00",
+              "scope": "Somente inventário"
+            }
+          }
         },
         "ap": {
           "name": "ArchPaladin",
@@ -4478,8 +4490,20 @@
         },
         "loo": {
           "name": "Lord of Order",
-          "status": "a_conferir",
-          "source": "Conta nova neste controle; inventário e banco não auditados."
+          "status": "confirmado",
+          "source": "Conta nova neste controle; inventário e banco não auditados.",
+          "evidence": {
+            "name": "Lord of Order",
+            "category": "Class",
+            "location": "Inventário",
+            "meta": "",
+            "source": {
+              "type": "log_passivo",
+              "path": "/home/max/.config/Skua/logs/rafaelx99_level100.log",
+              "observed_at": "2026-12-12T09:09:18.555892-03:00",
+              "scope": "Somente inventário"
+            }
+          }
         },
         "yami": {
           "name": "Yami no Ronin",
@@ -4595,24 +4619,42 @@
       },
       "evidence": [],
       "level": {
-        "value": null,
-        "status": "a_conferir",
-        "source": "Aguardando login para obter o nível real."
+        "value": 83,
+        "status": "confirmado",
+        "source": {
+          "path": "/home/max/.config/Skua/logs/rafaelx99_level100.log",
+          "observed_at": "2026-12-12T09:09:18.555892-03:00",
+          "method": "initUserData e log de início do script"
+        }
       },
       "notable_alternatives": [],
       "next_actions": [
-        "Aguardar o usuário corrigir o acesso e solicitar retomada.",
-        "Depois validar nível real e usar o farm preparado com ajuda da MrPresident."
+        "Manter o farm até nível 100; script encerra a rotina ao atingir a meta.",
+        "Não repetir o farm de classes da rafaelxbr999, que continua pausada."
       ],
       "current_request": {
-        "requested_at": "2026-12-11",
+        "requested_at": "2026-12-12",
         "goal": "Nível 100",
         "helper": "MrPresident BR",
         "helper_class": "Legion Revenant",
         "server": "Twig",
         "private_room": 1314,
         "script": "/home/max/Skua-Linux/CustomScripts/Farm/RafaelLevel100.cs",
-        "status": "Pausado pelo usuário: somente Army deve ficar ligado enquanto ele ajusta o acesso da rafaelx99. Rafael e MrPresident fechadas."
+        "status": "Retomado: farm de Ouro Spawn em Shadowbattleon-1314, célula r9, com quests 9421/9422 e MrPresident BR de Legion Revenant. Combate e entregas com XP confirmados.",
+        "farm_class": "Blaze Binder",
+        "xp_cape": "Dark Star Cape",
+        "xp_boost_policy": "Consumir somente boosts existentes; ativação explícita mesmo com preferência geral desativada.",
+        "entry_recovery": "Reentrar após 30s sem alvo/combate; após duas tentativas sem combate usar progressão padrão.",
+        "validation": "12/12/2026 09h10: combate nas duas sessões, quests 9421/9422 concluídas com sucesso e XP por monstro 3150 com boost, contra 1575 antes de habilitar o boost."
+      },
+      "xp_boost_stock_observed": {
+        "observed_at": "2026-12-12T09:09:18.555892-03:00",
+        "items": {
+          "XP Boost! (1 hr)": 5,
+          "Daily XP Boost! (1 hr)": 136,
+          "Daily Login XP Boost! (20 min)": 6
+        },
+        "note": "Estoque observado antes do consumo; revalidar saldo."
       }
     }
   ],

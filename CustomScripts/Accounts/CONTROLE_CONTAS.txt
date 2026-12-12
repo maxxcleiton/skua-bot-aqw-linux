@@ -18,13 +18,18 @@ COMO LER E ATUALIZAR
 - A CONFERIR nunca significa 0/1. Verificar inventário E banco antes de farmar.
 - Esta atualização foi feita sem login em contas novas e sem alterar o farm em execução.
 
-TROCA SOLICITADA EM 11/12/2026
-rafaelxbr999: farm de classes pausado e conta fechada por solicitação do usuário.
-Nova conta rafaelx99: objetivo nível 100 com MrPresident BR (Legion Revenant).
-Farm: progressão até 75; depois Shadowbattleon, Ouro Spawn, missões 9421/9422; sala 1314, servidor Twig.
-PAUSADO pelo usuário: login/senha recusados; ele ajustará o acesso. Rafael e MrPresident fechadas.
-Por enquanto manter SOMENTE as quatro contas do Army. Nível real da rafaelx99 ainda não confirmado.
-Log da nova: /home/max/.config/Skua/logs/rafaelx99_level100.log
+RAFAELX99 — FARM RETOMADO EM 12/12/2026
+Login confirmado após correção local. Nível real inicial: 83; classe: Blaze Binder.
+MrPresident BR ajuda de Legion Revenant no servidor Twig, Shadowbattleon-1314, célula r9.
+Missões 9421/9422: entregas e ganhos de XP confirmados. Dark Star Cape comprada e equipada.
+Boosts existentes habilitados explicitamente para este farm; não comprar nem pescar novos boosts.
+Validado às 09h10: XP por monstro subiu de 1.575 para 3.150; quests 9421/9422 entregues com sucesso.
+Estoque observado antes do consumo: 5 XP Boost (1h), 136 Daily XP Boost (1h), 6 Daily Login XP Boost (20min).
+Void Highlord e Lord of Order também confirmadas no inventário da conta.
+rafaelxbr999 continua fechada, com o farm de classes de inverno pausado. É uma conta diferente.
+O Army de quatro contas continua ligado em paralelo.
+Log: /home/max/.config/Skua/logs/rafaelx99_level100.log
+Meta: nível 100; o script para ao chegar lá.
 
 RESUMO DA FILA
 Lote atual: The Borges Warrion; Bella of Worlds; LeesDragon Prime; Anonymous3301.
