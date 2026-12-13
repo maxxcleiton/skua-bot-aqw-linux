@@ -887,6 +887,11 @@ public partial class ScriptManager : ObservableObject, IScriptManager, IDisposab
                 try
                 {
                     AssemblyName.GetAssemblyName(compiledPath);
+                    // Pin the exact cached dependency in this script's context before
+                    // cache cleanup or another process can remove/replace its DLL.
+                    using FileStream stream = File.OpenRead(compiledPath);
+                    Assembly cachedAssembly = loadContext.LoadFromStream(stream);
+                    Compiler.RegisterLoaded(compiledPath, cachedAssembly);
                     validCachedFiles.Add(includedFile);
                     compiledPaths[includedFile] = compiledPath;
                     compilationCompleted[includedFile] = true;
@@ -983,6 +988,9 @@ public partial class ScriptManager : ObservableObject, IScriptManager, IDisposab
                 try
                 {
                     AssemblyName.GetAssemblyName(compiledPath);
+                    using FileStream stream = File.OpenRead(compiledPath);
+                    Assembly cachedAssembly = loadContext.LoadFromStream(stream);
+                    Compiler.RegisterLoaded(compiledPath, cachedAssembly);
                     validCachedFiles.Add(newFile);
                     compiledPaths[newFile] = compiledPath;
                     compilationCompleted[newFile] = true;
