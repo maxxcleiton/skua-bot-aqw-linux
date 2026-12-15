@@ -1,0 +1,22 @@
+[Unit]
+Description=Skua Frostvale classes sequential account queue
+After=default.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/max/Skua-Linux
+Environment=DISPLAY=:0.0
+Environment=XAUTHORITY=/home/max/.Xauthority
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=DOTNET_ROOT=/home/max/.dotnet
+Nice=5
+ExecStartPre=/bin/bash -c 'until /usr/bin/xdpyinfo >/dev/null 2>&1; do sleep 5; done'
+ExecStart=/usr/bin/python3 /home/max/Skua-Linux/CustomScripts/Frostvale/run_frostvale.py
+Restart=on-failure
+RestartSec=30
+KillMode=control-group
+TimeoutStopSec=20
+
+[Install]
+WantedBy=default.target

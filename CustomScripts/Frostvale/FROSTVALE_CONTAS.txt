@@ -1,0 +1,49 @@
+FROSTVALE — CONTROLE ATUAL DAS CONTAS
+Atualizado: 15/12/2026 06h31 (Maceió)
+
+Army/NSoD pausado; supervisor do Army desativado.
+Fila: uma conta por vez; inventário e banco conferidos antes de farmar.
+Prioridade: Northlands Monk e Frostval Barbarian, depois Glacial Berserker.
+Quando faltar Crypto Token, continuar após o reset diário do servidor.
+Relatórios mais recentes: /home/max/.config/Skua/frostvale_state
+
+Anonymous3301 — nível 100 — classes sazonais: em execução
+Northlands Monk: TEM | Frostval Barbarian: FALTA | Glacial Berserker: TEM
+Crypto Token: 5 | conferido em 15/12/2026 06h29
+
+rafaelxbr999 — nível 100 — conferência: etapa concluída
+Northlands Monk: TEM | Frostval Barbarian: FALTA | Glacial Berserker: FALTA
+Crypto Token: 2 | conferido em 15/12/2026 06h24
+
+rafaelx99 — nível 100 — conferência: etapa concluída
+Northlands Monk: FALTA | Frostval Barbarian: FALTA | Glacial Berserker: FALTA
+Crypto Token: 1 | conferido em 15/12/2026 06h25
+
+Little_mett — nível 100 — conferência: etapa concluída
+Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: FALTA
+Crypto Token: 17 | conferido em 15/12/2026 06h25
+
+The Borges Warrion — nível 100 — conferência: etapa concluída
+Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
+Crypto Token: 3 | conferido em 15/12/2026 06h26
+
+LeesDragon Prime — nível 100 — conferência: etapa concluída
+Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
+Crypto Token: 8 | conferido em 15/12/2026 06h26
+
+Bella of Worlds — nível 100 — conferência: etapa concluída
+Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
+Crypto Token: 2 | conferido em 15/12/2026 06h27
+
+MrPresident BR — nível 100 — conferência: etapa concluída
+Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
+Crypto Token: 17 | conferido em 15/12/2026 06h28
+
+Bengt of worlds: três classes já registradas como obtidas; sessão manual preservada.
+Sem perfis/acesso: Blinxiie, Max Cleiton, CorsairMarineer, Ashanyaa.
+Kreitus: reserva sem perfil/auditoria; não tentamos login.
+
+Os dados acima são fotografias datadas. A fila continua em background.
+Frost SpiritReaver é permanente e fica fora da prioridade sazonal.
+Cryomancer: diária extra quando a história já estiver disponível.
+Prismatic ClawSuit: member/presentes; não incluída na fila gratuita das alts.

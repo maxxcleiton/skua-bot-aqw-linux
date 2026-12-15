@@ -1,6 +1,6 @@
 {
-  "schema_version": 1,
-  "updated_at": "2026-12-12T09:09:18.555892-03:00",
+  "schema_version": 2,
+  "updated_at": "2026-12-15T06:31:42.791138-03:00",
   "purpose": "Controle de padronização das contas e planejamento da próxima leva da NSoD; não é um handoff.",
   "instructions_for_future_updates": [
     "Ler accounts-state.json e CONTROLE_CONTAS.txt antes de iniciar novos farms.",
@@ -11,7 +11,8 @@
     "Não guardar senhas neste controle.",
     "Manter accounts-state.json e CONTROLE_CONTAS.txt coerentes a cada atualização; este texto não se atualiza sozinho.",
     "Não alterar ou interromper o lote atual com base neste documento.",
-    "O arquivo controla o que fazer; ele não executa farms nem cadastra credenciais."
+    "O arquivo controla o que fazer; ele não executa farms nem cadastra credenciais.",
+    "Frostvale: ler os relatórios locais em ~/.config/Skua/frostvale_state; importar com CustomScripts/Frostvale/update_control.py. faltante_confirmado indica ausência na conferência de inventário e banco, na data registrada."
   ],
   "normalizations": {
     "Stone": "StoneCrusher (confirmado pelo usuário)",
@@ -341,8 +342,8 @@
       "dump": "the_borges_warrion",
       "access": {
         "saved_profile": true,
-        "credentials_validated_this_task": false,
-        "no_login_attempted": true
+        "credentials_validated_this_task": true,
+        "no_login_attempted": false
       },
       "items": {
         "glacial": {
@@ -350,16 +351,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Glacial Berserker",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "163",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
-              "observed_at": "2026-12-11T00:53:00Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/the_borges_warrion.json",
+              "observed_at": "2026-12-15T09:26:19.2586358+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/the_borges_warrion.json",
+            "observed_at": "2026-12-15T09:26:19.2586358+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "frostval": {
@@ -367,16 +372,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Frostval Barbarian",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1813",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
-              "observed_at": "2026-12-11T00:53:00Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/the_borges_warrion.json",
+              "observed_at": "2026-12-15T09:26:19.2586358+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/the_borges_warrion.json",
+            "observed_at": "2026-12-15T09:26:19.2586358+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "northlands": {
@@ -384,16 +393,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Northlands Monk",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1830",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
-              "observed_at": "2026-12-11T00:53:00Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/the_borges_warrion.json",
+              "observed_at": "2026-12-15T09:26:19.2586358+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/the_borges_warrion.json",
+            "observed_at": "2026-12-15T09:26:19.2586358+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "sc": {
@@ -401,16 +414,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "StoneCrusher",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "127",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
-              "observed_at": "2026-12-11T00:53:00Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/the_borges_warrion.json",
+              "observed_at": "2026-12-15T09:26:19.2586358+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/the_borges_warrion.json",
+            "observed_at": "2026-12-15T09:26:19.2586358+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "ei": {
@@ -418,16 +435,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Eternal Inversionist",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "156",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
-              "observed_at": "2026-12-11T00:53:00Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/the_borges_warrion.json",
+              "observed_at": "2026-12-15T09:26:19.2586358+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/the_borges_warrion.json",
+            "observed_at": "2026-12-15T09:26:19.2586358+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "lr": {
@@ -435,34 +456,42 @@
           "status": "confirmado",
           "evidence": {
             "name": "Legion Revenant",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1820",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
-              "observed_at": "2026-12-11T00:53:00Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/the_borges_warrion.json",
+              "observed_at": "2026-12-15T09:26:19.2586358+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
           },
-          "correction": "A anotação antiga dizia que faltava; posse observada em arquivo."
+          "correction": "A anotação antiga dizia que faltava; posse observada em arquivo.",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/the_borges_warrion.json",
+            "observed_at": "2026-12-15T09:26:19.2586358+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "vhl": {
           "name": "Void Highlord",
           "status": "confirmado",
           "evidence": {
             "name": "Void Highlord",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1857",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
-              "observed_at": "2026-12-11T00:53:00Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/the_borges_warrion.json",
+              "observed_at": "2026-12-15T09:26:19.2586358+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/the_borges_warrion.json",
+            "observed_at": "2026-12-15T09:26:19.2586358+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "ap": {
@@ -470,16 +499,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "ArchPaladin",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "161",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
-              "observed_at": "2026-12-11T00:53:00Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/the_borges_warrion.json",
+              "observed_at": "2026-12-15T09:26:19.2586358+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/the_borges_warrion.json",
+            "observed_at": "2026-12-15T09:26:19.2586358+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "loo": {
@@ -487,38 +520,51 @@
           "status": "confirmado",
           "evidence": {
             "name": "Lord of Order",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1827",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
-              "observed_at": "2026-12-11T00:53:00Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/the_borges_warrion.json",
+              "observed_at": "2026-12-15T09:26:19.2586358+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/the_borges_warrion.json",
+            "observed_at": "2026-12-15T09:26:19.2586358+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "yami": {
           "name": "Yami no Ronin",
-          "status": "faltava_informado",
-          "source": "Sua anotação; revalidar antes de farmar."
+          "status": "faltante_confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/the_borges_warrion.json",
+            "observed_at": "2026-12-15T09:26:19.2586358+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "dot": {
           "name": "Dragon of Time",
           "status": "confirmado",
           "evidence": {
             "name": "Dragon of Time",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1838",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
-              "observed_at": "2026-12-11T00:53:00Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/the_borges_warrion.json",
+              "observed_at": "2026-12-15T09:26:19.2586358+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/the_borges_warrion.json",
+            "observed_at": "2026-12-15T09:26:19.2586358+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "ldk": {
@@ -526,16 +572,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Legion DoomKnight",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "227",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz",
-              "observed_at": "2026-12-11T00:53:00Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/the_borges_warrion.json",
+              "observed_at": "2026-12-15T09:26:19.2586358+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/the_borges_warrion.json",
+            "observed_at": "2026-12-15T09:26:19.2586358+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "cape": {
@@ -766,9 +816,10 @@
         "value": 100,
         "status": "confirmado",
         "source": {
-          "value": 100,
-          "time": "2026-12-11T00:52:59Z",
-          "path": "/home/max/.config/Skua/logs/void_aura_army_the_borges_warrion.log-20261211.gz"
+          "type": "frostvale_audit",
+          "path": "/home/max/.config/Skua/frostvale_state/the_borges_warrion.json",
+          "observed_at": "2026-12-15T09:26:19.2586358+00:00",
+          "scope": "Inventário e banco carregados pelo script"
         }
       },
       "notable_alternatives": [
@@ -784,14 +835,60 @@
         }
       ],
       "next_actions": [
-        "Manter auras no Army atual; não parar para padronização agora.",
-        "Depois das auras, conferir banco, Barium e componentes antes de executar a montagem completa."
+        "Army pausado por solicitação de 15/12/2026; priorizar a campanha Frostvale.",
+        "As três classes-alvo já estão prontas; não refarmar."
       ],
       "void_auras": {
         "quantity": 2455,
         "target": 7500,
         "observed_at": "2026-12-11T10:14:18+00:00",
         "source": "/home/max/.config/Skua/Options/ArmyFarmVoidAuras_VoidAura.sync"
+      },
+      "winter_progress": {
+        "account": "the borges warrion",
+        "phase": "audit",
+        "status": "finished",
+        "error": "",
+        "observed_at": "2026-12-15T09:26:19.2586358+00:00",
+        "level": 100,
+        "member": false,
+        "classes": [
+          "ArchPaladin",
+          "Chunin",
+          "Classic Ninja",
+          "Cryomancer",
+          "Dragon of Time",
+          "Dragonslayer",
+          "Eternal Inversionist",
+          "Exalted Harbinger",
+          "Frostval Barbarian",
+          "Glacial Berserker",
+          "Infinite Legion Dark Caster",
+          "Legion DoomKnight",
+          "Legion Revenant",
+          "Legion SwordMaster Assassin",
+          "Lord of Order",
+          "Lycan",
+          "Northlands Monk",
+          "Pyromancer",
+          "Rogue (Rare)",
+          "Scarlet Sorceress",
+          "StoneCrusher",
+          "SwordMaster",
+          "Vampire Lord",
+          "Void Highlord"
+        ],
+        "targets": {
+          "Northlands Monk": true,
+          "Frostval Barbarian": true,
+          "Glacial Berserker": true
+        },
+        "resources": {
+          "Crypto Token": 3,
+          "Glacera Ice Token": 0,
+          "Infernal Ice Heart": 0,
+          "Frost Sigil": 0
+        }
       }
     },
     {
@@ -813,8 +910,8 @@
       ],
       "access": {
         "saved_profile": true,
-        "credentials_validated_this_task": false,
-        "no_login_attempted": true
+        "credentials_validated_this_task": true,
+        "no_login_attempted": false
       },
       "items": {
         "glacial": {
@@ -822,16 +919,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Glacial Berserker",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "163",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
-              "observed_at": "2026-12-11T00:54:18Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/bella_of_worlds.json",
+              "observed_at": "2026-12-15T09:27:27.8175823+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/bella_of_worlds.json",
+            "observed_at": "2026-12-15T09:27:27.8175823+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "frostval": {
@@ -839,16 +940,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Frostval Barbarian",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1813",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
-              "observed_at": "2026-12-11T00:54:18Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/bella_of_worlds.json",
+              "observed_at": "2026-12-15T09:27:27.8175823+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/bella_of_worlds.json",
+            "observed_at": "2026-12-15T09:27:27.8175823+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "northlands": {
@@ -856,16 +961,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Northlands Monk",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1830",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
-              "observed_at": "2026-12-11T00:54:18Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/bella_of_worlds.json",
+              "observed_at": "2026-12-15T09:27:27.8175823+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/bella_of_worlds.json",
+            "observed_at": "2026-12-15T09:27:27.8175823+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "sc": {
@@ -873,16 +982,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "StoneCrusher",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "127",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
-              "observed_at": "2026-12-11T00:54:18Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/bella_of_worlds.json",
+              "observed_at": "2026-12-15T09:27:27.8175823+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/bella_of_worlds.json",
+            "observed_at": "2026-12-15T09:27:27.8175823+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "ei": {
@@ -890,16 +1003,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Eternal Inversionist",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "156",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
-              "observed_at": "2026-12-11T00:54:18Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/bella_of_worlds.json",
+              "observed_at": "2026-12-15T09:27:27.8175823+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/bella_of_worlds.json",
+            "observed_at": "2026-12-15T09:27:27.8175823+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "lr": {
@@ -907,16 +1024,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Legion Revenant",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1820",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
-              "observed_at": "2026-12-11T00:54:18Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/bella_of_worlds.json",
+              "observed_at": "2026-12-15T09:27:27.8175823+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/bella_of_worlds.json",
+            "observed_at": "2026-12-15T09:27:27.8175823+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "vhl": {
@@ -924,16 +1045,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Void Highlord",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1857",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
-              "observed_at": "2026-12-11T00:54:18Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/bella_of_worlds.json",
+              "observed_at": "2026-12-15T09:27:27.8175823+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/bella_of_worlds.json",
+            "observed_at": "2026-12-15T09:27:27.8175823+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "ap": {
@@ -941,16 +1066,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "ArchPaladin",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "161",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
-              "observed_at": "2026-12-11T00:54:18Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/bella_of_worlds.json",
+              "observed_at": "2026-12-15T09:27:27.8175823+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/bella_of_worlds.json",
+            "observed_at": "2026-12-15T09:27:27.8175823+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "loo": {
@@ -958,16 +1087,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Lord of Order",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1827",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
-              "observed_at": "2026-12-11T00:54:18Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/bella_of_worlds.json",
+              "observed_at": "2026-12-15T09:27:27.8175823+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/bella_of_worlds.json",
+            "observed_at": "2026-12-15T09:27:27.8175823+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "yami": {
@@ -975,16 +1108,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Yami no Ronin",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1831",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
-              "observed_at": "2026-12-11T00:54:18Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/bella_of_worlds.json",
+              "observed_at": "2026-12-15T09:27:27.8175823+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/bella_of_worlds.json",
+            "observed_at": "2026-12-15T09:27:27.8175823+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "dot": {
@@ -992,16 +1129,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Dragon of Time",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1838",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
-              "observed_at": "2026-12-11T00:54:18Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/bella_of_worlds.json",
+              "observed_at": "2026-12-15T09:27:27.8175823+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/bella_of_worlds.json",
+            "observed_at": "2026-12-15T09:27:27.8175823+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "ldk": {
@@ -1009,16 +1150,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Legion DoomKnight",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "227",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz",
-              "observed_at": "2026-12-11T00:54:18Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/bella_of_worlds.json",
+              "observed_at": "2026-12-15T09:27:27.8175823+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/bella_of_worlds.json",
+            "observed_at": "2026-12-15T09:27:27.8175823+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "cape": {
@@ -1196,21 +1341,66 @@
         "value": 100,
         "status": "confirmado",
         "source": {
-          "value": 100,
-          "time": "2026-12-11T00:54:18Z",
-          "path": "/home/max/.config/Skua/logs/void_aura_army_bella_of_worlds.log-20261211.gz"
+          "type": "frostvale_audit",
+          "path": "/home/max/.config/Skua/frostvale_state/bella_of_worlds.json",
+          "observed_at": "2026-12-15T09:27:27.8175823+00:00",
+          "scope": "Inventário e banco carregados pelo script"
         }
       },
       "notable_alternatives": [],
       "next_actions": [
-        "Manter auras no Army atual; não parar para padronização agora.",
-        "Depois das auras, conferir banco, Barium e componentes antes de executar a montagem completa."
+        "Army pausado por solicitação de 15/12/2026; priorizar a campanha Frostvale.",
+        "As três classes-alvo já estão prontas; não refarmar."
       ],
       "void_auras": {
         "quantity": 2653,
         "target": 7500,
         "observed_at": "2026-12-11T10:14:17+00:00",
         "source": "/home/max/.config/Skua/Options/ArmyFarmVoidAuras_VoidAura.sync"
+      },
+      "winter_progress": {
+        "account": "bella of worlds",
+        "phase": "audit",
+        "status": "finished",
+        "error": "",
+        "observed_at": "2026-12-15T09:27:27.8175823+00:00",
+        "level": 100,
+        "member": false,
+        "classes": [
+          "ArchPaladin",
+          "Chrono DataKnight",
+          "Cryomancer",
+          "Dragon of Time",
+          "Dragonslayer",
+          "Eternal Inversionist",
+          "Exalted Harbinger",
+          "Frostval Barbarian",
+          "Glacial Berserker",
+          "Infinite Legion Dark Caster",
+          "Legion DoomKnight",
+          "Legion Revenant",
+          "Legion SwordMaster Assassin",
+          "Lord of Order",
+          "Northlands Monk",
+          "Pyromancer",
+          "StoneCrusher",
+          "SwordMaster",
+          "Vampire Lord",
+          "Void Highlord",
+          "Warrior",
+          "Yami no Ronin"
+        ],
+        "targets": {
+          "Northlands Monk": true,
+          "Frostval Barbarian": true,
+          "Glacial Berserker": true
+        },
+        "resources": {
+          "Crypto Token": 2,
+          "Glacera Ice Token": 0,
+          "Infernal Ice Heart": 0,
+          "Frost Sigil": 0
+        }
       }
     },
     {
@@ -1231,8 +1421,8 @@
       "dump": "leesdragon_prime",
       "access": {
         "saved_profile": true,
-        "credentials_validated_this_task": false,
-        "no_login_attempted": true
+        "credentials_validated_this_task": true,
+        "no_login_attempted": false
       },
       "items": {
         "glacial": {
@@ -1240,16 +1430,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Glacial Berserker",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "163",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz",
-              "observed_at": "2026-12-11T00:53:38Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/leesdragon_prime.json",
+              "observed_at": "2026-12-15T09:26:51.9658857+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/leesdragon_prime.json",
+            "observed_at": "2026-12-15T09:26:51.9658857+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "frostval": {
@@ -1257,16 +1451,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Frostval Barbarian",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1813",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz",
-              "observed_at": "2026-12-11T00:53:38Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/leesdragon_prime.json",
+              "observed_at": "2026-12-15T09:26:51.9658857+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/leesdragon_prime.json",
+            "observed_at": "2026-12-15T09:26:51.9658857+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "northlands": {
@@ -1274,16 +1472,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Northlands Monk",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1830",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz",
-              "observed_at": "2026-12-11T00:53:38Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/leesdragon_prime.json",
+              "observed_at": "2026-12-15T09:26:51.9658857+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/leesdragon_prime.json",
+            "observed_at": "2026-12-15T09:26:51.9658857+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "sc": {
@@ -1291,16 +1493,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "StoneCrusher",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "127",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz",
-              "observed_at": "2026-12-11T00:53:38Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/leesdragon_prime.json",
+              "observed_at": "2026-12-15T09:26:51.9658857+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/leesdragon_prime.json",
+            "observed_at": "2026-12-15T09:26:51.9658857+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "ei": {
@@ -1308,16 +1514,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Eternal Inversionist",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "156",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz",
-              "observed_at": "2026-12-11T00:53:38Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/leesdragon_prime.json",
+              "observed_at": "2026-12-15T09:26:51.9658857+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/leesdragon_prime.json",
+            "observed_at": "2026-12-15T09:26:51.9658857+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "lr": {
@@ -1325,78 +1535,104 @@
           "status": "confirmado",
           "evidence": {
             "name": "Legion Revenant",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1820",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz",
-              "observed_at": "2026-12-11T00:53:38Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/leesdragon_prime.json",
+              "observed_at": "2026-12-15T09:26:51.9658857+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
           },
-          "correction": "A anotação antiga dizia que faltava; posse observada em arquivo."
+          "correction": "A anotação antiga dizia que faltava; posse observada em arquivo.",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/leesdragon_prime.json",
+            "observed_at": "2026-12-15T09:26:51.9658857+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "vhl": {
           "name": "Void Highlord",
           "status": "confirmado",
           "evidence": {
             "name": "Void Highlord",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1857",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz",
-              "observed_at": "2026-12-11T00:53:38Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/leesdragon_prime.json",
+              "observed_at": "2026-12-15T09:26:51.9658857+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/leesdragon_prime.json",
+            "observed_at": "2026-12-15T09:26:51.9658857+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "ap": {
           "name": "ArchPaladin",
-          "status": "faltava_informado",
-          "source": "Sua anotação; revalidar antes de farmar."
+          "status": "faltante_confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/leesdragon_prime.json",
+            "observed_at": "2026-12-15T09:26:51.9658857+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "loo": {
           "name": "Lord of Order",
           "status": "confirmado",
           "evidence": {
             "name": "Lord of Order",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1827",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz",
-              "observed_at": "2026-12-11T00:53:38Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/leesdragon_prime.json",
+              "observed_at": "2026-12-15T09:26:51.9658857+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/leesdragon_prime.json",
+            "observed_at": "2026-12-15T09:26:51.9658857+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "yami": {
           "name": "Yami no Ronin",
-          "status": "faltava_informado",
-          "source": "Sua anotação; revalidar antes de farmar."
+          "status": "faltante_confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/leesdragon_prime.json",
+            "observed_at": "2026-12-15T09:26:51.9658857+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "dot": {
           "name": "Dragon of Time",
           "status": "confirmado",
           "evidence": {
             "name": "Dragon of Time",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1838",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz",
-              "observed_at": "2026-12-11T00:53:38Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/leesdragon_prime.json",
+              "observed_at": "2026-12-15T09:26:51.9658857+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/leesdragon_prime.json",
+            "observed_at": "2026-12-15T09:26:51.9658857+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "ldk": {
@@ -1404,16 +1640,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Legion DoomKnight",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "227",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz",
-              "observed_at": "2026-12-11T00:53:38Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/leesdragon_prime.json",
+              "observed_at": "2026-12-15T09:26:51.9658857+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/leesdragon_prime.json",
+            "observed_at": "2026-12-15T09:26:51.9658857+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "cape": {
@@ -1643,9 +1883,10 @@
         "value": 100,
         "status": "confirmado",
         "source": {
-          "value": 100,
-          "time": "2026-12-11T00:53:37Z",
-          "path": "/home/max/.config/Skua/logs/void_aura_army_leesdragon_prime.log-20261211.gz"
+          "type": "frostvale_audit",
+          "path": "/home/max/.config/Skua/frostvale_state/leesdragon_prime.json",
+          "observed_at": "2026-12-15T09:26:51.9658857+00:00",
+          "scope": "Inventário e banco carregados pelo script"
         }
       },
       "notable_alternatives": [
@@ -1661,14 +1902,58 @@
         }
       ],
       "next_actions": [
-        "Manter auras no Army atual; não parar para padronização agora.",
-        "Depois das auras, conferir banco, Barium e componentes antes de executar a montagem completa."
+        "Army pausado por solicitação de 15/12/2026; priorizar a campanha Frostvale.",
+        "As três classes-alvo já estão prontas; não refarmar."
       ],
       "void_auras": {
         "quantity": 3981,
         "target": 7500,
         "observed_at": "2026-12-11T10:14:15+00:00",
         "source": "/home/max/.config/Skua/Options/ArmyFarmVoidAuras_VoidAura.sync"
+      },
+      "winter_progress": {
+        "account": "leesdragon prime",
+        "phase": "audit",
+        "status": "finished",
+        "error": "",
+        "observed_at": "2026-12-15T09:26:51.9658857+00:00",
+        "level": 100,
+        "member": false,
+        "classes": [
+          "Alpha DOOMmega",
+          "Chronomancer Prime",
+          "Cryomancer",
+          "Dragon of Time",
+          "Dragonslayer",
+          "Eternal Inversionist",
+          "Exalted Harbinger",
+          "Frostval Barbarian",
+          "Glacial Berserker",
+          "Infinite Legion Dark Caster",
+          "Legion DoomKnight",
+          "Legion Revenant",
+          "Legion SwordMaster Assassin",
+          "Lord of Order",
+          "Northlands Monk",
+          "Pyromancer",
+          "Rogue (Rare)",
+          "ShadowScythe General",
+          "StoneCrusher",
+          "SwordMaster",
+          "Vampire Lord",
+          "Void Highlord"
+        ],
+        "targets": {
+          "Northlands Monk": true,
+          "Frostval Barbarian": true,
+          "Glacial Berserker": true
+        },
+        "resources": {
+          "Crypto Token": 8,
+          "Glacera Ice Token": 0,
+          "Infernal Ice Heart": 0,
+          "Frost Sigil": 0
+        }
       }
     },
     {
@@ -1691,8 +1976,8 @@
       ],
       "access": {
         "saved_profile": true,
-        "credentials_validated_this_task": false,
-        "no_login_attempted": true
+        "credentials_validated_this_task": true,
+        "no_login_attempted": false
       },
       "items": {
         "glacial": {
@@ -1700,38 +1985,51 @@
           "status": "confirmado",
           "evidence": {
             "name": "Glacial Berserker",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "163",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_anonymous3301.log-20261211.gz",
-              "observed_at": "2026-12-11T00:52:19Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/anonymous3301.json",
+              "observed_at": "2026-12-15T09:29:53.4882064+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/anonymous3301.json",
+            "observed_at": "2026-12-15T09:29:53.4882064+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "frostval": {
           "name": "Frostval Barbarian",
-          "status": "a_conferir",
-          "source": "Sem informação suficiente; inventário parcial não audita banco."
+          "status": "faltante_confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/anonymous3301.json",
+            "observed_at": "2026-12-15T09:29:53.4882064+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "northlands": {
           "name": "Northlands Monk",
           "status": "confirmado",
           "evidence": {
             "name": "Northlands Monk",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1830",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_anonymous3301.log-20261211.gz",
-              "observed_at": "2026-12-11T00:52:19Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/anonymous3301.json",
+              "observed_at": "2026-12-15T09:29:53.4882064+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/anonymous3301.json",
+            "observed_at": "2026-12-15T09:29:53.4882064+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "sc": {
@@ -1739,16 +2037,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "StoneCrusher",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "127",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_anonymous3301.log-20261211.gz",
-              "observed_at": "2026-12-11T00:52:19Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/anonymous3301.json",
+              "observed_at": "2026-12-15T09:29:53.4882064+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/anonymous3301.json",
+            "observed_at": "2026-12-15T09:29:53.4882064+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "ei": {
@@ -1756,16 +2058,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Eternal Inversionist",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "156",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_anonymous3301.log-20261211.gz",
-              "observed_at": "2026-12-11T00:52:19Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/anonymous3301.json",
+              "observed_at": "2026-12-15T09:29:53.4882064+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/anonymous3301.json",
+            "observed_at": "2026-12-15T09:29:53.4882064+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "lr": {
@@ -1773,96 +2079,126 @@
           "status": "confirmado",
           "evidence": {
             "name": "Legion Revenant",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1820",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_anonymous3301.log-20261211.gz",
-              "observed_at": "2026-12-11T00:52:19Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/anonymous3301.json",
+              "observed_at": "2026-12-15T09:29:53.4882064+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
           },
-          "correction": "A anotação antiga dizia que faltava; posse observada em arquivo."
+          "correction": "A anotação antiga dizia que faltava; posse observada em arquivo.",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/anonymous3301.json",
+            "observed_at": "2026-12-15T09:29:53.4882064+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "vhl": {
           "name": "Void Highlord",
           "status": "confirmado",
           "evidence": {
             "name": "Void Highlord",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1857",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_anonymous3301.log-20261211.gz",
-              "observed_at": "2026-12-11T00:52:19Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/anonymous3301.json",
+              "observed_at": "2026-12-15T09:29:53.4882064+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/anonymous3301.json",
+            "observed_at": "2026-12-15T09:29:53.4882064+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "ap": {
           "name": "ArchPaladin",
-          "status": "a_conferir",
-          "source": "Sem informação suficiente; inventário parcial não audita banco."
+          "status": "faltante_confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/anonymous3301.json",
+            "observed_at": "2026-12-15T09:29:53.4882064+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "loo": {
           "name": "Lord of Order",
           "status": "confirmado",
           "evidence": {
             "name": "Lord of Order",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1827",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_anonymous3301.log-20261211.gz",
-              "observed_at": "2026-12-11T00:52:19Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/anonymous3301.json",
+              "observed_at": "2026-12-15T09:29:53.4882064+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/anonymous3301.json",
+            "observed_at": "2026-12-15T09:29:53.4882064+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "yami": {
           "name": "Yami no Ronin",
-          "status": "faltava_informado",
-          "source": "Sua anotação; revalidar antes de farmar."
+          "status": "faltante_confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/anonymous3301.json",
+            "observed_at": "2026-12-15T09:29:53.4882064+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "dot": {
           "name": "Dragon of Time",
           "status": "confirmado",
           "evidence": {
             "name": "Dragon of Time",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1838",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_anonymous3301.log-20261211.gz",
-              "observed_at": "2026-12-11T00:52:19Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/anonymous3301.json",
+              "observed_at": "2026-12-15T09:29:53.4882064+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
           },
-          "correction": "A anotação antiga dizia que faltava; posse observada em arquivo."
+          "correction": "A anotação antiga dizia que faltava; posse observada em arquivo.",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/anonymous3301.json",
+            "observed_at": "2026-12-15T09:29:53.4882064+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "ldk": {
           "name": "Legion DoomKnight",
           "status": "confirmado",
           "evidence": {
             "name": "Legion DoomKnight",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "227",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/void_aura_army_anonymous3301.log-20261211.gz",
-              "observed_at": "2026-12-11T00:52:19Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/anonymous3301.json",
+              "observed_at": "2026-12-15T09:29:53.4882064+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/anonymous3301.json",
+            "observed_at": "2026-12-15T09:29:53.4882064+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "cape": {
@@ -2028,21 +2364,65 @@
         "value": 100,
         "status": "confirmado",
         "source": {
-          "value": 100,
-          "time": "2026-12-11T00:52:18Z",
-          "path": "/home/max/.config/Skua/logs/void_aura_army_anonymous3301.log-20261211.gz"
+          "type": "frostvale_audit",
+          "path": "/home/max/.config/Skua/frostvale_state/anonymous3301.json",
+          "observed_at": "2026-12-15T09:29:53.4882064+00:00",
+          "scope": "Inventário e banco carregados pelo script"
         }
       },
       "notable_alternatives": [],
       "next_actions": [
-        "Manter auras no Army atual; não parar para padronização agora.",
-        "Depois das auras, conferir banco, Barium e componentes antes de executar a montagem completa."
+        "Army pausado por solicitação de 15/12/2026; priorizar a campanha Frostvale.",
+        "Obter Frostval Barbarian na fila Frostvale.",
+        "Crypto Tokens: 5/5 observados; fazer a diária até liberar Frostval Barbarian."
       ],
       "void_auras": {
         "quantity": 2545,
         "target": 7500,
         "observed_at": "2026-12-11T10:14:16+00:00",
         "source": "/home/max/.config/Skua/Options/ArmyFarmVoidAuras_VoidAura.sync"
+      },
+      "winter_progress": {
+        "account": "anonymous3301",
+        "phase": "seasonal",
+        "status": "running",
+        "error": "",
+        "observed_at": "2026-12-15T09:29:53.4882064+00:00",
+        "level": 100,
+        "member": false,
+        "classes": [
+          "Cryomancer",
+          "Dragon of Time",
+          "Dragonslayer",
+          "Eternal Inversionist",
+          "Exalted Harbinger",
+          "Glacial Berserker",
+          "Infinite Legion Dark Caster",
+          "Legion DoomKnight",
+          "Legion Revenant",
+          "Legion SwordMaster Assassin",
+          "Lord of Order",
+          "Master Ranger",
+          "Northlands Monk",
+          "Pyromancer",
+          "Scarlet Sorceress",
+          "StoneCrusher",
+          "SwordMaster",
+          "Vampire Lord",
+          "Void Highlord",
+          "Warrior"
+        ],
+        "targets": {
+          "Northlands Monk": true,
+          "Frostval Barbarian": false,
+          "Glacial Berserker": true
+        },
+        "resources": {
+          "Crypto Token": 5,
+          "Glacera Ice Token": 0,
+          "Infernal Ice Heart": 0,
+          "Frost Sigil": 0
+        }
       }
     },
     {
@@ -2653,81 +3033,151 @@
       ],
       "access": {
         "saved_profile": true,
-        "credentials_validated_this_task": false,
-        "no_login_attempted": true
+        "credentials_validated_this_task": true,
+        "no_login_attempted": false
       },
       "items": {
         "glacial": {
           "name": "Glacial Berserker",
-          "status": "a_conferir",
-          "source": "Sem informação suficiente; inventário parcial não audita banco."
+          "status": "faltante_confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
+            "observed_at": "2026-12-15T09:24:03.8926770+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "frostval": {
           "name": "Frostval Barbarian",
-          "status": "a_conferir",
-          "source": "Sem informação suficiente; inventário parcial não audita banco."
+          "status": "faltante_confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
+            "observed_at": "2026-12-15T09:24:03.8926770+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "northlands": {
           "name": "Northlands Monk",
-          "status": "a_conferir",
-          "source": "Sem informação suficiente; inventário parcial não audita banco."
+          "status": "confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
+            "observed_at": "2026-12-15T09:24:03.8926770+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          },
+          "evidence": {
+            "name": "Northlands Monk",
+            "category": "Class",
+            "location": "Inventário/banco",
+            "source": {
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
+              "observed_at": "2026-12-15T09:24:03.8926770+00:00",
+              "scope": "Inventário e banco carregados pelo script"
+            }
+          }
         },
         "sc": {
           "name": "StoneCrusher",
-          "status": "a_conferir",
-          "source": "Sem informação suficiente; inventário parcial não audita banco."
+          "status": "faltante_confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
+            "observed_at": "2026-12-15T09:24:03.8926770+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "ei": {
           "name": "Eternal Inversionist",
           "status": "confirmado",
           "evidence": {
             "name": "Eternal Inversionist",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "156",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/rafael_level100.log-20261211.gz",
-              "observed_at": "2026-12-10T11:45:15Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
+              "observed_at": "2026-12-15T09:24:03.8926770+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
+            "observed_at": "2026-12-15T09:24:03.8926770+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "lr": {
           "name": "Legion Revenant",
-          "status": "a_conferir",
-          "source": "Sem informação suficiente; inventário parcial não audita banco."
+          "status": "faltante_confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
+            "observed_at": "2026-12-15T09:24:03.8926770+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "vhl": {
           "name": "Void Highlord",
-          "status": "a_conferir",
-          "source": "Sem informação suficiente; inventário parcial não audita banco."
+          "status": "faltante_confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
+            "observed_at": "2026-12-15T09:24:03.8926770+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "ap": {
           "name": "ArchPaladin",
-          "status": "a_conferir",
-          "source": "Sem informação suficiente; inventário parcial não audita banco."
+          "status": "faltante_confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
+            "observed_at": "2026-12-15T09:24:03.8926770+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "loo": {
           "name": "Lord of Order",
-          "status": "a_conferir",
-          "source": "Sem informação suficiente; inventário parcial não audita banco."
+          "status": "faltante_confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
+            "observed_at": "2026-12-15T09:24:03.8926770+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "yami": {
           "name": "Yami no Ronin",
-          "status": "a_conferir",
-          "source": "Sem informação suficiente; inventário parcial não audita banco."
+          "status": "faltante_confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
+            "observed_at": "2026-12-15T09:24:03.8926770+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "dot": {
           "name": "Dragon of Time",
-          "status": "a_conferir",
-          "source": "Sem informação suficiente; inventário parcial não audita banco."
+          "status": "faltante_confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
+            "observed_at": "2026-12-15T09:24:03.8926770+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "ldk": {
           "name": "Legion DoomKnight",
-          "status": "a_conferir",
-          "source": "Sem informação suficiente; inventário parcial não audita banco."
+          "status": "faltante_confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
+            "observed_at": "2026-12-15T09:24:03.8926770+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "cape": {
           "name": "Cape of Awe",
@@ -2840,9 +3290,10 @@
         "value": 100,
         "status": "confirmado",
         "source": {
-          "value": 100,
-          "time": "2026-12-10T19:03:12Z",
-          "path": "/home/max/.config/Skua/logs/rafael_level100.log-20261211.gz"
+          "type": "frostvale_audit",
+          "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
+          "observed_at": "2026-12-15T09:24:03.8926770+00:00",
+          "scope": "Inventário e banco carregados pelo script"
         }
       },
       "notable_alternatives": [
@@ -2858,8 +3309,10 @@
         }
       ],
       "next_actions": [
-        "Manter fechada até nova solicitação.",
-        "Ao retomar, conferir as classes obtidas durante o farm de inverno interrompido."
+        "Army pausado por solicitação de 15/12/2026; priorizar a campanha Frostvale.",
+        "Obter Frostval Barbarian na fila Frostvale.",
+        "Obter Glacial Berserker na fila Frostvale.",
+        "Crypto Tokens: 2/5 observados; fazer a diária até liberar Frostval Barbarian."
       ],
       "current_request": {
         "requested_at": "2026-12-11",
@@ -2879,6 +3332,37 @@
         "daily_gate": "Frostval Barbarian: 5 Crypto Tokens ou Infernal Ice Heart; tentar diária e adiar esta classe se faltar material.",
         "validated_at": "2026-12-11T08:50:07.418951-03:00",
         "validation_source": "Logs rafael_classes.log / rafael_classes_helper.log e snapshots TCP locais das duas contas."
+      },
+      "winter_progress": {
+        "account": "rafaelxbr999",
+        "phase": "audit",
+        "status": "finished",
+        "error": "",
+        "observed_at": "2026-12-15T09:24:03.8926770+00:00",
+        "level": 100,
+        "member": false,
+        "classes": [
+          "Blood Sorceress",
+          "Classic Ninja",
+          "Eternal Inversionist",
+          "Healer (Rare)",
+          "Mage (Rare)",
+          "Northlands Monk",
+          "Oracle",
+          "Rogue (Rare)",
+          "Warrior (Rare)"
+        ],
+        "targets": {
+          "Northlands Monk": true,
+          "Frostval Barbarian": false,
+          "Glacial Berserker": false
+        },
+        "resources": {
+          "Crypto Token": 2,
+          "Glacera Ice Token": 12,
+          "Infernal Ice Heart": 0,
+          "Frost Sigil": 0
+        }
       }
     },
     {
@@ -2892,8 +3376,8 @@
       ],
       "access": {
         "saved_profile": true,
-        "credentials_validated_this_task": false,
-        "no_login_attempted": true
+        "credentials_validated_this_task": true,
+        "no_login_attempted": false
       },
       "items": {
         "glacial": {
@@ -2901,16 +3385,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Glacial Berserker",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "163",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz",
-              "observed_at": "2026-12-10T11:45:12Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/mrpresident_br.json",
+              "observed_at": "2026-12-15T09:28:01.6174248+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/mrpresident_br.json",
+            "observed_at": "2026-12-15T09:28:01.6174248+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "frostval": {
@@ -2918,16 +3406,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Frostval Barbarian",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1813",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz",
-              "observed_at": "2026-12-10T11:45:12Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/mrpresident_br.json",
+              "observed_at": "2026-12-15T09:28:01.6174248+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/mrpresident_br.json",
+            "observed_at": "2026-12-15T09:28:01.6174248+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "northlands": {
@@ -2935,16 +3427,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Northlands Monk",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1830",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz",
-              "observed_at": "2026-12-10T11:45:12Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/mrpresident_br.json",
+              "observed_at": "2026-12-15T09:28:01.6174248+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/mrpresident_br.json",
+            "observed_at": "2026-12-15T09:28:01.6174248+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "sc": {
@@ -2952,38 +3448,51 @@
           "status": "confirmado",
           "evidence": {
             "name": "StoneCrusher",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "127",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz",
-              "observed_at": "2026-12-10T11:45:12Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/mrpresident_br.json",
+              "observed_at": "2026-12-15T09:28:01.6174248+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/mrpresident_br.json",
+            "observed_at": "2026-12-15T09:28:01.6174248+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "ei": {
           "name": "Eternal Inversionist",
-          "status": "nao_localizado_dump",
-          "source": "Dump completo de 26/11/2026; pode ter sido adquirido depois."
+          "status": "faltante_confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/mrpresident_br.json",
+            "observed_at": "2026-12-15T09:28:01.6174248+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "lr": {
           "name": "Legion Revenant",
           "status": "confirmado",
           "evidence": {
             "name": "Legion Revenant",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1820",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz",
-              "observed_at": "2026-12-10T11:45:12Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/mrpresident_br.json",
+              "observed_at": "2026-12-15T09:28:01.6174248+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/mrpresident_br.json",
+            "observed_at": "2026-12-15T09:28:01.6174248+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "vhl": {
@@ -2991,16 +3500,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Void Highlord",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1857",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz",
-              "observed_at": "2026-12-10T11:45:12Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/mrpresident_br.json",
+              "observed_at": "2026-12-15T09:28:01.6174248+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/mrpresident_br.json",
+            "observed_at": "2026-12-15T09:28:01.6174248+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "ap": {
@@ -3008,16 +3521,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "ArchPaladin",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "161",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz",
-              "observed_at": "2026-12-10T11:45:12Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/mrpresident_br.json",
+              "observed_at": "2026-12-15T09:28:01.6174248+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/mrpresident_br.json",
+            "observed_at": "2026-12-15T09:28:01.6174248+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "loo": {
@@ -3025,16 +3542,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Lord of Order",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1827",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz",
-              "observed_at": "2026-12-10T11:45:12Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/mrpresident_br.json",
+              "observed_at": "2026-12-15T09:28:01.6174248+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/mrpresident_br.json",
+            "observed_at": "2026-12-15T09:28:01.6174248+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "yami": {
@@ -3042,16 +3563,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Yami no Ronin",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1831",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz",
-              "observed_at": "2026-12-10T11:45:12Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/mrpresident_br.json",
+              "observed_at": "2026-12-15T09:28:01.6174248+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/mrpresident_br.json",
+            "observed_at": "2026-12-15T09:28:01.6174248+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "dot": {
@@ -3059,16 +3584,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Dragon of Time",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1838",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz",
-              "observed_at": "2026-12-10T11:45:12Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/mrpresident_br.json",
+              "observed_at": "2026-12-15T09:28:01.6174248+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/mrpresident_br.json",
+            "observed_at": "2026-12-15T09:28:01.6174248+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "ldk": {
@@ -3076,16 +3605,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Legion DoomKnight",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "227",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz",
-              "observed_at": "2026-12-10T11:45:12Z",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/mrpresident_br.json",
+              "observed_at": "2026-12-15T09:28:01.6174248+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/mrpresident_br.json",
+            "observed_at": "2026-12-15T09:28:01.6174248+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "cape": {
@@ -3315,15 +3848,70 @@
         "value": 100,
         "status": "confirmado",
         "source": {
-          "value": 100,
-          "time": "2026-12-10T11:45:11Z",
-          "path": "/home/max/.config/Skua/logs/stories_mrpresident.log-20261211.gz"
+          "type": "frostvale_audit",
+          "path": "/home/max/.config/Skua/frostvale_state/mrpresident_br.json",
+          "observed_at": "2026-12-15T09:28:01.6174248+00:00",
+          "scope": "Inventário e banco carregados pelo script"
         }
       },
       "notable_alternatives": [],
       "next_actions": [
-        "Não refazer a NSoD. Usar como referência ou apoio quando solicitado."
-      ]
+        "Army pausado por solicitação de 15/12/2026; priorizar a campanha Frostvale.",
+        "As três classes-alvo já estão prontas; não refarmar."
+      ],
+      "winter_progress": {
+        "account": "mrpresident br",
+        "phase": "audit",
+        "status": "finished",
+        "error": "",
+        "observed_at": "2026-12-15T09:28:01.6174248+00:00",
+        "level": 100,
+        "member": false,
+        "classes": [
+          "ArchPaladin",
+          "Classic Ninja",
+          "Cryomancer",
+          "Dragon of Time",
+          "Dragonslayer",
+          "Exalted Harbinger",
+          "Frostval Barbarian",
+          "Glacial Berserker",
+          "Healer",
+          "Infinite Legion Dark Caster",
+          "Legion DoomKnight",
+          "Legion Revenant",
+          "Legion SwordMaster Assassin",
+          "Lord of Order",
+          "Lycan",
+          "Mage",
+          "Necromancer",
+          "Northlands Monk",
+          "Oracle",
+          "Pyromancer",
+          "Rogue",
+          "Royal Vampire Lord",
+          "Scarlet Sorceress",
+          "ShadowScythe General",
+          "StoneCrusher",
+          "SwordMaster",
+          "TimeKeeper",
+          "Vampire Lord",
+          "Void Highlord",
+          "Warrior",
+          "Yami no Ronin"
+        ],
+        "targets": {
+          "Northlands Monk": true,
+          "Frostval Barbarian": true,
+          "Glacial Berserker": true
+        },
+        "resources": {
+          "Crypto Token": 17,
+          "Glacera Ice Token": 0,
+          "Infernal Ice Heart": 0,
+          "Frost Sigil": 0
+        }
+      }
     },
     {
       "name": "Little_mett",
@@ -3337,30 +3925,39 @@
       ],
       "access": {
         "saved_profile": true,
-        "credentials_validated_this_task": false,
-        "no_login_attempted": true
+        "credentials_validated_this_task": true,
+        "no_login_attempted": false
       },
       "items": {
         "glacial": {
           "name": "Glacial Berserker",
-          "status": "nao_localizado_dump",
-          "source": "Dump completo de 26/11/2026; pode ter sido adquirido depois."
+          "status": "faltante_confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/little_mett.json",
+            "observed_at": "2026-12-15T09:25:44.4683721+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "frostval": {
           "name": "Frostval Barbarian",
           "status": "confirmado",
           "evidence": {
             "name": "Frostval Barbarian",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1813",
+            "location": "Inventário/banco",
             "source": {
-              "type": "dump_completo",
-              "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
-              "observed_at": "2026-11-26",
-              "scope": "Inventário e banco; fotografia histórica"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/little_mett.json",
+              "observed_at": "2026-12-15T09:25:44.4683721+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/little_mett.json",
+            "observed_at": "2026-12-15T09:25:44.4683721+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "northlands": {
@@ -3368,16 +3965,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Northlands Monk",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1830",
+            "location": "Inventário/banco",
             "source": {
-              "type": "dump_completo",
-              "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
-              "observed_at": "2026-11-26",
-              "scope": "Inventário e banco; fotografia histórica"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/little_mett.json",
+              "observed_at": "2026-12-15T09:25:44.4683721+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/little_mett.json",
+            "observed_at": "2026-12-15T09:25:44.4683721+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "sc": {
@@ -3385,38 +3986,51 @@
           "status": "confirmado",
           "evidence": {
             "name": "StoneCrusher",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "127",
+            "location": "Inventário/banco",
             "source": {
-              "type": "dump_completo",
-              "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
-              "observed_at": "2026-11-26",
-              "scope": "Inventário e banco; fotografia histórica"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/little_mett.json",
+              "observed_at": "2026-12-15T09:25:44.4683721+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/little_mett.json",
+            "observed_at": "2026-12-15T09:25:44.4683721+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "ei": {
           "name": "Eternal Inversionist",
-          "status": "nao_localizado_dump",
-          "source": "Dump completo de 26/11/2026; pode ter sido adquirido depois."
+          "status": "faltante_confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/little_mett.json",
+            "observed_at": "2026-12-15T09:25:44.4683721+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "lr": {
           "name": "Legion Revenant",
           "status": "confirmado",
           "evidence": {
             "name": "Legion Revenant",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1820",
+            "location": "Inventário/banco",
             "source": {
-              "type": "dump_completo",
-              "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
-              "observed_at": "2026-11-26",
-              "scope": "Inventário e banco; fotografia histórica"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/little_mett.json",
+              "observed_at": "2026-12-15T09:25:44.4683721+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/little_mett.json",
+            "observed_at": "2026-12-15T09:25:44.4683721+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "vhl": {
@@ -3424,16 +4038,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Void Highlord",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1857",
+            "location": "Inventário/banco",
             "source": {
-              "type": "dump_completo",
-              "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
-              "observed_at": "2026-11-26",
-              "scope": "Inventário e banco; fotografia histórica"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/little_mett.json",
+              "observed_at": "2026-12-15T09:25:44.4683721+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/little_mett.json",
+            "observed_at": "2026-12-15T09:25:44.4683721+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "ap": {
@@ -3441,16 +4059,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "ArchPaladin",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "161",
+            "location": "Inventário/banco",
             "source": {
-              "type": "dump_completo",
-              "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
-              "observed_at": "2026-11-26",
-              "scope": "Inventário e banco; fotografia histórica"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/little_mett.json",
+              "observed_at": "2026-12-15T09:25:44.4683721+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/little_mett.json",
+            "observed_at": "2026-12-15T09:25:44.4683721+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "loo": {
@@ -3458,16 +4080,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Lord of Order",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1827",
+            "location": "Inventário/banco",
             "source": {
-              "type": "dump_completo",
-              "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
-              "observed_at": "2026-11-26",
-              "scope": "Inventário e banco; fotografia histórica"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/little_mett.json",
+              "observed_at": "2026-12-15T09:25:44.4683721+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/little_mett.json",
+            "observed_at": "2026-12-15T09:25:44.4683721+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "yami": {
@@ -3475,16 +4101,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Yami no Ronin",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1831",
+            "location": "Inventário/banco",
             "source": {
-              "type": "dump_completo",
-              "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
-              "observed_at": "2026-11-26",
-              "scope": "Inventário e banco; fotografia histórica"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/little_mett.json",
+              "observed_at": "2026-12-15T09:25:44.4683721+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/little_mett.json",
+            "observed_at": "2026-12-15T09:25:44.4683721+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "dot": {
@@ -3492,16 +4122,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Dragon of Time",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "1838",
+            "location": "Inventário/banco",
             "source": {
-              "type": "dump_completo",
-              "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
-              "observed_at": "2026-11-26",
-              "scope": "Inventário e banco; fotografia histórica"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/little_mett.json",
+              "observed_at": "2026-12-15T09:25:44.4683721+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/little_mett.json",
+            "observed_at": "2026-12-15T09:25:44.4683721+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "ldk": {
@@ -3509,16 +4143,20 @@
           "status": "confirmado",
           "evidence": {
             "name": "Legion DoomKnight",
-            "quantity": 302500,
             "category": "Class",
-            "location": "Inventário",
-            "meta": "227",
+            "location": "Inventário/banco",
             "source": {
-              "type": "dump_completo",
-              "path": "/home/max/.config/Skua/account_dumps/little_mett_full_account.json",
-              "observed_at": "2026-11-26",
-              "scope": "Inventário e banco; fotografia histórica"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/little_mett.json",
+              "observed_at": "2026-12-15T09:25:44.4683721+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
+          },
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/little_mett.json",
+            "observed_at": "2026-12-15T09:25:44.4683721+00:00",
+            "scope": "Inventário e banco carregados pelo script"
           }
         },
         "cape": {
@@ -3749,9 +4387,14 @@
         }
       ],
       "level": {
-        "value": null,
-        "status": "a_conferir",
-        "source": "Sem nível real auditado."
+        "value": 100,
+        "status": "confirmado",
+        "source": {
+          "type": "frostvale_audit",
+          "path": "/home/max/.config/Skua/frostvale_state/little_mett.json",
+          "observed_at": "2026-12-15T09:25:44.4683721+00:00",
+          "scope": "Inventário e banco carregados pelo script"
+        }
       },
       "notable_alternatives": [
         {
@@ -3766,8 +4409,67 @@
         }
       ],
       "next_actions": [
-        "Não refazer a NSoD. Usar como referência ou apoio quando solicitado."
-      ]
+        "Army pausado por solicitação de 15/12/2026; priorizar a campanha Frostvale.",
+        "Obter Glacial Berserker na fila Frostvale."
+      ],
+      "winter_progress": {
+        "account": "little_mett",
+        "phase": "audit",
+        "status": "finished",
+        "error": "",
+        "observed_at": "2026-12-15T09:25:44.4683721+00:00",
+        "level": 100,
+        "member": false,
+        "classes": [
+          "Alpha DOOMmega",
+          "ArchFiend",
+          "ArchPaladin",
+          "Cryomancer",
+          "Daimon",
+          "Dragon of Time",
+          "Dragonslayer",
+          "DragonSoul Shinobi",
+          "Exalted Harbinger",
+          "FireLord Summoner",
+          "Frostval Barbarian",
+          "Healer",
+          "Immortal Dark Caster",
+          "Infinite Legion Dark Caster",
+          "Legendary Elemental Warrior",
+          "Legion DoomKnight",
+          "Legion Revenant",
+          "Legion SwordMaster Assassin",
+          "Lord of Order",
+          "Mage",
+          "Master Ranger",
+          "Naval Commander",
+          "Necromancer",
+          "Northlands Monk",
+          "Oracle",
+          "Prismatic ClawSuit",
+          "Pyromancer",
+          "Rogue",
+          "ShadowScythe General",
+          "Shaman",
+          "StoneCrusher",
+          "SwordMaster",
+          "Vampire Lord",
+          "Void Highlord",
+          "Warrior",
+          "Yami no Ronin"
+        ],
+        "targets": {
+          "Northlands Monk": true,
+          "Frostval Barbarian": true,
+          "Glacial Berserker": false
+        },
+        "resources": {
+          "Crypto Token": 17,
+          "Glacera Ice Token": 12,
+          "Infernal Ice Heart": 0,
+          "Frost Sigil": 0
+        }
+      }
     },
     {
       "name": "bengt of worlds",
@@ -4438,87 +5140,145 @@
       "items": {
         "glacial": {
           "name": "Glacial Berserker",
-          "status": "a_conferir",
-          "source": "Conta nova neste controle; inventário e banco não auditados."
+          "status": "faltante_confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/rafaelx99.json",
+            "observed_at": "2026-12-15T09:25:12.6227819+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "frostval": {
           "name": "Frostval Barbarian",
-          "status": "a_conferir",
-          "source": "Conta nova neste controle; inventário e banco não auditados."
+          "status": "faltante_confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/rafaelx99.json",
+            "observed_at": "2026-12-15T09:25:12.6227819+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "northlands": {
           "name": "Northlands Monk",
-          "status": "a_conferir",
-          "source": "Conta nova neste controle; inventário e banco não auditados."
+          "status": "faltante_confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/rafaelx99.json",
+            "observed_at": "2026-12-15T09:25:12.6227819+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "sc": {
           "name": "StoneCrusher",
-          "status": "a_conferir",
-          "source": "Conta nova neste controle; inventário e banco não auditados."
+          "status": "faltante_confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/rafaelx99.json",
+            "observed_at": "2026-12-15T09:25:12.6227819+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "ei": {
           "name": "Eternal Inversionist",
-          "status": "a_conferir",
-          "source": "Conta nova neste controle; inventário e banco não auditados."
+          "status": "faltante_confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/rafaelx99.json",
+            "observed_at": "2026-12-15T09:25:12.6227819+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "lr": {
           "name": "Legion Revenant",
-          "status": "a_conferir",
-          "source": "Conta nova neste controle; inventário e banco não auditados."
+          "status": "faltante_confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/rafaelx99.json",
+            "observed_at": "2026-12-15T09:25:12.6227819+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "vhl": {
           "name": "Void Highlord",
           "status": "confirmado",
-          "source": "Conta nova neste controle; inventário e banco não auditados.",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/rafaelx99.json",
+            "observed_at": "2026-12-15T09:25:12.6227819+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          },
           "evidence": {
             "name": "Void Highlord",
             "category": "Class",
-            "location": "Inventário",
-            "meta": "",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/rafaelx99_level100.log",
-              "observed_at": "2026-12-12T09:09:18.555892-03:00",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/rafaelx99.json",
+              "observed_at": "2026-12-15T09:25:12.6227819+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
           }
         },
         "ap": {
           "name": "ArchPaladin",
-          "status": "a_conferir",
-          "source": "Conta nova neste controle; inventário e banco não auditados."
+          "status": "faltante_confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/rafaelx99.json",
+            "observed_at": "2026-12-15T09:25:12.6227819+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "loo": {
           "name": "Lord of Order",
           "status": "confirmado",
-          "source": "Conta nova neste controle; inventário e banco não auditados.",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/rafaelx99.json",
+            "observed_at": "2026-12-15T09:25:12.6227819+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          },
           "evidence": {
             "name": "Lord of Order",
             "category": "Class",
-            "location": "Inventário",
-            "meta": "",
+            "location": "Inventário/banco",
             "source": {
-              "type": "log_passivo",
-              "path": "/home/max/.config/Skua/logs/rafaelx99_level100.log",
-              "observed_at": "2026-12-12T09:09:18.555892-03:00",
-              "scope": "Somente inventário"
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/rafaelx99.json",
+              "observed_at": "2026-12-15T09:25:12.6227819+00:00",
+              "scope": "Inventário e banco carregados pelo script"
             }
           }
         },
         "yami": {
           "name": "Yami no Ronin",
-          "status": "a_conferir",
-          "source": "Conta nova neste controle; inventário e banco não auditados."
+          "status": "faltante_confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/rafaelx99.json",
+            "observed_at": "2026-12-15T09:25:12.6227819+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "dot": {
           "name": "Dragon of Time",
-          "status": "a_conferir",
-          "source": "Conta nova neste controle; inventário e banco não auditados."
+          "status": "faltante_confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/rafaelx99.json",
+            "observed_at": "2026-12-15T09:25:12.6227819+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "ldk": {
           "name": "Legion DoomKnight",
-          "status": "a_conferir",
-          "source": "Conta nova neste controle; inventário e banco não auditados."
+          "status": "faltante_confirmado",
+          "source": {
+            "type": "frostvale_audit",
+            "path": "/home/max/.config/Skua/frostvale_state/rafaelx99.json",
+            "observed_at": "2026-12-15T09:25:12.6227819+00:00",
+            "scope": "Inventário e banco carregados pelo script"
+          }
         },
         "cape": {
           "name": "Cape of Awe",
@@ -4619,18 +5379,22 @@
       },
       "evidence": [],
       "level": {
-        "value": 83,
+        "value": 100,
         "status": "confirmado",
         "source": {
-          "path": "/home/max/.config/Skua/logs/rafaelx99_level100.log",
-          "observed_at": "2026-12-12T09:09:18.555892-03:00",
-          "method": "initUserData e log de início do script"
+          "type": "frostvale_audit",
+          "path": "/home/max/.config/Skua/frostvale_state/rafaelx99.json",
+          "observed_at": "2026-12-15T09:25:12.6227819+00:00",
+          "scope": "Inventário e banco carregados pelo script"
         }
       },
       "notable_alternatives": [],
       "next_actions": [
-        "Manter o farm até nível 100; script encerra a rotina ao atingir a meta.",
-        "Não repetir o farm de classes da rafaelxbr999, que continua pausada."
+        "Army pausado por solicitação de 15/12/2026; priorizar a campanha Frostvale.",
+        "Obter Northlands Monk na fila Frostvale.",
+        "Obter Frostval Barbarian na fila Frostvale.",
+        "Obter Glacial Berserker na fila Frostvale.",
+        "Crypto Tokens: 1/5 observados; fazer a diária até liberar Frostval Barbarian."
       ],
       "current_request": {
         "requested_at": "2026-12-12",
@@ -4640,7 +5404,7 @@
         "server": "Twig",
         "private_room": 1314,
         "script": "/home/max/Skua-Linux/CustomScripts/Farm/RafaelLevel100.cs",
-        "status": "Retomado: farm de Ouro Spawn em Shadowbattleon-1314, célula r9, com quests 9421/9422 e MrPresident BR de Legion Revenant. Combate e entregas com XP confirmados.",
+        "status": "Meta de nível 100 concluída; confirmado na conferência de 15/12/2026. Prioridade atual: Frostvale.",
         "farm_class": "Blaze Binder",
         "xp_cape": "Dark Star Cape",
         "xp_boost_policy": "Consumir somente boosts existentes; ativação explícita mesmo com preferência geral desativada.",
@@ -4655,6 +5419,50 @@
           "Daily Login XP Boost! (20 min)": 6
         },
         "note": "Estoque observado antes do consumo; revalidar saldo."
+      },
+      "winter_progress": {
+        "account": "rafaelx99",
+        "phase": "audit",
+        "status": "finished",
+        "error": "",
+        "observed_at": "2026-12-15T09:25:12.6227819+00:00",
+        "level": 100,
+        "member": false,
+        "classes": [
+          "Alpha DOOMmega",
+          "ArchFiend",
+          "Bard",
+          "Beta Berserker",
+          "Blaze Binder",
+          "Chaos Slayer Berserker",
+          "Chaos Slayer Thief",
+          "Chunin",
+          "Daimon",
+          "Darkside",
+          "Infinite Legion Dark Caster",
+          "Lord of Order",
+          "Necromancer",
+          "Oracle",
+          "Pyromancer",
+          "Rogue (Rare)",
+          "Rustbucket",
+          "Shaman",
+          "Troll Spellsmith",
+          "Undead Leperchaun",
+          "Void Highlord",
+          "Warrior"
+        ],
+        "targets": {
+          "Northlands Monk": false,
+          "Frostval Barbarian": false,
+          "Glacial Berserker": false
+        },
+        "resources": {
+          "Crypto Token": 1,
+          "Glacera Ice Token": 0,
+          "Infernal Ice Heart": 0,
+          "Frost Sigil": 0
+        }
       }
     }
   ],
@@ -4679,5 +5487,58 @@
       "title": "Northlands Monk: sazonal",
       "url": "https://aqwwiki.wikidot.com/northlands-monk-class-free-player"
     }
-  ]
+  ],
+  "active_campaign": {
+    "name": "Frostvale",
+    "started_at": "2026-12-15",
+    "army_status": "pausado e supervisor desativado até nova solicitação",
+    "targets": [
+      "Northlands Monk",
+      "Frostval Barbarian",
+      "Glacial Berserker"
+    ],
+    "queue_service": "skua-frostvale.service",
+    "audited_accounts": [
+      "Anonymous3301",
+      "Bella of Worlds",
+      "LeesDragon Prime",
+      "Little_mett",
+      "MrPresident BR",
+      "rafaelx99",
+      "rafaelxbr999",
+      "The Borges Warrion"
+    ],
+    "remaining": {
+      "The Borges Warrion": [],
+      "Bella of Worlds": [],
+      "LeesDragon Prime": [],
+      "Anonymous3301": [
+        "Frostval Barbarian"
+      ],
+      "rafaelxbr999": [
+        "Frostval Barbarian",
+        "Glacial Berserker"
+      ],
+      "MrPresident BR": [],
+      "Little_mett": [
+        "Glacial Berserker"
+      ],
+      "rafaelx99": [
+        "Northlands Monk",
+        "Frostval Barbarian",
+        "Glacial Berserker"
+      ]
+    },
+    "live_reports": "/home/max/.config/Skua/frostvale_state",
+    "no_access": [
+      "Blinxiie",
+      "Max Cleiton",
+      "CorsairMarineer",
+      "Ashanyaa"
+    ],
+    "reserve_without_access": [
+      "Kreitus"
+    ],
+    "bengt": "Já possui as três nos registros; sessão manual preservada."
+  }
 }
