@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Import sanitized live winter reports into the versioned account control."""
 import datetime as dt
+import fcntl
 import json
 from pathlib import Path
 
@@ -8,6 +9,7 @@ ROOT = Path(__file__).resolve().parent
 CONTROL = ROOT.parent / 'Accounts'
 LIVE = Path.home() / '.config/Skua/frostvale_state'
 ROSTER = json.loads((ROOT / 'roster.json').read_text())
+SCHEDULER = json.loads((ROOT / 'scheduler.json').read_text())
 KEYS = {'Northlands Monk': 'northlands', 'Frostval Barbarian': 'frostval', 'Glacial Berserker': 'glacial'}
 
 
@@ -17,7 +19,7 @@ def write(path, text):
     temp.replace(path)
 
 
-def main():
+def update():
     state_path = CONTROL / 'accounts-state.json'
     state = json.loads(state_path.read_text())
     accounts = {a['name'].casefold(): a for a in state['accounts']}
@@ -60,9 +62,9 @@ def main():
     if instruction not in state['instructions_for_future_updates']:
         state['instructions_for_future_updates'].append(instruction)
     state['updated_at'] = now
-    state['active_campaign'] = {'name': 'Frostvale', 'started_at': '2026-12-15', 'army_status': 'pausado e supervisor desativado até nova solicitação', 'targets': list(KEYS), 'queue_service': 'skua-frostvale.service', 'audited_accounts': audited, 'remaining': {a['name']: [n for n, owned in a['winter_progress']['targets'].items() if not owned] for a in accounts.values() if a.get('winter_progress')}, 'live_reports': str(LIVE), 'no_access': state['credentials_to_prepare'], 'credentials_pending_validation': state.get('credentials_to_validate', []), 'roster': ROSTER, 'reserve_without_access': ['Kreitus'], 'bengt': 'Já possui as três nos registros; sessão manual preservada.'}
+    state['active_campaign'] = {'name': 'Frostvale', 'started_at': '2026-12-15', 'army_status': 'pausado e supervisor desativado até nova solicitação', 'targets': list(KEYS), 'queue_service': 'skua-frostvale.service', 'max_online': SCHEDULER['max_online'], 'max_farms': SCHEDULER['max_farms'], 'helpers': SCHEDULER['helpers'], 'runner_status': str(LIVE / 'runner-state.json'), 'audited_accounts': audited, 'remaining': {a['name']: [n for n, owned in a['winter_progress']['targets'].items() if not owned] for a in accounts.values() if a.get('winter_progress')}, 'live_reports': str(LIVE), 'no_access': state['credentials_to_prepare'], 'credentials_pending_validation': state.get('credentials_to_validate', []), 'roster': ROSTER, 'reserve_without_access': ['Kreitus'], 'bengt': 'Já possui as três nos registros; sessão manual preservada.'}
     write(state_path, json.dumps(state, ensure_ascii=False, indent=2) + '\n')
-    lines = ['FROSTVALE — CONTROLE ATUAL DAS CONTAS', 'Atualizado: ' + dt.datetime.fromisoformat(now).strftime('%d/%m/%Y %Hh%M') + ' (Maceió)', '', 'Army/NSoD pausado; supervisor do Army desativado.', 'Fila: uma conta por vez; inventário e banco conferidos antes de farmar.', 'Prioridade: Northlands Monk e Frostval Barbarian, depois Glacial Berserker.', 'Quando faltar Crypto Token, continuar após o reset diário do servidor.', 'Relatórios mais recentes: ' + str(LIVE), '']
+    lines = ['FROSTVALE — CONTROLE ATUAL DAS CONTAS', 'Atualizado: ' + dt.datetime.fromisoformat(now).strftime('%d/%m/%Y %Hh%M') + ' (Maceió)', '', 'Army/NSoD pausado; supervisor do Army desativado.', 'Fila: até 6 contas online, com até 3 farms e ajudantes Butler. Inventário e banco conferidos antes de farmar.', 'Prioridade: Northlands Monk e Frostval Barbarian, depois Glacial Berserker.', 'Quando faltar Crypto Token, continuar após o reset diário do servidor.', 'Relatórios mais recentes: ' + str(LIVE), '']
     for name in ROSTER:
         account = accounts[name.casefold()]
         report = account.get('winter_progress')
@@ -84,6 +86,13 @@ def main():
         old = old.split(marker, 1)[1]
     write(text_path, summary + '\n' + marker + old)
     print('Updated winter account control:', ', '.join(audited))
+
+
+def main():
+    LIVE.mkdir(exist_ok=True)
+    with (LIVE / 'control-export.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        update()
 
 
 if __name__ == '__main__':

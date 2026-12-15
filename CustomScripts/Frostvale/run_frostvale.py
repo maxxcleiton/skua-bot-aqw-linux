@@ -1,83 +1,141 @@
 #!/usr/bin/env python3
-"""Run winter class preparation sequentially; keep account secrets local to Skua."""
+"""Bounded parallel winter farms with optional Butler support and local credentials."""
 import datetime as dt
 import fcntl
 import json
 import os
 from pathlib import Path
 import signal
+import socket
 import subprocess
 import sys
 import time
+from dataclasses import dataclass
+from queue_rules import TARGETS, eligible_helper, has_slot, next_phase, server_day
 
 ROOT = Path(__file__).resolve().parent
 CONFIG = Path.home() / '.config/Skua'
 STATE = CONFIG / 'frostvale_state'
 STATE.mkdir(exist_ok=True)
-TARGETS = ['Northlands Monk', 'Frostval Barbarian', 'Glacial Berserker']
 ROSTER = json.loads((ROOT / 'roster.json').read_text())
+OPTIONS = json.loads((ROOT / 'scheduler.json').read_text())
+MAX_ONLINE = max(1, min(6, int(OPTIONS.get('max_online', 6))))
+MAX_FARMS = max(1, min(MAX_ONLINE, int(OPTIONS.get('max_farms', 3))))
 BIN = '/home/max/Skua-Linux/Skua.Linux/bin/Debug/net10.0/Skua'
-child = None
-stopping = False
 
 
 def slug(name):
     return ''.join(c if c.isalnum() else '_' for c in name.lower())
 
 
+def load(path, default):
+    try:
+        return json.loads(path.read_text())
+    except (OSError, ValueError):
+        return default
+
+
+def save(path, value):
+    temp = path.with_suffix('.tmp')
+    temp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n')
+    temp.replace(path)
+
+
 def report(name):
-    try:
-        return json.loads((STATE / (slug(name) + '.json')).read_text())
-    except (OSError, ValueError):
-        return {}
+    return load(STATE / (slug(name) + '.json'), {})
 
 
-def active_names():
-    """Include manually logged-in clients by associating their registered TCP listener."""
-    try:
-        ports = json.loads((CONFIG / 'leader_sync_ports.json').read_text())
-    except (OSError, ValueError):
-        ports = {}
+def listeners_by_inode():
     listeners = {}
     for line in Path('/proc/net/tcp').read_text().splitlines()[1:]:
         fields = line.split()
         if fields[3] == '0A':
             listeners[fields[9]] = int(fields[1].split(':')[1], 16)
-    names = set()
+    return listeners
+
+
+def owned_ports(pid, listeners):
+    ports = set()
+    for fd in (Path('/proc') / str(pid) / 'fd').glob('*'):
+        try:
+            link = os.readlink(fd)
+            if link.startswith('socket:[') and link[8:-1] in listeners:
+                ports.add(listeners[link[8:-1]])
+        except OSError:
+            pass
+    return ports
+
+
+def active_sessions():
+    registry = load(CONFIG / 'leader_sync_ports.json', {})
+    listeners = listeners_by_inode()
+    sessions = {}
     for proc in Path('/proc').glob('[0-9]*'):
         try:
             if (proc / 'comm').read_text().strip() != 'Skua':
                 continue
             args = (proc / 'cmdline').read_bytes().split(b'\0')
             if b'-u' in args:
-                names.add(args[args.index(b'-u') + 1].decode().casefold())
+                names = {args[args.index(b'-u') + 1].decode().casefold()}
             else:
-                owned = set()
-                for fd in (proc / 'fd').glob('*'):
-                    try:
-                        link = os.readlink(fd)
-                        if link.startswith('socket:['):
-                            owned.add(listeners.get(link[8:-1]))
-                    except OSError:
-                        pass
-                names.update(n.casefold() for n, port in ports.items() if port in owned)
+                ports = owned_ports(int(proc.name), listeners)
+                names = {n.casefold() for n, port in registry.items() if port in ports}
+            sessions[int(proc.name)] = names
         except (OSError, ValueError, IndexError):
             pass
-    return names
+    return sessions
+
+
+def leader_port(job):
+    # Old discovery files can contain stale/case-duplicate entries. Resolve only
+    # sockets owned by this live leader process, excluding its Flash bridge.
+    ports = owned_ports(job.proc.pid, listeners_by_inode())
+    for directory in (CONFIG / 'Sessions').glob(str(job.proc.pid) + '_*'):
+        try:
+            ports.discard(int(directory.name.rsplit('_', 1)[1]))
+        except ValueError:
+            pass
+    for port in sorted(ports):
+        try:
+            with socket.create_connection(('127.0.0.1', port), timeout=0.5) as connection:
+                connection.settimeout(0.5)
+                connection.sendall(('HELLO|frostvale-controller|' + job.name + '\n').encode())
+                welcome = connection.makefile('r', encoding='utf-8-sig').readline(256).strip()
+                if welcome == 'WELCOME':
+                    return port
+        except (OSError, UnicodeError):
+            pass
+    return None
+
+
+@dataclass
+class Job:
+    name: str
+    phase: str
+    proc: subprocess.Popen
+    started: dt.datetime
+    parent: str = ''
+
+
+jobs = {}
+audits_path = STATE / 'runner-audits.state'
+attempts_path = STATE / 'runner-attempts.state'
+audits = load(audits_path, {})
+attempts = load(attempts_path, {})
+retry_after = {}
+last_launch = 0.0
+last_state = 0.0
 
 
 def close_group(proc):
-    if proc is None:
-        return
     try:
         os.killpg(proc.pid, signal.SIGTERM)
     except ProcessLookupError:
         return
     try:
-        proc.wait(timeout=8)
+        proc.wait(timeout=2)
     except subprocess.TimeoutExpired:
         pass
-    # The native renderer can survive after its host exits. Only stop this run's group.
     try:
         os.killpg(proc.pid, signal.SIGKILL)
     except ProcessLookupError:
@@ -86,126 +144,208 @@ def close_group(proc):
 
 
 def stop(signum, frame):
-    global stopping
-    stopping = True
-    close_group(child)
-    raise SystemExit(0)
-
-
-if '--status' in sys.argv:
-    for account in ROSTER:
-        result = report(account)
-        print(account + ': ' + json.dumps({k: result.get(k) for k in ['phase', 'status', 'observed_at', 'level', 'targets', 'resources']}, ensure_ascii=False))
-    raise SystemExit(0)
-
-
-signal.signal(signal.SIGTERM, stop)
-signal.signal(signal.SIGINT, stop)
-lock = (STATE / 'runner.lock').open('w')
-fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-
-
-def run(name, phase):
-    global child
-    if name.casefold() in active_names():
-        print(f'SKIP {name}: account already open outside this queue.', flush=True)
-        return False
-    accounts = json.loads((CONFIG / 'Skua.settings.json').read_text())['manager']['ManagedAccounts']
-    password = accounts.get(name, {}).get('Password')
-    if not password:
-        print(f'PENDING {name}: no local credentials.', flush=True)
-        return False
-    started = dt.datetime.now(dt.timezone.utc)
-    env = os.environ.copy()
-    env['SKUA_FROSTVALE_PHASE'] = phase
-    logfile = CONFIG / 'logs' / ('frostvale_' + slug(name) + '.log')
-    print(f'START {name}: {phase}', flush=True)
-    with logfile.open('a') as output:
-        child = subprocess.Popen([BIN, '-u', name, '-p', password, '-s', 'Twig',
-                                  '--run-script', str(ROOT / 'FrostvaleAccounts.cs'), '--auto-close'],
-                                 env=env, stdout=output, stderr=output, start_new_session=True)
+    # Signal every owned group first so service shutdown never waits once per client.
+    for job in list(jobs.values()):
         try:
-            while child.poll() is None:
-                r = report(name)
-                # A final report is enough: do not wait on a crash dialog or renderer shutdown.
-                if r.get('phase') == phase and r.get('status') in ['finished', 'failed', 'interrupted']:
-                    try:
-                        if dt.datetime.fromisoformat(r['observed_at']) > started:
-                            break
-                    except (ValueError, KeyError):
-                        pass
-                if phase == 'audit' and (dt.datetime.now(dt.timezone.utc) - started).total_seconds() > 900:
-                    print(f'ERROR {name}: audit did not finish in 15 minutes.', flush=True)
-                    break
-                time.sleep(3)
-        finally:
-            close_group(child)
-            child = None
-    r = report(name)
-    try:
-        fresh = dt.datetime.fromisoformat(r['observed_at']) > started
-    except (ValueError, KeyError):
-        fresh = False
-    ok = fresh and r.get('phase') == phase and r.get('status') == 'finished'
-    print(f'END {name}: {phase}; success={ok}; targets={r.get("targets", {})}; resources={r.get("resources", {})}', flush=True)
+            os.killpg(job.proc.pid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+    time.sleep(1)
+    for job in list(jobs.values()):
+        close_group(job.proc)
+    jobs.clear()
+    publish_state()
+    raise SystemExit(0)
+
+
+def export():
     try:
         subprocess.run([sys.executable, str(ROOT / 'update_control.py')], check=True, timeout=30)
     except (OSError, subprocess.SubprocessError) as exc:
         print('Control export failed: ' + str(exc), flush=True)
-    return ok
 
 
-def needed(name, targets):
-    r = report(name)
-    return not all(r.get('targets', {}).get(target, False) for target in targets)
+def fresh_result(job):
+    result = report(job.name)
+    try:
+        if result.get('phase') == job.phase and dt.datetime.fromisoformat(result['observed_at']) > job.started:
+            return result
+    except (KeyError, ValueError):
+        pass
+    return {}
 
 
-def server_day(stamp=None):
-    value = dt.datetime.fromisoformat(stamp) if stamp else dt.datetime.now(dt.timezone.utc)
-    return value.astimezone(dt.timezone(dt.timedelta(hours=-5))).date().isoformat()
+def launch(name, phase, sessions, parent='', class_name='', port=None):
+    global last_launch
+    owned = {j.proc.pid for j in jobs.values() if j.proc.poll() is None}
+    names = set().union(*sessions.values()) if sessions else set()
+    if name.casefold() in names or name.casefold() in jobs or not has_slot(sessions, owned, MAX_ONLINE):
+        return False
+    accounts = load(CONFIG / 'Skua.settings.json', {})['manager']['ManagedAccounts']
+    password = accounts.get(name, {}).get('Password')
+    if not password:
+        print('PENDING credentials: ' + name, flush=True)
+        retry_after[name.casefold()] = time.monotonic() + 300
+        return False
+    env = os.environ.copy()
+    env['SKUA_FROSTVALE_PHASE'] = phase
+    script = ROOT / 'FrostvaleAccounts.cs'
+    if phase == 'helper':
+        script = ROOT / 'FrostvaleHelper.cs'
+        env.update(SKUA_FROSTVALE_LEADER=parent, SKUA_FROSTVALE_HELPER_ACCOUNT=name,
+                   SKUA_FROSTVALE_HELPER_CLASS=class_name, SKUA_BUTLER_LEADER_PORT=str(port))
+    logfile = CONFIG / 'logs' / ('frostvale_' + slug(name) + ('_helper' if parent else '') + '.log')
+    with logfile.open('a') as output:
+        proc = subprocess.Popen([BIN, '-u', name, '-p', password, '-s', 'Twig',
+                                 '--run-script', str(script), '--auto-close'],
+                                env=env, stdout=output, stderr=output, start_new_session=True)
+    jobs[name.casefold()] = Job(name, phase, proc, dt.datetime.now(dt.timezone.utc), parent)
+    last_launch = time.monotonic()
+    if not parent:
+        key = name.casefold() + '|' + phase
+        old = attempts.get(key, {})
+        count = old.get('count', 0) if old.get('day') == server_day() else 0
+        attempts[key] = {'day': server_day(), 'count': count + 1}
+        save(attempts_path, attempts)
+    print(f'START {name}: {phase}' + (f' -> {parent} as {class_name}' if parent else ''), flush=True)
+    publish_state()
+    return True
 
 
-audits_path = STATE / 'runner-audits.state'
-try:
-    audits = json.loads(audits_path.read_text())
-except (OSError, ValueError):
-    audits = {}
-if all(not needed(name, TARGETS) for name in ROSTER):
-    print('COMPLETE: target classes already recorded for every account.', flush=True)
-    raise SystemExit(0)
-while not stopping:
+def finish(key, ok):
+    job = jobs[key]
+    for helper_key, helper in list(jobs.items()):
+        if helper.parent.casefold() == key:
+            close_group(helper.proc)
+            del jobs[helper_key]
+    close_group(job.proc)
+    del jobs[key]
+    if job.phase == 'audit' and ok:
+        audits[job.name] = server_day(job.started.isoformat())
+        save(audits_path, audits)
+    if not ok:
+        retry_after[key] = time.monotonic() + 60
+    print(f'END {job.name}: {job.phase}; success={ok}; targets={report(job.name).get("targets", {})}', flush=True)
+    publish_state()
+
+
+def publish_state():
+    global last_state
+    sessions = active_sessions()
+    save(STATE / 'runner-state.json', {
+        'observed_at': dt.datetime.now(dt.timezone.utc).isoformat(), 'max_online': MAX_ONLINE,
+        'max_farms': MAX_FARMS, 'online_clients': len(sessions),
+        'jobs': [{'account': j.name, 'phase': j.phase, 'leader': j.parent or None,
+                  'pid': j.proc.pid, 'started_at': j.started.isoformat()} for j in jobs.values()],
+        'external_clients': [pid for pid in sessions if pid not in {j.proc.pid for j in jobs.values()}]
+    })
+    last_state = time.monotonic()
+
+
+def can_retry(name, phase):
+    item = attempts.get(name.casefold() + '|' + phase, {})
+    return (item.get('day') != server_day() or item.get('count', 0) < 2) and time.monotonic() >= retry_after.get(name.casefold(), 0)
+
+
+def main():
+    if '--status' in sys.argv:
+        print('RUNNER ' + json.dumps(load(STATE / 'runner-state.json', {}), ensure_ascii=False))
+        for name in ROSTER:
+            r = report(name)
+            print(name + ': ' + json.dumps({k: r.get(k) for k in ['phase', 'status', 'level', 'targets', 'resources']}, ensure_ascii=False))
+        return
+    lock = (STATE / 'runner.lock').open('w')
+    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    signal.signal(signal.SIGTERM, stop)
+    signal.signal(signal.SIGINT, stop)
     for name in ROSTER:
         r = report(name)
-        # Resume a queue restart without repeating successful audits from this server day.
         if r.get('phase') == 'audit' and r.get('status') == 'finished':
             audits[name] = server_day(r['observed_at'])
-        if audits.get(name) == server_day():
-            continue
-        if run(name, 'audit'):
-            audits[name] = server_day()
-            temp = audits_path.with_suffix('.tmp')
-            temp.write_text(json.dumps(audits))
-            os.replace(temp, audits_path)
-    temp = audits_path.with_suffix('.tmp')
-    temp.write_text(json.dumps(audits))
-    os.replace(temp, audits_path)
-    for name in ROSTER:
-        if needed(name, TARGETS[:2]):
-            run(name, 'seasonal')
-    for name in ROSTER:
-        if needed(name, ['Glacial Berserker']):
-            run(name, 'glacial')
-    pending = [n for n in ROSTER if needed(n, TARGETS)]
-    if not pending:
-        print('COMPLETE: all configured accounts have the three target winter classes.', flush=True)
-        break
-    print('PENDING after round: ' + ', '.join(pending), flush=True)
-    # Daily quests reset at midnight server time (EST), not midnight UTC.
-    # Probe at 06:05 UTC (03:05 Maceio), safely after the server reset.
-    now = dt.datetime.now(dt.timezone.utc)
-    reset = now.replace(hour=6, minute=5, second=0, microsecond=0)
-    if reset <= now:
-        reset += dt.timedelta(days=1)
-    print('Next daily round: ' + reset.isoformat(), flush=True)
-    while not stopping and dt.datetime.now(dt.timezone.utc) < reset:
-        time.sleep(min(30, max(1, (reset - dt.datetime.now(dt.timezone.utc)).total_seconds())))
+    save(audits_path, audits)
+    publish_state()
+    while True:
+        changed = False
+        for key, job in list(jobs.items()):
+            if key not in jobs:
+                continue
+            if job.parent:
+                if job.proc.poll() is not None or job.parent.casefold() not in jobs:
+                    finish(key, False)
+                    changed = True
+                continue
+            r = fresh_result(job)
+            done = r.get('status') in ['finished', 'failed', 'interrupted']
+            expired = job.phase == 'audit' and (dt.datetime.now(dt.timezone.utc) - job.started).total_seconds() > 900
+            if done or expired or job.proc.poll() is not None:
+                finish(key, done and r.get('status') == 'finished')
+                changed = True
+        if changed:
+            export()  # Serialized: concurrent workers never write the shared account control.
+        sessions = active_sessions()
+        if len(set(sessions) | {j.proc.pid for j in jobs.values() if j.proc.poll() is None}) > MAX_ONLINE:
+            helper_key = next((key for key, j in jobs.items() if j.parent), None)
+            if helper_key is not None:
+                helper = jobs.pop(helper_key)
+                print('YIELD support slot to external session: ' + helper.name, flush=True)
+                close_group(helper.proc)
+        pending = [n for n in ROSTER if not all(report(n).get('targets', {}).get(t, False) for t in TARGETS)]
+        if not pending and not jobs:
+            print('COMPLETE: every configured account owns the three winter targets.', flush=True)
+            publish_state()
+            export()
+            return
+        if time.monotonic() - last_state >= 10:
+            publish_state()
+        if time.monotonic() - last_launch >= OPTIONS.get('launch_interval_seconds', 12):
+            sessions = active_sessions()
+            farm_count = sum(not j.parent and j.phase != 'audit' for j in jobs.values())
+            candidates = []
+            now = dt.datetime.now(dt.timezone.utc)
+            for index, name in enumerate(ROSTER):
+                if name.casefold() in jobs:
+                    continue
+                phase = next_phase(report(name), audits.get(name), server_day())
+                # Defer reset-sensitive repeat audits to the configured safe daily window.
+                if phase == 'audit' and 300 <= now.hour * 60 + now.minute < 365:
+                    continue
+                if phase and can_retry(name, phase) and (phase == 'audit' or farm_count < MAX_FARMS):
+                    candidates.append(({'audit': 0, 'seasonal': 1, 'glacial': 2}[phase], index, name, phase))
+            # Required dailies can preempt support, never a beneficiary's active farm.
+            owned = {j.proc.pid for j in jobs.values() if j.proc.poll() is None}
+            if any(phase == 'audit' for _, _, _, phase in candidates) and not has_slot(sessions, owned, MAX_ONLINE):
+                helper_key = next((key for key, j in jobs.items() if j.parent), None)
+                if helper_key is not None:
+                    helper = jobs.pop(helper_key)
+                    print('YIELD support slot to daily audit: ' + helper.name, flush=True)
+                    close_group(helper.proc)
+                    sessions = active_sessions()
+            launched = False
+            for _, _, name, phase in sorted(candidates):
+                if launch(name, phase, sessions):
+                    launched = True
+                    break
+            if not launched:
+                # A completed account helps one beneficiary instead of re-farming its own classes.
+                for worker in [j for j in jobs.values() if not j.parent and j.phase != 'audit']:
+                    if any(j.parent.casefold() == worker.name.casefold() for j in jobs.values()):
+                        continue
+                    if not fresh_result(worker):
+                        continue
+                    port = leader_port(worker)
+                    if not port:
+                        continue
+                    for helper in OPTIONS.get('helpers', []):
+                        name = helper['account']
+                        if time.monotonic() < retry_after.get(name.casefold(), 0) or not eligible_helper(report(name), helper['class']):
+                            continue
+                        if launch(name, 'helper', sessions, worker.name, helper['class'], port):
+                            launched = True
+                            break
+                    if launched:
+                        break
+        time.sleep(3 if jobs else 30)
+
+
+if __name__ == '__main__':
+    main()

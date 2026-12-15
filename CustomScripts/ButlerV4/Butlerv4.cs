@@ -371,6 +371,12 @@ public class Butlerv4
 
     private int ReadLeaderPort(string leaderName)
     {
+        // A scoped local controller can supply its live leader socket directly.
+        // Normal Butler launches retain the plugin's discovery behavior.
+        if (int.TryParse(Environment.GetEnvironmentVariable("SKUA_BUTLER_LEADER_PORT"), out int assignedPort)
+            && assignedPort > 0 && assignedPort <= 65535)
+            return assignedPort;
+
         try
         {
             var pluginType = AppDomain.CurrentDomain.GetAssemblies()

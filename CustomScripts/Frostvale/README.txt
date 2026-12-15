@@ -14,12 +14,18 @@ Bengt já possui as três classes nos registros e sua sessão manual foi preserv
 Kreitus continua como reserva sem perfil/auditoria e não foi incluída.
 
 Execução:
-1. Uma conta por vez: conferir inventário E banco, fazer diárias necessárias.
-2. Passar pelas contas com classes sazonais faltantes; aguardar 5 Crypto Tokens quando necessário.
+1. Até 6 sessões ao mesmo tempo, incluindo contas manuais abertas fora da fila.
+   Configuração em scheduler.json: até 3 beneficiárias farmando e até 3 ajudantes.
+   Diárias podem ocupar as 6 vagas; ajudantes cedem lugar a diárias prioritárias.
+   Conferir inventário E banco antes de farmar.
+2. Cada conta segue independentemente para a próxima tarefa disponível.
+   Priorizar sazonais prontas e fazer Glacial enquanto o Barbarian aguarda tokens.
 3. Depois fazer Glacial Berserker em quem ainda não tiver.
 4. Se houver pendências, repetir após o reset diário do servidor, verificando às 06h05 UTC
    (03h05 de Maceió). Não é meia-noite UTC. Ao completar os três alvos em todas, a fila encerra.
-5. O supervisor do Army foi desativado; não retomar NSoD sem nova solicitação.
+5. Os ajudantes usam Butler V4, acompanham uma beneficiária e fecham quando ela termina.
+   Não refarmar classes já obtidas nem manter clientes ociosos aguardando reset.
+6. O supervisor do Army foi desativado; não retomar NSoD sem nova solicitação.
 
 O serviço skua-frostvale.service retoma a fila após reinício do PC.
 Parar: systemctl --user stop skua-frostvale.service

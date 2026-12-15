@@ -1,5 +1,5 @@
 [Unit]
-Description=Skua Frostvale classes sequential account queue
+Description=Skua Frostvale parallel farms with bounded helper support
 After=default.target
 StartLimitIntervalSec=0
 

@@ -1,0 +1,10 @@
+{
+  "max_online": 6,
+  "max_farms": 3,
+  "launch_interval_seconds": 12,
+  "helpers": [
+    {"account": "MrPresident BR", "class": "Legion Revenant"},
+    {"account": "Blinxiie", "class": "Legion Revenant"},
+    {"account": "Anonymous3301", "class": "Void Highlord"}
+  ]
+}

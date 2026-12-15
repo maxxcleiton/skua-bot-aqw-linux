@@ -1,0 +1,41 @@
+import unittest
+from queue_rules import TARGETS, eligible_helper, has_slot, next_phase, server_day
+
+
+class QueueRulesTests(unittest.TestCase):
+    def report(self, missing=(), tokens=0):
+        return {'targets': {n: n not in missing for n in TARGETS}, 'resources': {'Crypto Token': tokens}, 'classes': ['Legion Revenant']}
+
+    def test_daily_blocked_barbarian_does_not_block_glacial(self):
+        r = self.report(['Frostval Barbarian', 'Glacial Berserker'], 2)
+        self.assertEqual(next_phase(r, '2026-12-15', '2026-12-15'), 'glacial')
+
+    def test_only_daily_blocked_account_stays_closed(self):
+        self.assertIsNone(next_phase(self.report(['Frostval Barbarian'], 2), '2026-12-15', '2026-12-15'))
+
+    def test_ready_barbarian_has_seasonal_priority(self):
+        self.assertEqual(next_phase(self.report(['Frostval Barbarian', 'Glacial Berserker'], 5), '2026-12-15', '2026-12-15'), 'seasonal')
+
+    def test_missing_monk_is_not_blocked_by_tokens(self):
+        self.assertEqual(next_phase(self.report(['Northlands Monk', 'Frostval Barbarian']), '2026-12-15', '2026-12-15'), 'seasonal')
+
+    def test_reset_requires_new_audit_but_finished_accounts_are_skipped(self):
+        self.assertEqual(next_phase(self.report(['Frostval Barbarian']), '2026-12-14', '2026-12-15'), 'audit')
+        self.assertIsNone(next_phase(self.report(), '2026-12-14', '2026-12-15'))
+
+    def test_external_sessions_and_unobserved_launches_count_toward_cap(self):
+        self.assertFalse(has_slot({1, 2, 3, 4, 5}, {4, 5, 6}, 6))
+        self.assertTrue(has_slot({1, 2, 3}, {3, 4, 5}, 6))
+
+    def test_helper_must_have_finished_own_targets_and_own_class(self):
+        self.assertTrue(eligible_helper(self.report(), 'legion revenant'))
+        self.assertFalse(eligible_helper(self.report(['Glacial Berserker']), 'Legion Revenant'))
+        self.assertFalse(eligible_helper(self.report(), 'Void Highlord'))
+
+    def test_server_date_boundary(self):
+        self.assertEqual(server_day('2026-12-15T04:59:00+00:00'), '2026-12-14')
+        self.assertEqual(server_day('2026-12-15T05:01:00+00:00'), '2026-12-15')
+
+
+if __name__ == '__main__':
+    unittest.main()
