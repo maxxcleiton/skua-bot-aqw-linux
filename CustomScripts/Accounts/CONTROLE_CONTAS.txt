@@ -1,5 +1,5 @@
 FROSTVALE — CONTROLE ATUAL DAS CONTAS
-Atualizado: 15/12/2026 06h31 (Maceió)
+Atualizado: 15/12/2026 06h34 (Maceió)
 
 Army/NSoD pausado; supervisor do Army desativado.
 Fila: uma conta por vez; inventário e banco conferidos antes de farmar.
@@ -7,13 +7,13 @@ Prioridade: Northlands Monk e Frostval Barbarian, depois Glacial Berserker.
 Quando faltar Crypto Token, continuar após o reset diário do servidor.
 Relatórios mais recentes: /home/max/.config/Skua/frostvale_state
 
-Anonymous3301 — nível 100 — classes sazonais: em execução
-Northlands Monk: TEM | Frostval Barbarian: FALTA | Glacial Berserker: TEM
-Crypto Token: 5 | conferido em 15/12/2026 06h29
+Anonymous3301 — nível 100 — classes sazonais: etapa concluída
+Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
+Crypto Token: 0 | conferido em 15/12/2026 06h33
 
-rafaelxbr999 — nível 100 — conferência: etapa concluída
+rafaelxbr999 — nível 100 — classes sazonais: etapa concluída
 Northlands Monk: TEM | Frostval Barbarian: FALTA | Glacial Berserker: FALTA
-Crypto Token: 2 | conferido em 15/12/2026 06h24
+Crypto Token: 2 | conferido em 15/12/2026 06h34
 
 rafaelx99 — nível 100 — conferência: etapa concluída
 Northlands Monk: FALTA | Frostval Barbarian: FALTA | Glacial Berserker: FALTA
