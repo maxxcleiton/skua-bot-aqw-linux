@@ -15,8 +15,7 @@ CONFIG = Path.home() / '.config/Skua'
 STATE = CONFIG / 'frostvale_state'
 STATE.mkdir(exist_ok=True)
 TARGETS = ['Northlands Monk', 'Frostval Barbarian', 'Glacial Berserker']
-ROSTER = ['Anonymous3301', 'rafaelxbr999', 'rafaelx99', 'Little_mett',
-          'The Borges Warrion', 'LeesDragon Prime', 'Bella of Worlds', 'MrPresident BR']
+ROSTER = json.loads((ROOT / 'roster.json').read_text())
 BIN = '/home/max/Skua-Linux/Skua.Linux/bin/Debug/net10.0/Skua'
 child = None
 stopping = False

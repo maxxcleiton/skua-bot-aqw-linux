@@ -1,5 +1,5 @@
 FROSTVALE — CONTROLE ATUAL DAS CONTAS
-Atualizado: 15/12/2026 06h34 (Maceió)
+Atualizado: 15/12/2026 07h35 (Maceió)
 
 Army/NSoD pausado; supervisor do Army desativado.
 Fila: uma conta por vez; inventário e banco conferidos antes de farmar.
@@ -7,17 +7,33 @@ Prioridade: Northlands Monk e Frostval Barbarian, depois Glacial Berserker.
 Quando faltar Crypto Token, continuar após o reset diário do servidor.
 Relatórios mais recentes: /home/max/.config/Skua/frostvale_state
 
+Blinxiie — nível 100 — conferência: etapa concluída
+Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
+Crypto Token: 3 | conferido em 15/12/2026 07h32
+
+Max Cleiton — nível 100 — classes sazonais: em execução
+Northlands Monk: TEM | Frostval Barbarian: FALTA | Glacial Berserker: TEM
+Crypto Token: 5 | conferido em 15/12/2026 07h35
+
+CorsairMarineer — nível 100 — conferência: etapa concluída
+Northlands Monk: TEM | Frostval Barbarian: FALTA | Glacial Berserker: TEM
+Crypto Token: 5 | conferido em 15/12/2026 07h33
+
+Ashanyaa — nível 100 — conferência: etapa concluída
+Northlands Monk: TEM | Frostval Barbarian: FALTA | Glacial Berserker: TEM
+Crypto Token: 2 | conferido em 15/12/2026 07h34
+
 Anonymous3301 — nível 100 — classes sazonais: etapa concluída
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
 Crypto Token: 0 | conferido em 15/12/2026 06h33
 
-rafaelxbr999 — nível 100 — classes sazonais: etapa concluída
+rafaelxbr999 — nível 100 — Glacial Berserker: em execução
 Northlands Monk: TEM | Frostval Barbarian: FALTA | Glacial Berserker: FALTA
-Crypto Token: 2 | conferido em 15/12/2026 06h34
+Crypto Token: 2 | conferido em 15/12/2026 06h47
 
-rafaelx99 — nível 100 — conferência: etapa concluída
-Northlands Monk: FALTA | Frostval Barbarian: FALTA | Glacial Berserker: FALTA
-Crypto Token: 1 | conferido em 15/12/2026 06h25
+rafaelx99 — nível 100 — classes sazonais: etapa concluída
+Northlands Monk: TEM | Frostval Barbarian: FALTA | Glacial Berserker: FALTA
+Crypto Token: 1 | conferido em 15/12/2026 06h47
 
 Little_mett — nível 100 — conferência: etapa concluída
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: FALTA
@@ -40,7 +56,8 @@ Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
 Crypto Token: 17 | conferido em 15/12/2026 06h28
 
 Bengt of worlds: três classes já registradas como obtidas; sessão manual preservada.
-Sem perfis/acesso: Blinxiie, Max Cleiton, CorsairMarineer, Ashanyaa.
+Todos os perfis da campanha estão configurados localmente.
+Acessos novos a validar: nenhum pendente.
 Kreitus: reserva sem perfil/auditoria; não tentamos login.
 
 Os dados acima são fotografias datadas. A fila continua em background.

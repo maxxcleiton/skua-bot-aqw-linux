@@ -6,12 +6,12 @@ Cryomancer recebe a diária como preparação extra quando a história já estiv
 Frost SpiritReaver não foi colocado na fila principal: é permanente e não deve atrasar os sazonais.
 Prismatic ClawSuit depende de membership e disponibilidade dos presentes; não está incluída na fila gratuita das alts.
 
-Contas com acesso local:
-Anonymous3301, rafaelxbr999, rafaelx99, Little_mett, The Borges Warrion,
-LeesDragon Prime, Bella of Worlds, MrPresident BR.
+Contas com perfil local (12):
+Blinxiie, Max Cleiton, CorsairMarineer, Ashanyaa, Anonymous3301, rafaelxbr999,
+rafaelx99, Little_mett, The Borges Warrion, LeesDragon Prime, Bella of Worlds, MrPresident BR.
+A lista pública fica em roster.json. Novos perfis são validados pela primeira conferência na fila.
 Bengt já possui as três classes nos registros e sua sessão manual foi preservada.
-Sem acesso configurado: Blinxiie, Max Cleiton, CorsairMarineer, Ashanyaa e Kreitus.
-Não houve tentativa de login nessas últimas.
+Kreitus continua como reserva sem perfil/auditoria e não foi incluída.
 
 Execução:
 1. Uma conta por vez: conferir inventário E banco, fazer diárias necessárias.
