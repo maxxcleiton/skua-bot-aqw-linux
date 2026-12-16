@@ -1,5 +1,5 @@
 FROSTVALE — CONTROLE ATUAL DAS CONTAS
-Atualizado: 16/12/2026 03h07 (Maceió)
+Atualizado: 16/12/2026 08h37 (Maceió)
 
 Army/NSoD pausado; supervisor do Army desativado.
 Fila: até 6 contas online, com até 3 farms e ajudantes Butler. Inventário e banco conferidos antes de farmar.
@@ -27,13 +27,17 @@ Anonymous3301 — nível 100 — classes sazonais: etapa concluída
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
 Crypto Token: 0 | conferido em 15/12/2026 06h33
 
-rafaelxbr999 — nível 100 — conferência: etapa concluída
+rafaelxbr999 — nível 100 — conferência: em execução
 Northlands Monk: TEM | Frostval Barbarian: FALTA | Glacial Berserker: TEM
-Crypto Token: 3 | conferido em 16/12/2026 03h07
+Crypto Token: 3 | conferido em 16/12/2026 08h35
 
-rafaelx99 — nível 100 — conferência: etapa concluída
+Preparação: Hollowborn Reaper's Scythe: FALTA | Cape of Awe: FALTA | Archfiend DeathLord: FALTA | StoneCrusher: FALTA | ArchPaladin: FALTA | Lord of Order: FALTA
+
+rafaelx99 — nível 100 — preparation: em execução
 Northlands Monk: TEM | Frostval Barbarian: FALTA | Glacial Berserker: TEM
-Crypto Token: 2 | conferido em 16/12/2026 03h07
+Crypto Token: 2 | conferido em 16/12/2026 08h36
+
+Preparação: Hollowborn Reaper's Scythe: FALTA | Archfiend DeathLord: FALTA | StoneCrusher: FALTA | ArchPaladin: FALTA | Lord of Order: TEM
 
 Little_mett — nível 100 — Glacial Berserker: etapa concluída
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM

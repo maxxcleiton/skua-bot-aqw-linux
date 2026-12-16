@@ -9,11 +9,20 @@ def server_day(stamp=None):
     return value.astimezone(dt.timezone(dt.timedelta(hours=-5))).date().isoformat()
 
 
-def next_phase(report, audited_day, today):
+def preparation_pending(report):
+    targets = report.get('preparation_targets')
+    return not targets or not all(targets.values())
+
+
+def campaign_pending(report, preparation=False):
+    return not all(report.get('targets', {}).get(n, False) for n in TARGETS) or (preparation and preparation_pending(report))
+
+
+def next_phase(report, audited_day, today, preparation=False):
     targets = report.get('targets', {})
-    if all(targets.get(name, False) for name in TARGETS):
+    if not campaign_pending(report, preparation):
         return None
-    if not targets or audited_day != today:
+    if not targets or audited_day != today or (preparation and not report.get('preparation_targets')):
         return 'audit'
     resources = report.get('resources', {})
     barbarian_ready = resources.get('Crypto Token', 0) >= 5 or resources.get('Infernal Ice Heart', 0) > 0
@@ -21,7 +30,9 @@ def next_phase(report, audited_day, today):
         return 'seasonal'
     if not targets.get('Glacial Berserker', False):
         return 'glacial'
-    return None  # Only missing a daily-gated class: no idle client needed.
+    if preparation and any(not owned for name, owned in report.get('preparation_targets', {}).items() if name != 'Lord of Order'):
+        return 'preparation'
+    return None  # Only daily-gated classes remain: no idle client needed.
 
 
 def has_slot(live_pids, owned_pids, limit):

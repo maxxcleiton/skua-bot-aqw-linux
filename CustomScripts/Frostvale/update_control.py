@@ -41,6 +41,17 @@ def update():
                 entry['evidence'] = {'name': entry['name'], 'category': 'Class', 'location': 'Inventário/banco', 'source': source}
             else:
                 entry.pop('evidence', None)
+        for entry in account['items'].values():
+            preparation = report.get('preparation_targets') or {}
+            if entry['name'] not in preparation:
+                continue
+            owned = preparation[entry['name']]
+            entry['status'] = 'confirmado' if owned else 'faltante_confirmado'
+            entry['source'] = source
+            if owned:
+                entry['evidence'] = {'name': entry['name'], 'location': 'Inventário/banco', 'source': source}
+            else:
+                entry.pop('evidence', None)
         account['level'] = {'value': report['level'], 'status': 'confirmado', 'source': source}
         account['winter_progress'] = report
         account['access']['credentials_validated_this_task'] = True
@@ -55,6 +66,10 @@ def update():
             account['next_actions'].append(f'Crypto Tokens: {tokens}/5 observados; fazer a diária até liberar Frostval Barbarian.')
         if account['name'].casefold() == 'rafaelx99' and report['level'] >= 100:
             account['current_request']['status'] = 'Meta de nível 100 concluída; confirmado na conferência de 15/12/2026. Prioridade atual: Frostvale.'
+        preparation = report.get('preparation_targets') or {}
+        if preparation:
+            account['preparation_progress'] = preparation
+            account['next_actions'] += ['Preparação autorizada: obter ' + name + '.' for name, owned in preparation.items() if not owned]
         audited.append(account['name'])
     state['credentials_to_validate'] = [name for name in state.get('credentials_to_validate', []) if name not in audited]
     state['schema_version'] = 2
@@ -63,6 +78,7 @@ def update():
         state['instructions_for_future_updates'].append(instruction)
     state['updated_at'] = now
     state['active_campaign'] = {'name': 'Frostvale', 'started_at': '2026-12-15', 'army_status': 'pausado e supervisor desativado até nova solicitação', 'targets': list(KEYS), 'queue_service': 'skua-frostvale.service', 'max_online': SCHEDULER['max_online'], 'max_farms': SCHEDULER['max_farms'], 'helpers': SCHEDULER['helpers'], 'runner_status': str(LIVE / 'runner-state.json'), 'audited_accounts': audited, 'remaining': {a['name']: [n for n, owned in a['winter_progress']['targets'].items() if not owned] for a in accounts.values() if a.get('winter_progress')}, 'live_reports': str(LIVE), 'no_access': state['credentials_to_prepare'], 'credentials_pending_validation': state.get('credentials_to_validate', []), 'roster': ROSTER, 'reserve_without_access': ['Kreitus'], 'bengt': 'Já possui as três nos registros; sessão manual preservada.'}
+    state['active_campaign']['preparation_accounts'] = SCHEDULER.get('preparation_accounts', [])
     write(state_path, json.dumps(state, ensure_ascii=False, indent=2) + '\n')
     lines = ['FROSTVALE — CONTROLE ATUAL DAS CONTAS', 'Atualizado: ' + dt.datetime.fromisoformat(now).strftime('%d/%m/%Y %Hh%M') + ' (Maceió)', '', 'Army/NSoD pausado; supervisor do Army desativado.', 'Fila: até 6 contas online, com até 3 farms e ajudantes Butler. Inventário e banco conferidos antes de farmar.', 'Prioridade: Northlands Monk e Frostval Barbarian, depois Glacial Berserker.', 'Quando faltar Crypto Token, continuar após o reset diário do servidor.', 'Relatórios mais recentes: ' + str(LIVE), '']
     for name in ROSTER:
@@ -74,6 +90,8 @@ def update():
             status = {'running': 'em execução', 'finished': 'etapa concluída', 'interrupted': 'interrompido', 'failed': 'falhou'}.get(report['status'], report['status'])
             observed = dt.datetime.fromisoformat(report['observed_at']).astimezone(dt.timezone(dt.timedelta(hours=-3))).strftime('%d/%m/%Y %Hh%M')
             lines += [name + f" — nível {report['level']} — {phase}: {status}", targets, 'Crypto Token: ' + str(report['resources'].get('Crypto Token', 0)) + ' | conferido em ' + observed, '']
+            if report.get('preparation_targets'):
+                lines += ['Preparação: ' + ' | '.join(n + ': ' + ('TEM' if owned else 'FALTA') for n, owned in report['preparation_targets'].items()), '']
         else:
             lines += [name + ' — aguardando conferência na fila.', '']
     lines += ['Bengt of worlds: três classes já registradas como obtidas; sessão manual preservada.', ('Sem perfis/acesso: ' + ', '.join(state['credentials_to_prepare']) + '.') if state['credentials_to_prepare'] else 'Todos os perfis da campanha estão configurados localmente.', 'Acessos novos a validar: ' + (', '.join(state.get('credentials_to_validate', [])) or 'nenhum pendente') + '.', 'Kreitus: reserva sem perfil/auditoria; não tentamos login.', '', 'Os dados acima são fotografias datadas. A fila continua em background.', 'Frost SpiritReaver é permanente e fica fora da prioridade sazonal.', 'Cryomancer: diária extra quando a história já estiver disponível.', 'Prismatic ClawSuit: member/presentes; não incluída na fila gratuita das alts.', '']

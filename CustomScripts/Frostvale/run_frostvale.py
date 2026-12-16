@@ -11,7 +11,7 @@ import subprocess
 import sys
 import time
 from dataclasses import dataclass
-from queue_rules import TARGETS, eligible_helper, has_slot, next_phase, server_day
+from queue_rules import TARGETS, campaign_pending, eligible_helper, has_slot, next_phase, server_day
 
 ROOT = Path(__file__).resolve().parent
 CONFIG = Path.home() / '.config/Skua'
@@ -19,6 +19,7 @@ STATE = CONFIG / 'frostvale_state'
 STATE.mkdir(exist_ok=True)
 ROSTER = json.loads((ROOT / 'roster.json').read_text())
 OPTIONS = json.loads((ROOT / 'scheduler.json').read_text())
+PREPARATION = {n.casefold() for n in OPTIONS.get('preparation_accounts', [])}
 MAX_ONLINE = max(1, min(6, int(OPTIONS.get('max_online', 6))))
 MAX_FARMS = max(1, min(MAX_ONLINE, int(OPTIONS.get('max_farms', 3))))
 BIN = '/home/max/Skua-Linux/Skua.Linux/bin/Debug/net10.0/Skua'
@@ -189,6 +190,7 @@ def launch(name, phase, sessions, parent='', class_name='', port=None):
         return False
     env = os.environ.copy()
     env['SKUA_FROSTVALE_PHASE'] = phase
+    env['SKUA_FROSTVALE_PREPARATION'] = '1' if name.casefold() in PREPARATION and not parent else '0'
     script = ROOT / 'FrostvaleAccounts.cs'
     if phase == 'helper':
         script = ROOT / 'FrostvaleHelper.cs'
@@ -220,6 +222,9 @@ def finish(key, ok):
             del jobs[helper_key]
     close_group(job.proc)
     del jobs[key]
+    if job.phase == 'preparation' and ok:
+        attempts.pop(job.name.casefold() + '|preparation', None)
+        save(attempts_path, attempts)
     if job.phase == 'audit' and ok:
         audits[job.name] = server_day(job.started.isoformat())
         save(audits_path, audits)
@@ -274,9 +279,21 @@ def main():
                     finish(key, False)
                     changed = True
                 continue
+            # Long permanent farms yield to the next server day's daily gates.
+            now = dt.datetime.now(dt.timezone.utc)
+            safe_daily_window = not 300 <= now.hour * 60 + now.minute < 365
+            if job.phase == 'preparation' and audits.get(job.name) != server_day() and safe_daily_window:
+                print('YIELD permanent farm to new-day dailies: ' + job.name, flush=True)
+                item = attempts.get(job.name.casefold() + '|preparation', {})
+                item['count'] = max(0, item.get('count', 0) - 1)
+                attempts[job.name.casefold() + '|preparation'] = item
+                save(attempts_path, attempts)
+                finish(key, True)
+                changed = True
+                continue
             r = fresh_result(job)
             done = r.get('status') in ['finished', 'failed', 'interrupted']
-            expired = job.phase == 'audit' and (dt.datetime.now(dt.timezone.utc) - job.started).total_seconds() > 900
+            expired = job.phase == 'audit' and (dt.datetime.now(dt.timezone.utc) - job.started).total_seconds() > (7200 if job.name.casefold() in PREPARATION else 900)
             if done or expired or job.proc.poll() is not None:
                 finish(key, done and r.get('status') == 'finished')
                 changed = True
@@ -289,9 +306,9 @@ def main():
                 helper = jobs.pop(helper_key)
                 print('YIELD support slot to external session: ' + helper.name, flush=True)
                 close_group(helper.proc)
-        pending = [n for n in ROSTER if not all(report(n).get('targets', {}).get(t, False) for t in TARGETS)]
+        pending = [n for n in ROSTER if campaign_pending(report(n), n.casefold() in PREPARATION)]
         if not pending and not jobs:
-            print('COMPLETE: every configured account owns the three winter targets.', flush=True)
+            print('COMPLETE: all configured winter and account-preparation targets are owned.', flush=True)
             publish_state()
             export()
             return
@@ -305,12 +322,12 @@ def main():
             for index, name in enumerate(ROSTER):
                 if name.casefold() in jobs:
                     continue
-                phase = next_phase(report(name), audits.get(name), server_day())
+                phase = next_phase(report(name), audits.get(name), server_day(), name.casefold() in PREPARATION)
                 # Defer reset-sensitive repeat audits to the configured safe daily window.
                 if phase == 'audit' and 300 <= now.hour * 60 + now.minute < 365:
                     continue
                 if phase and can_retry(name, phase) and (phase == 'audit' or farm_count < MAX_FARMS):
-                    candidates.append(({'audit': 0, 'seasonal': 1, 'glacial': 2}[phase], index, name, phase))
+                    candidates.append(({'audit': 0, 'seasonal': 1, 'glacial': 2, 'preparation': 3}[phase], index, name, phase))
             # Required dailies can preempt support, never a beneficiary's active farm.
             owned = {j.proc.pid for j in jobs.values() if j.proc.poll() is None}
             if any(phase == 'audit' for _, _, _, phase in candidates) and not has_slot(sessions, owned, MAX_ONLINE):
@@ -327,7 +344,7 @@ def main():
                     break
             if not launched:
                 # A completed account helps one beneficiary instead of re-farming its own classes.
-                for worker in [j for j in jobs.values() if not j.parent and j.phase != 'audit']:
+                for worker in [j for j in jobs.values() if not j.parent and (j.phase != 'audit' or (j.name.casefold() in PREPARATION and (now - j.started).total_seconds() > 120))]:
                     if any(j.parent.casefold() == worker.name.casefold() for j in jobs.values()):
                         continue
                     if not fresh_result(worker):

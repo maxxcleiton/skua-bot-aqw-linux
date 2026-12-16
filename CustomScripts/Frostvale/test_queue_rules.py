@@ -32,6 +32,25 @@ class QueueRulesTests(unittest.TestCase):
         self.assertFalse(eligible_helper(self.report(['Glacial Berserker']), 'Legion Revenant'))
         self.assertFalse(eligible_helper(self.report(), 'Void Highlord'))
 
+    def test_preparation_is_audited_before_starting(self):
+        self.assertEqual(next_phase(self.report(), '2026-12-16', '2026-12-16', True), 'audit')
+
+    def test_pending_gear_runs_while_barbarian_waits_for_tokens(self):
+        r = self.report(['Frostval Barbarian'], 2)
+        r['preparation_targets'] = {"Archfiend DeathLord": False, "Lord of Order": False}
+        self.assertEqual(next_phase(r, '2026-12-16', '2026-12-16', True), 'preparation')
+
+    def test_only_loo_pending_waits_for_next_daily(self):
+        r = self.report()
+        r['preparation_targets'] = {"Archfiend DeathLord": True, "Lord of Order": False}
+        self.assertIsNone(next_phase(r, '2026-12-16', '2026-12-16', True))
+        self.assertEqual(next_phase(r, '2026-12-15', '2026-12-16', True), 'audit')
+
+    def test_finished_preparation_does_not_keep_client_online(self):
+        r = self.report()
+        r['preparation_targets'] = {"Archfiend DeathLord": True, "Lord of Order": True}
+        self.assertIsNone(next_phase(r, '2026-12-15', '2026-12-16', True))
+
     def test_server_date_boundary(self):
         self.assertEqual(server_day('2026-12-15T04:59:00+00:00'), '2026-12-14')
         self.assertEqual(server_day('2026-12-15T05:01:00+00:00'), '2026-12-15')

@@ -1,0 +1,13 @@
+{
+  "upstream": "https://github.com/auqw/Scripts",
+  "commit": "9c15a299828bf0ddc3e98acd6b3feacdd440986c",
+  "installed_missing_only": [
+    "Hollowborn/MergeShops/ShadowrealmMerge.cs",
+    "Story/AgeofRuin/CoreAOR.cs",
+    "Other/MergeShops/YulgarsUndineMerge.cs",
+    "Hollowborn/MergeShops/DawnFortressMerge.cs",
+    "Good/GearOfAwe/CapeOfAwe.cs",
+    "Other/Classes/REP-based/StoneCrusher.cs"
+  ],
+  "note": "CoreAOR dependency has upstream AgeofRuin/AgeOfRuin casing mismatch; resolved case-insensitively on installation. Existing scripts preserved."
+}

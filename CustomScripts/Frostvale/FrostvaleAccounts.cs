@@ -5,6 +5,7 @@ description: Audit winter classes, collect required dailies and obtain missing s
 //cs_include /home/max/Skua-Linux/CustomScripts/Farm/RafaelClasses/NorthlandsMonk.cs
 //cs_include /home/max/Skua-Linux/CustomScripts/Farm/RafaelClasses/FrostvalBarbarian.cs
 //cs_include /home/max/Skua-Linux/CustomScripts/Farm/RafaelClasses/GlacialBerserker.cs
+//cs_include /home/max/Skua-Linux/CustomScripts/Preparation/RafaelPreparation.cs
 using Skua.Core.Interfaces;
 using Newtonsoft.Json;
 using System;
@@ -31,6 +32,7 @@ public class FrostvaleAccounts
             core.SoloClass = Choose(bot, "Verus DoomKnight", "Void Highlord", "Glacial Berserker", "Legion Revenant", "ArchPaladin", "Dragon of Time", "Blaze Binder", "Eternal Inversionist");
             Save(bot, phase, status, error);
             core.Logger($"FROSTVALE {bot.Player.Username}: phase={phase}, farm={core.FarmClass}, solo={core.SoloClass}");
+            bool preparation = Environment.GetEnvironmentVariable("SKUA_FROSTVALE_PREPARATION") == "1";
             if (phase == "audit")
             {
                 if (!Owns(bot, "Frostval Barbarian") && !core.CheckInventory("Infernal Ice Heart") && !core.CheckInventory("Crypto Token", 5))
@@ -38,6 +40,7 @@ public class FrostvaleAccounts
                 // Start the non-seasonal Cryomancer daily only where its story is already unlocked.
                 if (!Owns(bot, "Cryomancer") && core.isCompletedBefore(3937))
                     new CoreDailies().Cryomancer();
+                if (preparation && !bot.ShouldExit) new RafaelPreparation().Dailies(bot);
             }
             else if (phase == "seasonal")
             {
@@ -61,6 +64,11 @@ public class FrostvaleAccounts
                     new GlaceraStory().FrozenTower();
                     new CoreDailies().Cryomancer();
                 }
+            }
+            else if (phase == "preparation")
+            {
+                if (!preparation) throw new InvalidOperationException("Account is not in the preparation roster.");
+                new RafaelPreparation().NextItem(bot);
             }
             else throw new InvalidOperationException("Unknown Frostvale phase: " + phase);
             status = bot.ShouldExit ? "interrupted" : "finished";
@@ -89,6 +97,9 @@ public class FrostvaleAccounts
             member = CoreBots.Instance.IsMember,
             classes = items.Where(i => i.Category.ToString() == "Class").Select(i => i.Name).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(n => n).ToArray(),
             targets = Targets.ToDictionary(n => n, n => Owns(bot, n)),
+            preparation_targets = Environment.GetEnvironmentVariable("SKUA_FROSTVALE_PREPARATION") == "1"
+                ? RafaelPreparation.Targets.ToDictionary(n => n, n => RafaelPreparation.Owns(bot, n))
+                : null,
             resources = new[] { "Crypto Token", "Glacera Ice Token", "Infernal Ice Heart", "Frost Sigil" }.ToDictionary(n => n, n => items.Where(i => i.Name == n).Sum(i => i.Quantity))
         };
         File.WriteAllText(path + ".tmp", JsonConvert.SerializeObject(result, Formatting.Indented));
