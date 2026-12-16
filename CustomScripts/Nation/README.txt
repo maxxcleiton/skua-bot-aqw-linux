@@ -17,3 +17,14 @@ Credenciais são lidas somente da configuração local, nunca deste repositório
 O lançador recusa abrir outra sessão se a Bengt já estiver ativa.
 Ao completar todas as metas, encerra o script e fecha o cliente.
 Não altera a fila Frostvale nem religa o Army NSoD.
+
+ALL DAILIES -> NULGATH (adicionado em 16/12/2026)
+Execução: python3 /home/max/Skua-Linux/CustomScripts/Nation/start_bengt_stockpile.py --dailies-first
+Wrapper: BengtDailiesThenNulgath.cs. Executa explicitamente o conjunto All,
+incluindo Friendship, e só passa ao estoque após retorno normal das diárias.
+Interrupção ou exceção não inicia a etapa seguinte. Mantém a mesma sessão.
+Log: ~/.config/Skua/logs/bengt_dailies_nulgath.log
+Etapa/estado: ~/.config/Skua/nation_state/bengt-routine.json
+Não agenda execuções futuras; o controlador Frostvale segue cuidando das alts.
+Vouchers são preservados durante a etapa final de estoque; relatório de estoque
+não é sobrescrito com inventário vazio se a conta já estiver desconectada.

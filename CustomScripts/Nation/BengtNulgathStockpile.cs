@@ -41,7 +41,7 @@ public class BengtNulgathStockpile
                 () => nation.FarmDiamondofNulgath(), () => nation.FarmTotemofNulgath(),
                 () => nation.FarmGemofNulgath(), () => nation.FarmTaintedGem(),
                 () => nation.FarmUni10(), () => nation.FarmUni13(),
-                () => nation.FarmVoucher(true), () => nation.FarmVoucher(false)
+                () => nation.FarmVoucher(true, KeepVoucher: true), () => nation.FarmVoucher(false, KeepVoucher: true)
             };
             // Later methods can consume earlier resources: refill until the whole stock is ready.
             while (!bot.ShouldExit)
@@ -62,6 +62,7 @@ public class BengtNulgathStockpile
     }
     private static void Save(IScriptInterface bot, string phase)
     {
+        if (string.IsNullOrWhiteSpace(bot.Player.Username)) return; // Preserve last stock snapshot on logout.
         var items = bot.Inventory.Items.Concat(bot.Bank.Items).ToArray();
         var report = new {
             account = bot.Player.Username, observed_at = DateTimeOffset.UtcNow.ToString("O"), phase,
