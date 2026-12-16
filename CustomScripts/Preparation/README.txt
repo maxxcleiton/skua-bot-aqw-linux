@@ -35,3 +35,10 @@ Controle: ~/.config/Skua/frostvale_state/<conta>.json (preparation_targets).
 Logs: ~/.config/Skua/logs/frostvale_<conta>.log.
 A importação atualiza CustomScripts/Accounts/accounts-state.json e os TXT.
 Nenhuma credencial fica neste diretório.
+
+Correção de seguimento em 16/12/2026:
+FrostvaleHelper força UseGoto=false apenas nas opções separadas da campanha.
+Usa o full-map e a instância do socket da líder para JoinPacket + Jump.
+Foi observado /goto deixando ajudantes presas em shadowattack Enter/After
+quando as líderes já tinham ido para shadowrealm. Validar mapa/instância,
+célula e skills; simplesmente ter o processo aberto não comprova apoio.

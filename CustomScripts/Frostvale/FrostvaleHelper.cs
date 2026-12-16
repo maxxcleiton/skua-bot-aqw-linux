@@ -22,7 +22,9 @@ public class FrostvaleHelper
         bot.Config.Set("Leader1Butlers", bot.Player.Username);
         bot.Config.Set("SkipOption", true);
         bot.Config.Set("AutoEnhance", true);
-        bot.Config.Set("UseGoto", true);
+        // Follow the live full-map/instance snapshot directly; /goto can remain trapped
+        // in shadowattack's Enter/After transitions after the leader leaves.
+        bot.Config.Set("UseGoto", false);
         bot.Bank.Load();
         var core = CoreBots.Instance;
         if (!core.CheckInventory(className)) throw new InvalidOperationException("Helper does not own " + className);
