@@ -1,0 +1,16 @@
+--- CoreEngine.cs.upstream
++++ CoreEngine.cs.linux
+@@ -2467,12 +2467,7 @@
+             try
+             {
+                 machineId =
+-                    Microsoft.Win32.Registry.GetValue(
+-                        @"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Cryptography",
+-                        "MachineGuid",
+-                        null
+-                    ) as string
+-                    ?? Environment.MachineName;
++                    Environment.MachineName;
+             }
+             catch
+             {

@@ -1,0 +1,41 @@
+{
+  "upstream": "https://github.com/auqw/Scripts",
+  "commit": "9c15a299828bf0ddc3e98acd6b3feacdd440986c",
+  "installed_missing_only": [
+    "Other/Classes/REP-based/BeastMaster[Mem].cs",
+    "Other/Classes/Lich.cs",
+    "Seasonal/Friday13th/MergeShops/ColossalWaresMerge.cs",
+    "Evil/VordredsArmor.cs",
+    "Prototypes/MoreSkullsBoss.cs",
+    "Farm/REP/GrimskullTrollingRep.cs",
+    "Other/MergeShops/InfernalArenaMerge.cs",
+    "Story/QueenofMonsters/Extra/InfernalArena.cs",
+    "Prototypes/Grimgaol.cs",
+    "Ultrasv3/Entwined Eclipse/CoreEngine.cs",
+    "Ultrasv3/Entwined Eclipse/CoreUltra.cs",
+    "Other/Classes/KingsEcho.cs",
+    "Other/MergeShops/BocklinTreasuryMerge.cs",
+    "Other/MergeShops/BocklinGroveMerge.cs",
+    "Other/MergeShops/BocklinArmoryMerge.cs"
+  ],
+  "normalized_in_new_files": [
+    [
+      "Farm/REP/GrimskullTrollingRep.cs",
+      "Scripts/Story/QueenofMonsters/CoreQoM.cs",
+      "Scripts/Story/QueenofMonsters/CoreQOM.cs"
+    ],
+    [
+      "Prototypes/Grimgaol.cs",
+      "Scripts/Story/QueenofMonsters/CoreQoM.cs",
+      "Scripts/Story/QueenofMonsters/CoreQOM.cs"
+    ],
+    [
+      "Other/Classes/Lich.cs",
+      "Scripts/Story/QueenofMonsters/CoreQoM.cs",
+      "Scripts/Story/QueenofMonsters/CoreQOM.cs"
+    ]
+  ],
+  "linux_patches": [
+    "CoreEngine: derive room seed from Environment.MachineName instead of unavailable Windows Registry"
+  ]
+}
