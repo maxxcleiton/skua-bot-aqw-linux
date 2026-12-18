@@ -1,5 +1,5 @@
 FROSTVALE — CONTROLE ATUAL DAS CONTAS
-Atualizado: 17/12/2026 11h45 (Maceió)
+Atualizado: 18/12/2026 08h07 (Maceió)
 
 Army/NSoD pausado; supervisor do Army desativado.
 Fila: até 6 contas online, com até 3 farms e ajudantes Butler. Inventário e banco conferidos antes de farmar.
@@ -19,23 +19,23 @@ CorsairMarineer — nível 100 — classes sazonais: etapa concluída
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
 Crypto Token: 0 | conferido em 15/12/2026 07h43
 
-Ashanyaa — nível 100 — conferência: etapa concluída
+Ashanyaa — nível 100 — classes sazonais: em execução
 Northlands Monk: TEM | Frostval Barbarian: FALTA | Glacial Berserker: TEM
-Crypto Token: 4 | conferido em 17/12/2026 03h06
+Crypto Token: 5 | conferido em 18/12/2026 03h06
 
 Anonymous3301 — nível 100 — classes sazonais: etapa concluída
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
 Crypto Token: 0 | conferido em 15/12/2026 06h33
 
-rafaelxbr999 — nível 100 — preparation: em execução
-Northlands Monk: TEM | Frostval Barbarian: FALTA | Glacial Berserker: TEM
-Crypto Token: 4 | conferido em 17/12/2026 03h28
+rafaelxbr999 — nível 100 — classes sazonais: etapa concluída
+Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
+Crypto Token: 0 | conferido em 18/12/2026 04h02
 
-Preparação: Hollowborn Reaper's Scythe: TEM | Archfiend DeathLord: FALTA | StoneCrusher: FALTA | ArchPaladin: FALTA | Lord of Order: FALTA
+Preparação: Hollowborn Reaper's Scythe: TEM | Archfiend DeathLord: TEM | StoneCrusher: TEM | ArchPaladin: TEM | Lord of Order: FALTA
 
-rafaelx99 — nível 100 — preparation: etapa concluída
+rafaelx99 — nível 100 — conferência: etapa concluída
 Northlands Monk: TEM | Frostval Barbarian: FALTA | Glacial Berserker: TEM
-Crypto Token: 3 | conferido em 17/12/2026 05h04
+Crypto Token: 4 | conferido em 18/12/2026 03h07
 
 Preparação: Hollowborn Reaper's Scythe: TEM | Archfiend DeathLord: TEM | StoneCrusher: TEM | ArchPaladin: TEM | Lord of Order: TEM
 
