@@ -14,6 +14,7 @@ using System.Linq;
 
 public class FrostvaleAccounts
 {
+    private static object equipmentAudit;
     public bool DontPreconfigure = true;
     private static readonly string[] Targets = { "Northlands Monk", "Frostval Barbarian", "Glacial Berserker" };
     public void ScriptMain(IScriptInterface bot)
@@ -30,6 +31,21 @@ public class FrostvaleAccounts
             core.PrivateRoomNumber = 1315;
             core.FarmClass = Choose(bot, "ArchMage", "Legion Revenant", "ArchFiend", "Blaze Binder", "Eternal Inversionist", "Daimon", "Chaos Slayer Berserker", "Shaman");
             core.SoloClass = Choose(bot, "Verus DoomKnight", "Void Highlord", "Glacial Berserker", "Legion Revenant", "ArchPaladin", "Dragon of Time", "Blaze Binder", "Eternal Inversionist");
+            if (Environment.GetEnvironmentVariable("SKUA_EQUIPMENT_AUDIT") == "1")
+            {
+                var forge = new System.Collections.Generic.Dictionary<string, int> {
+                    {"Forge Weapon",8738},{"Lacerate",8739},{"Smite",8740},{"Praxis",9171},
+                    {"Valiance",8741},{"Elysium",8821},{"Forge Cape",8758},{"Absolution",8743},
+                    {"Vainglory",8744},{"Penitence",8822},{"Forge Helm",8828},{"Vim",8824},
+                    {"Examen",8825},{"Anima",8826},{"Pneuma",8827}
+                };
+                equipmentAudit = new {
+                    observed_at = DateTimeOffset.UtcNow.ToString("O"),
+                    gear = new[] {"Archfiend DeathLord", "Hollowborn Reaper's Scythe", "Cape of Awe", "Dark Star Cape", "Necrotic Sword of Doom"}
+                        .ToDictionary(n => n, n => RafaelPreparation.Owns(bot,n)),
+                    forge = forge.ToDictionary(kv => kv.Key, kv => core.isCompletedBefore(kv.Value))
+                };
+            }
             Save(bot, phase, status, error);
             core.Logger($"FROSTVALE {bot.Player.Username}: phase={phase}, farm={core.FarmClass}, solo={core.SoloClass}");
             bool preparation = Environment.GetEnvironmentVariable("SKUA_FROSTVALE_PREPARATION") == "1";
@@ -93,12 +109,13 @@ public class FrostvaleAccounts
         string slug = new string(account.ToLowerInvariant().Select(c => char.IsLetterOrDigit(c) ? c : '_').ToArray());
         string path = Path.Combine(dir, slug + ".json");
         var result = new {
+            equipment_audit = equipmentAudit,
             account, phase, status, error, observed_at = DateTimeOffset.UtcNow.ToString("O"), level = bot.Player.Level,
             member = CoreBots.Instance.IsMember,
             classes = items.Where(i => i.Category.ToString() == "Class").Select(i => i.Name).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(n => n).ToArray(),
             targets = Targets.ToDictionary(n => n, n => Owns(bot, n)),
             preparation_targets = Environment.GetEnvironmentVariable("SKUA_FROSTVALE_PREPARATION") == "1"
-                ? RafaelPreparation.Targets.ToDictionary(n => n, n => RafaelPreparation.Owns(bot, n))
+                ? RafaelPreparation.GetTargets().ToDictionary(n => n, n => RafaelPreparation.Owns(bot, n))
                 : null,
             resources = new[] { "Crypto Token", "Glacera Ice Token", "Infernal Ice Heart", "Frost Sigil" }.ToDictionary(n => n, n => items.Where(i => i.Name == n).Sum(i => i.Quantity))
         };

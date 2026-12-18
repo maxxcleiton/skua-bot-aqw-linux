@@ -17,7 +17,57 @@
     }
   ],
   "preparation_accounts": [
+    "LeesDragon Prime",
+    "Anonymous3301",
+    "Max Cleiton",
+    "CorsairMarineer",
     "rafaelx99",
     "rafaelxbr999"
+  ],
+  "preparation_targets": {
+    "LeesDragon Prime": [
+      "ArchPaladin"
+    ],
+    "Anonymous3301": [
+      "ArchPaladin"
+    ],
+    "Max Cleiton": [
+      "ArchPaladin",
+      "Dragon of Time"
+    ],
+    "CorsairMarineer": [
+      "ArchPaladin",
+      "Dragon of Time"
+    ],
+    "rafaelx99": [
+      "Hollowborn Reaper's Scythe",
+      "Archfiend DeathLord",
+      "StoneCrusher",
+      "ArchPaladin",
+      "Lord of Order",
+      "Legion Revenant"
+    ],
+    "rafaelxbr999": [
+      "Hollowborn Reaper's Scythe",
+      "Archfiend DeathLord",
+      "StoneCrusher",
+      "ArchPaladin",
+      "Lord of Order",
+      "Legion Revenant"
+    ]
+  },
+  "preparation_priority": [
+    "LeesDragon Prime",
+    "Anonymous3301",
+    "Max Cleiton",
+    "CorsairMarineer",
+    "rafaelx99",
+    "rafaelxbr999"
+  ],
+  "gear_audit_accounts": [
+    "Blinxiie",
+    "Bella of Worlds",
+    "The Borges Warrion",
+    "Little_mett"
   ]
 }

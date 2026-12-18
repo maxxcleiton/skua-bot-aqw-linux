@@ -14,12 +14,15 @@ from dataclasses import dataclass
 from queue_rules import TARGETS, campaign_pending, eligible_helper, has_slot, next_phase, server_day
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT.parent))
+from session_slots import bounded_launch, SlotsFull
 CONFIG = Path.home() / '.config/Skua'
 STATE = CONFIG / 'frostvale_state'
 STATE.mkdir(exist_ok=True)
 ROSTER = json.loads((ROOT / 'roster.json').read_text())
 OPTIONS = json.loads((ROOT / 'scheduler.json').read_text())
 PREPARATION = {n.casefold() for n in OPTIONS.get('preparation_accounts', [])}
+GEAR_AUDITS = {n.casefold() for n in OPTIONS.get('gear_audit_accounts', [])}
 MAX_ONLINE = max(1, min(6, int(OPTIONS.get('max_online', 6))))
 MAX_FARMS = max(1, min(MAX_ONLINE, int(OPTIONS.get('max_farms', 3))))
 BIN = '/home/max/Skua-Linux/Skua.Linux/bin/Debug/net10.0/Skua'
@@ -43,7 +46,15 @@ def save(path, value):
 
 
 def report(name):
-    return load(STATE / (slug(name) + '.json'), {})
+    result = load(STATE / (slug(name) + '.json'), {})
+    expected = OPTIONS.get('preparation_targets', {}).get(name)
+    if expected and set(result.get('preparation_targets') or {}) != set(expected):
+        result['preparation_targets'] = None
+    return result
+
+
+def gear_audit_pending(name):
+    return name.casefold() in GEAR_AUDITS and not report(name).get('equipment_audit')
 
 
 def listeners_by_inode():
@@ -191,16 +202,21 @@ def launch(name, phase, sessions, parent='', class_name='', port=None):
     env = os.environ.copy()
     env['SKUA_FROSTVALE_PHASE'] = phase
     env['SKUA_FROSTVALE_PREPARATION'] = '1' if name.casefold() in PREPARATION and not parent else '0'
+    env['SKUA_EQUIPMENT_AUDIT'] = '1' if name.casefold() in GEAR_AUDITS else '0'
+    env['SKUA_PREPARATION_TARGETS'] = json.dumps(OPTIONS.get('preparation_targets', {}).get(name))
     script = ROOT / 'FrostvaleAccounts.cs'
     if phase == 'helper':
         script = ROOT / 'FrostvaleHelper.cs'
         env.update(SKUA_FROSTVALE_LEADER=parent, SKUA_FROSTVALE_HELPER_ACCOUNT=name,
                    SKUA_FROSTVALE_HELPER_CLASS=class_name, SKUA_BUTLER_LEADER_PORT=str(port))
     logfile = CONFIG / 'logs' / ('frostvale_' + slug(name) + ('_helper' if parent else '') + '.log')
-    with logfile.open('a') as output:
-        proc = subprocess.Popen([BIN, '-u', name, '-p', password, '-s', 'Twig',
+    try:
+        with logfile.open('a') as output:
+            proc = bounded_launch([BIN, '-u', name, '-p', password, '-s', 'Twig',
                                  '--run-script', str(script), '--auto-close'],
-                                env=env, stdout=output, stderr=output, start_new_session=True)
+                                env=env, stdout=output, stderr=output, start_new_session=True, limit=MAX_ONLINE)
+    except SlotsFull:
+        return False
     jobs[name.casefold()] = Job(name, phase, proc, dt.datetime.now(dt.timezone.utc), parent)
     last_launch = time.monotonic()
     if not parent:
@@ -306,7 +322,7 @@ def main():
                 helper = jobs.pop(helper_key)
                 print('YIELD support slot to external session: ' + helper.name, flush=True)
                 close_group(helper.proc)
-        pending = [n for n in ROSTER if campaign_pending(report(n), n.casefold() in PREPARATION)]
+        pending = [n for n in ROSTER if campaign_pending(report(n), n.casefold() in PREPARATION) or gear_audit_pending(n)]
         if not pending and not jobs:
             print('COMPLETE: all configured winter and account-preparation targets are owned.', flush=True)
             publish_state()
@@ -323,14 +339,18 @@ def main():
                 if name.casefold() in jobs:
                     continue
                 phase = next_phase(report(name), audits.get(name), server_day(), name.casefold() in PREPARATION)
+                optional_audit = phase is None and gear_audit_pending(name)
+                if optional_audit:
+                    phase = 'audit'
                 # Defer reset-sensitive repeat audits to the configured safe daily window.
                 if phase == 'audit' and 300 <= now.hour * 60 + now.minute < 365:
                     continue
                 if phase and can_retry(name, phase) and (phase == 'audit' or farm_count < MAX_FARMS):
-                    candidates.append(({'audit': 0, 'seasonal': 1, 'glacial': 2, 'preparation': 3}[phase], index, name, phase))
+                    index = OPTIONS.get('preparation_priority', []).index(name) if name in OPTIONS.get('preparation_priority', []) else 100 + index
+                    candidates.append((4 if optional_audit else {'audit': 0, 'seasonal': 1, 'glacial': 2, 'preparation': 3}[phase], index, name, phase))
             # Required dailies can preempt support, never a beneficiary's active farm.
             owned = {j.proc.pid for j in jobs.values() if j.proc.poll() is None}
-            if any(phase == 'audit' for _, _, _, phase in candidates) and not has_slot(sessions, owned, MAX_ONLINE):
+            if any(priority == 0 for priority, _, _, _ in candidates) and not has_slot(sessions, owned, MAX_ONLINE):
                 helper_key = next((key for key, j in jobs.items() if j.parent), None)
                 if helper_key is not None:
                     helper = jobs.pop(helper_key)

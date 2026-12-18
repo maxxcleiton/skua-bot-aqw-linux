@@ -42,7 +42,8 @@ def update():
             else:
                 entry.pop('evidence', None)
         for entry in account['items'].values():
-            preparation = report.get('preparation_targets') or {}
+            preparation = dict(report.get('preparation_targets') or {})
+            preparation.update((report.get('equipment_audit') or {}).get('gear', {}))
             if entry['name'] not in preparation:
                 continue
             owned = preparation[entry['name']]
@@ -70,6 +71,8 @@ def update():
         if preparation:
             account['preparation_progress'] = preparation
             account['next_actions'] += ['Preparação autorizada: obter ' + name + '.' for name, owned in preparation.items() if not owned]
+        if report.get('equipment_audit'):
+            account['equipment_audit'] = report['equipment_audit']
         audited.append(account['name'])
     state['credentials_to_validate'] = [name for name in state.get('credentials_to_validate', []) if name not in audited]
     state['schema_version'] = 2
@@ -79,6 +82,8 @@ def update():
     state['updated_at'] = now
     state['active_campaign'] = {'name': 'Frostvale', 'started_at': '2026-12-15', 'army_status': 'pausado e supervisor desativado até nova solicitação', 'targets': list(KEYS), 'queue_service': 'skua-frostvale.service', 'max_online': SCHEDULER['max_online'], 'max_farms': SCHEDULER['max_farms'], 'helpers': SCHEDULER['helpers'], 'runner_status': str(LIVE / 'runner-state.json'), 'audited_accounts': audited, 'remaining': {a['name']: [n for n, owned in a['winter_progress']['targets'].items() if not owned] for a in accounts.values() if a.get('winter_progress')}, 'live_reports': str(LIVE), 'no_access': state['credentials_to_prepare'], 'credentials_pending_validation': state.get('credentials_to_validate', []), 'roster': ROSTER, 'reserve_without_access': ['Kreitus'], 'bengt': 'Já possui as três nos registros; sessão manual preservada.'}
     state['active_campaign']['preparation_accounts'] = SCHEDULER.get('preparation_accounts', [])
+    state['active_campaign']['preparation_targets'] = SCHEDULER.get('preparation_targets', {})
+    state['active_campaign']['gear_audit_accounts'] = SCHEDULER.get('gear_audit_accounts', [])
     write(state_path, json.dumps(state, ensure_ascii=False, indent=2) + '\n')
     lines = ['FROSTVALE — CONTROLE ATUAL DAS CONTAS', 'Atualizado: ' + dt.datetime.fromisoformat(now).strftime('%d/%m/%Y %Hh%M') + ' (Maceió)', '', 'Army/NSoD pausado; supervisor do Army desativado.', 'Fila: até 6 contas online, com até 3 farms e ajudantes Butler. Inventário e banco conferidos antes de farmar.', 'Prioridade: Northlands Monk e Frostval Barbarian, depois Glacial Berserker.', 'Quando faltar Crypto Token, continuar após o reset diário do servidor.', 'Relatórios mais recentes: ' + str(LIVE), '']
     for name in ROSTER:
@@ -92,6 +97,9 @@ def update():
             lines += [name + f" — nível {report['level']} — {phase}: {status}", targets, 'Crypto Token: ' + str(report['resources'].get('Crypto Token', 0)) + ' | conferido em ' + observed, '']
             if report.get('preparation_targets'):
                 lines += ['Preparação: ' + ' | '.join(n + ': ' + ('TEM' if owned else 'FALTA') for n, owned in report['preparation_targets'].items()), '']
+            if report.get('equipment_audit'):
+                audit = report['equipment_audit']
+                lines += ['Equipamentos: ' + ' | '.join(n + ': ' + ('TEM' if owned else 'FALTA') for n, owned in audit['gear'].items()), 'Forge desbloqueados: ' + (', '.join(n for n, owned in audit['forge'].items() if owned) or 'nenhum dos conferidos'), 'Forge pendentes: ' + (', '.join(n for n, owned in audit['forge'].items() if not owned) or 'nenhum dos conferidos'), '']
         else:
             lines += [name + ' — aguardando conferência na fila.', '']
     lines += ['Bengt of worlds: três classes já registradas como obtidas; sessão manual preservada.', ('Sem perfis/acesso: ' + ', '.join(state['credentials_to_prepare']) + '.') if state['credentials_to_prepare'] else 'Todos os perfis da campanha estão configurados localmente.', 'Acessos novos a validar: ' + (', '.join(state.get('credentials_to_validate', [])) or 'nenhum pendente') + '.', 'Kreitus: reserva sem perfil/auditoria; não tentamos login.', '', 'Os dados acima são fotografias datadas. A fila continua em background.', 'Frost SpiritReaver é permanente e fica fora da prioridade sazonal.', 'Cryomancer: diária extra quando a história já estiver disponível.', 'Prismatic ClawSuit: member/presentes; não incluída na fila gratuita das alts.', '']

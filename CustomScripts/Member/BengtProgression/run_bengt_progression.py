@@ -8,8 +8,11 @@ import signal
 from pathlib import Path
 import subprocess
 import time
+import sys
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT.parents[1]))
+from session_slots import launch_when_available
 CONFIG = Path.home() / '.config/Skua'
 STATE = CONFIG / 'member_state'
 STATE.mkdir(exist_ok=True)
@@ -89,7 +92,7 @@ def main():
             logfile = CONFIG / 'logs' / ('bengt_member_' + phase + '.log')
             with logfile.open('a') as output:
                 log_start = output.tell()
-                proc = subprocess.Popen([BIN, '-u', 'bengt of worlds', '-p', profile['Password'],
+                proc = launch_when_available([BIN, '-u', 'bengt of worlds', '-p', profile['Password'],
                     '-s', 'Twig', '--run-script', str(ROOT / 'BengtProgression.cs'), '--auto-close'],
                     cwd='/home/max/Skua-Linux', env=env, stdout=output, stderr=output, start_new_session=True)
                 startup_deadline = time.monotonic() + 180

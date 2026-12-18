@@ -1,5 +1,5 @@
 FROSTVALE — CONTROLE ATUAL DAS CONTAS
-Atualizado: 18/12/2026 08h07 (Maceió)
+Atualizado: 18/12/2026 09h19 (Maceió)
 
 Army/NSoD pausado; supervisor do Army desativado.
 Fila: até 6 contas online, com até 3 farms e ajudantes Butler. Inventário e banco conferidos antes de farmar.
@@ -11,33 +11,39 @@ Blinxiie — nível 100 — conferência: etapa concluída
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
 Crypto Token: 3 | conferido em 15/12/2026 07h32
 
-Max Cleiton — nível 100 — classes sazonais: etapa concluída
+Max Cleiton — nível 100 — preparation: em execução
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
-Crypto Token: 0 | conferido em 15/12/2026 07h39
+Crypto Token: 0 | conferido em 18/12/2026 09h19
 
-CorsairMarineer — nível 100 — classes sazonais: etapa concluída
+Preparação: ArchPaladin: FALTA | Dragon of Time: FALTA
+
+CorsairMarineer — nível 100 — conferência: etapa concluída
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
-Crypto Token: 0 | conferido em 15/12/2026 07h43
+Crypto Token: 0 | conferido em 18/12/2026 09h18
 
-Ashanyaa — nível 100 — classes sazonais: em execução
-Northlands Monk: TEM | Frostval Barbarian: FALTA | Glacial Berserker: TEM
-Crypto Token: 5 | conferido em 18/12/2026 03h06
+Preparação: ArchPaladin: FALTA | Dragon of Time: FALTA
 
-Anonymous3301 — nível 100 — classes sazonais: etapa concluída
+Ashanyaa — nível 100 — classes sazonais: etapa concluída
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
-Crypto Token: 0 | conferido em 15/12/2026 06h33
+Crypto Token: 0 | conferido em 18/12/2026 08h43
 
-rafaelxbr999 — nível 100 — classes sazonais: etapa concluída
+Anonymous3301 — nível 100 — preparation: em execução
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
-Crypto Token: 0 | conferido em 18/12/2026 04h02
+Crypto Token: 0 | conferido em 18/12/2026 09h19
 
-Preparação: Hollowborn Reaper's Scythe: TEM | Archfiend DeathLord: TEM | StoneCrusher: TEM | ArchPaladin: TEM | Lord of Order: FALTA
+Preparação: ArchPaladin: FALTA
+
+rafaelxbr999 — nível 100 — conferência: etapa concluída
+Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
+Crypto Token: 0 | conferido em 18/12/2026 09h19
+
+Preparação: Hollowborn Reaper's Scythe: TEM | Archfiend DeathLord: TEM | StoneCrusher: TEM | ArchPaladin: TEM | Lord of Order: FALTA | Legion Revenant: FALTA
 
 rafaelx99 — nível 100 — conferência: etapa concluída
 Northlands Monk: TEM | Frostval Barbarian: FALTA | Glacial Berserker: TEM
-Crypto Token: 4 | conferido em 18/12/2026 03h07
+Crypto Token: 4 | conferido em 18/12/2026 09h19
 
-Preparação: Hollowborn Reaper's Scythe: TEM | Archfiend DeathLord: TEM | StoneCrusher: TEM | ArchPaladin: TEM | Lord of Order: TEM
+Preparação: Hollowborn Reaper's Scythe: TEM | Archfiend DeathLord: TEM | StoneCrusher: TEM | ArchPaladin: TEM | Lord of Order: TEM | Legion Revenant: FALTA
 
 Little_mett — nível 100 — Glacial Berserker: etapa concluída
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
@@ -47,9 +53,11 @@ The Borges Warrion — nível 100 — conferência: etapa concluída
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
 Crypto Token: 3 | conferido em 15/12/2026 06h26
 
-LeesDragon Prime — nível 100 — conferência: etapa concluída
+LeesDragon Prime — nível 100 — preparation: em execução
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
-Crypto Token: 8 | conferido em 15/12/2026 06h26
+Crypto Token: 8 | conferido em 18/12/2026 09h19
+
+Preparação: ArchPaladin: FALTA
 
 Bella of Worlds — nível 100 — conferência: etapa concluída
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
