@@ -85,7 +85,7 @@ def update():
     state['active_campaign']['preparation_targets'] = SCHEDULER.get('preparation_targets', {})
     state['active_campaign']['gear_audit_accounts'] = SCHEDULER.get('gear_audit_accounts', [])
     write(state_path, json.dumps(state, ensure_ascii=False, indent=2) + '\n')
-    lines = ['FROSTVALE — CONTROLE ATUAL DAS CONTAS', 'Atualizado: ' + dt.datetime.fromisoformat(now).strftime('%d/%m/%Y %Hh%M') + ' (Maceió)', '', 'Army/NSoD pausado; supervisor do Army desativado.', 'Fila: até 6 contas online, com até 3 farms e ajudantes Butler. Inventário e banco conferidos antes de farmar.', 'Prioridade: Northlands Monk e Frostval Barbarian, depois Glacial Berserker.', 'Quando faltar Crypto Token, continuar após o reset diário do servidor.', 'Relatórios mais recentes: ' + str(LIVE), '']
+    lines = ['FROSTVALE — CONTROLE ATUAL DAS CONTAS', 'Atualizado: ' + dt.datetime.fromisoformat(now).strftime('%d/%m/%Y %Hh%M') + ' (Maceió)', '', 'Army/NSoD pausado; supervisor do Army desativado.', f"Fila: até {SCHEDULER['max_online']} contas online, com até {SCHEDULER['max_farms']} farms e ajudantes Butler. Inventário e banco conferidos antes de farmar.", 'Prioridade: Northlands Monk e Frostval Barbarian, depois Glacial Berserker.', 'Quando faltar Crypto Token, continuar após o reset diário do servidor.', 'Relatórios mais recentes: ' + str(LIVE), '']
     for name in ROSTER:
         account = accounts[name.casefold()]
         report = account.get('winter_progress')
