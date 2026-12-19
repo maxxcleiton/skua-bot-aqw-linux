@@ -28,7 +28,7 @@ compras nem desbloqueios.
 
 ## Limite de clientes
 
-`scheduler.json`: no máximo 6 clientes no total, com até 3 farms principais.
+`scheduler.json`: no máximo 6 clientes no total, com até 4 farms principais.
 Ajudantes e Bengt contam no mesmo teto. `CustomScripts/session_slots.py` usa
 um lock compartilhado e conta processos vivos antes de abrir cada cliente.
 Os launchers Frostvale, BengtProgression e Nation usam essa trava. Um slot é
@@ -41,3 +41,20 @@ Verificação: `python3 -m unittest discover -s CustomScripts/Frostvale` e
 `python3 -m unittest discover -s CustomScripts -p test_session_slots.py`.
 O segundo teste disputa a última vaga entre duas threads com processos de
 teste, sem abrir contas reais.
+
+## Reposição das vagas — 19/12/2026
+
+Blinxiie, Bella of Worlds e The Borges Warrion têm prioridade na rota Forge
+Helm → Vim → Examen → Anima → Pneuma → Forge Cape → Absolution. Depois entram
+Max Cleiton, CorsairMarineer, LeesDragon Prime e Anonymous3301, reaproveitando
+cada desbloqueio já concluído. Quatro farms principais + Bengt + apoio da
+Rafael totalizam seis. As demais contas aguardam vaga e os helpers cedem a
+vez às diárias. Quando faltar trabalho autorizado, não manter clientes ociosos.
+
+AltForgePreparation.cs contém somente essas sete etapas, adaptadas do fonte
+oficial UnlockForgeEnhancements.cs instalado. Usa quests concluídas como
+checkpoints (não procura enhancements como se fossem itens no banco). Sobe
+Blacksmithing pelo método sem compra de vouchers de gold. Compra/rankeia as
+classes básicas comuns exigidas, mantém as classes e não vende variantes raras.
+Não aplica helms automaticamente a todas as classes: esta fila desbloqueia as
+opções; a escolha de uso continua com o SmartEnhance/script de combate.

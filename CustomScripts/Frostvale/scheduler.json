@@ -1,6 +1,6 @@
 {
   "max_online": 6,
-  "max_farms": 3,
+  "max_farms": 4,
   "launch_interval_seconds": 12,
   "helpers": [
     {
@@ -22,22 +22,53 @@
     "Max Cleiton",
     "CorsairMarineer",
     "rafaelx99",
-    "rafaelxbr999"
+    "rafaelxbr999",
+    "Blinxiie",
+    "Bella of Worlds",
+    "The Borges Warrion"
   ],
   "preparation_targets": {
     "LeesDragon Prime": [
-      "ArchPaladin"
+      "ArchPaladin",
+      "Forge Helm",
+      "Vim",
+      "Examen",
+      "Anima",
+      "Pneuma",
+      "Forge Cape",
+      "Absolution"
     ],
     "Anonymous3301": [
-      "ArchPaladin"
+      "ArchPaladin",
+      "Forge Helm",
+      "Vim",
+      "Examen",
+      "Anima",
+      "Pneuma",
+      "Forge Cape",
+      "Absolution"
     ],
     "Max Cleiton": [
       "ArchPaladin",
-      "Dragon of Time"
+      "Dragon of Time",
+      "Forge Helm",
+      "Vim",
+      "Examen",
+      "Anima",
+      "Pneuma",
+      "Forge Cape",
+      "Absolution"
     ],
     "CorsairMarineer": [
       "ArchPaladin",
-      "Dragon of Time"
+      "Dragon of Time",
+      "Forge Helm",
+      "Vim",
+      "Examen",
+      "Anima",
+      "Pneuma",
+      "Forge Cape",
+      "Absolution"
     ],
     "rafaelx99": [
       "Hollowborn Reaper's Scythe",
@@ -54,14 +85,44 @@
       "ArchPaladin",
       "Lord of Order",
       "Legion Revenant"
+    ],
+    "Blinxiie": [
+      "Forge Helm",
+      "Vim",
+      "Examen",
+      "Anima",
+      "Pneuma",
+      "Forge Cape",
+      "Absolution"
+    ],
+    "Bella of Worlds": [
+      "Forge Helm",
+      "Vim",
+      "Examen",
+      "Anima",
+      "Pneuma",
+      "Forge Cape",
+      "Absolution"
+    ],
+    "The Borges Warrion": [
+      "Forge Helm",
+      "Vim",
+      "Examen",
+      "Anima",
+      "Pneuma",
+      "Forge Cape",
+      "Absolution"
     ]
   },
   "preparation_priority": [
-    "LeesDragon Prime",
-    "Anonymous3301",
+    "rafaelx99",
+    "Blinxiie",
+    "Bella of Worlds",
+    "The Borges Warrion",
     "Max Cleiton",
     "CorsairMarineer",
-    "rafaelx99",
+    "LeesDragon Prime",
+    "Anonymous3301",
     "rafaelxbr999"
   ],
   "gear_audit_accounts": [

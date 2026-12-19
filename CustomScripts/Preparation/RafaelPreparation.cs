@@ -9,6 +9,7 @@ description: Owned-item-aware gear and class preparation, with daily LoO progres
 //cs_include /home/max/Skua-Linux/CustomScripts/Preparation/vendor/LordOfOrder.cs
 //cs_include Scripts/Other/Classes/DragonOfTime.cs
 //cs_include Scripts/Legion/Revenant/CoreLR.cs
+//cs_include /home/max/Skua-Linux/CustomScripts/Preparation/AltForgePreparation.cs
 using Newtonsoft.Json;
 using Skua.Core.Interfaces;
 using System;
@@ -20,7 +21,7 @@ public class RafaelPreparation
         "Hollowborn Reaper's Scythe", "Archfiend DeathLord", "StoneCrusher", "ArchPaladin", "Lord of Order"
     };
     public static string[] GetTargets() => JsonConvert.DeserializeObject<string[]>(Environment.GetEnvironmentVariable("SKUA_PREPARATION_TARGETS") ?? "null") ?? Targets;
-    public static bool Owns(IScriptInterface bot, string name) => bot.Inventory.Items.Concat(bot.Bank.Items)
+    public static bool Owns(IScriptInterface bot, string name) => AltForgePreparation.QuestIds.TryGetValue(name, out int quest) ? CoreBots.Instance.isCompletedBefore(quest, log: false) : bot.Inventory.Items.Concat(bot.Bank.Items)
         .Any(i => string.Equals(i.Name, name, StringComparison.OrdinalIgnoreCase));
     public void Dailies(IScriptInterface bot)
     {
@@ -36,7 +37,8 @@ public class RafaelPreparation
         foreach (string gear in new[] { "Dark Star Cape", "Hollowborn Reaper's Scythe", "Archfiend DeathLord" })
             if (Owns(bot, gear)) core.Equip(gear);
         core.Logger("PREPARATION_STAGE: " + name);
-        switch (name)
+        if (AltForgePreparation.QuestIds.ContainsKey(name)) new AltForgePreparation().Unlock(name);
+        else switch (name)
         {
             case "Hollowborn Reaper's Scythe":
                 new ShadowrealmMerge().BuyAllMerge(name);
