@@ -58,3 +58,25 @@ Blacksmithing pelo método sem compra de vouchers de gold. Compra/rankeia as
 classes básicas comuns exigidas, mantém as classes e não vende variantes raras.
 Não aplica helms automaticamente a todas as classes: esta fila desbloqueia as
 opções; a escolha de uso continua com o SmartEnhance/script de combate.
+
+## Blacksmithing com entrega explícita — 19/12/2026
+
+A rota Forge usa BlacksmithingPreparation.cs em vez de RegisterQuests para a
+reputação: quest 2777 até rank 4, depois 8736 até o alvo solicitado. Cada ciclo
+aceita a quest, coleta os materiais e chama Bot.Quests.Complete (função nativa
+do jogo). Só avança após QuestTurnedIn ou aumento real de reputação; após duas
+tentativas sem confirmação, encerra com erro em vez de repetir sem progresso.
+A coleta e a entrega têm cronômetros separados. Estados sanitizados ficam em
+~/.config/Skua/blacksmith_state/<conta>.json e logs BLACKSMITH_NATIVE.
+
+Diagnóstico: as respostas ccqr observadas no Max chegavam em 0,2–0,4 segundo.
+O aviso antigo usava o tempo desde a última entrega, incluindo a coleta, como
+se fosse o tempo continuamente pronto. Por exemplo, Creature Shard foi
+recebido às 19:01:16.701 UTC e o pedido saiu às 19:01:17.205 UTC (0,504 s),
+seguido de confirmação às 19:01:17.456 UTC. Intervalos longos entre entregas
+não demonstram atraso da entrega por si só. O CoreBots global foi preservado;
+a rota própria deixa de usar esse watchdog nessa atividade.
+
+Atualização aplicada a uma conta por vez, preservando os outros clientes.
+O teto compartilhado ignora processos já encerrados (zumbis) que aguardam
+reap do supervisor para permitir a substituição sem exceder seis vivos.

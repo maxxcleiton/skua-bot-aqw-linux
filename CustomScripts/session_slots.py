@@ -15,6 +15,8 @@ def occupied_slots(process_name='Skua', launching_bengt=False):
     member_runner = False
     for proc in Path('/proc').glob('[0-9]*'):
         try:
+            if (proc / 'stat').read_text().rsplit(') ', 1)[1].split()[0] in ('Z', 'X'):
+                continue  # Exited children awaiting their supervisor's wait() do not occupy a client slot.
             comm = (proc / 'comm').read_text().strip()
             args = (proc / 'cmdline').read_bytes().split(b'\0')
             if comm == process_name:

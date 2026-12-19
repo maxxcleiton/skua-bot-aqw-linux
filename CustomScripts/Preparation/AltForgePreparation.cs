@@ -1,3 +1,4 @@
+//cs_include /home/max/Skua-Linux/CustomScripts/Preparation/BlacksmithingPreparation.cs
 //cs_include Scripts/CoreBots.cs
 //cs_include Scripts/CoreFarms.cs
 //cs_include Scripts/CoreAdvanced.cs
@@ -23,7 +24,7 @@ public class AltForgePreparation
         if (Core.isCompletedBefore(quest, log: false)) return;
         Core.Logger("FORGE_STAGE: " + name);
         Farm.Experience(name == "Absolution" ? 90 : name == "Forge Helm" || name == "Forge Cape" ? 30 : 70);
-        Farm.BlacksmithingREP(name == "Absolution" ? 9 : name == "Forge Helm" || name == "Forge Cape" ? 4 : 7, false);
+        new BlacksmithingPreparation().ReachRank(name == "Absolution" ? 9 : name == "Forge Helm" || name == "Forge Cape" ? 4 : 7);
         if (name == "Forge Helm")
         {
             Core.EquipClass(ClassType.Solo);
