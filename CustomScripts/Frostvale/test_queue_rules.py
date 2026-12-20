@@ -1,5 +1,5 @@
 import unittest
-from queue_rules import TARGETS, eligible_helper, has_slot, next_phase, server_day
+from queue_rules import TARGETS, eligible_helper, has_slot, next_phase, server_day, candidate_ready
 
 
 class QueueRulesTests(unittest.TestCase):
@@ -50,6 +50,20 @@ class QueueRulesTests(unittest.TestCase):
         r = self.report()
         r['preparation_targets'] = {"Archfiend DeathLord": True, "Lord of Order": True}
         self.assertIsNone(next_phase(r, '2026-12-15', '2026-12-16', True))
+
+    def test_external_account_audit_cannot_preempt_support(self):
+        report = self.report()
+        report['preparation_targets'] = None  # A changed plan makes the old report require an audit.
+        self.assertEqual(next_phase(report, '2026-12-20', '2026-12-20', True), 'audit')
+        self.assertFalse(candidate_ready('rafaelxbr999', {'RAFAELXBR999'}, {'rafaelx99'}))
+        self.assertFalse(has_slot(set(range(6)), set(), 6))
+
+    def test_managed_launch_not_yet_visible_is_not_a_candidate(self):
+        self.assertFalse(candidate_ready('Blinxiie', set(), {'blinxiie'}))
+
+    def test_missing_credentials_cannot_evict_support(self):
+        self.assertFalse(candidate_ready('offline-alt', set(), set(), False))
+        self.assertTrue(candidate_ready('offline-alt', {'other-alt'}, set(), True))
 
     def test_server_date_boundary(self):
         self.assertEqual(server_day('2026-12-15T04:59:00+00:00'), '2026-12-14')

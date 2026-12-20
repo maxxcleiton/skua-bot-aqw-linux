@@ -43,3 +43,9 @@ def eligible_helper(report, class_name):
     return all(report.get('targets', {}).get(n, False) for n in TARGETS) and class_name.casefold() in {
         n.casefold() for n in report.get('classes', [])
     }
+
+
+def candidate_ready(name, live_names, managed_names, credentials_available=True):
+    """An occupied or unlaunchable account must not evict a working helper."""
+    occupied = {n.casefold() for n in live_names} | {n.casefold() for n in managed_names}
+    return bool(credentials_available) and name.casefold() not in occupied

@@ -80,3 +80,18 @@ a rota própria deixa de usar esse watchdog nessa atividade.
 Atualização aplicada a uma conta por vez, preservando os outros clientes.
 O teto compartilhado ignora processos já encerrados (zumbis) que aguardam
 reap do supervisor para permitir a substituição sem exceder seis vivos.
+
+## Auditorias e sessões externas — correção de 20/12/2026
+
+O controlador exclui contas já online (inclusive abertas fora dele), lançamentos
+já gerenciados e perfis sem credencial antes de montar os candidatos. Revalida
+as sessões imediatamente antes de ceder um ajudante para uma diária. Caso uma
+corrida impeça a abertura após ceder a vaga, adia o apoio; não o reabre na mesma
+iteração para fechar novamente na seguinte.
+
+Isso corrige o ciclo provocado por um relatório de preparação com alvos
+alterados numa conta externa já online: ele exigia auditoria, o controlador
+fechava o apoio para liberar vaga, mas não podia abrir a conta duplicada e
+reabria o mesmo apoio. O teste de regressão executa uma iteração real do
+controlador em estado temporário e exige que nenhum cliente seja aberto ou
+fechado nesse cenário.

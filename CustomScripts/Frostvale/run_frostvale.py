@@ -11,7 +11,7 @@ import subprocess
 import sys
 import time
 from dataclasses import dataclass
-from queue_rules import TARGETS, campaign_pending, eligible_helper, has_slot, next_phase, server_day
+from queue_rules import TARGETS, campaign_pending, eligible_helper, has_slot, next_phase, server_day, candidate_ready
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
@@ -85,6 +85,8 @@ def active_sessions():
     for proc in Path('/proc').glob('[0-9]*'):
         try:
             if (proc / 'comm').read_text().strip() != 'Skua':
+                continue
+            if (proc / 'stat').read_text().rsplit(') ', 1)[1].split()[0] in ('Z', 'X'):
                 continue
             args = (proc / 'cmdline').read_bytes().split(b'\0')
             if b'-u' in args:
@@ -269,6 +271,7 @@ def can_retry(name, phase):
 
 
 def main():
+    global last_launch
     if '--status' in sys.argv:
         print('RUNNER ' + json.dumps(load(STATE / 'runner-state.json', {}), ensure_ascii=False))
         for name in ROSTER:
@@ -334,9 +337,11 @@ def main():
             sessions = active_sessions()
             farm_count = sum(not j.parent and j.phase != 'audit' for j in jobs.values())
             candidates = []
+            live_names = set().union(*sessions.values()) if sessions else set()
+            credentials = load(CONFIG / 'Skua.settings.json', {}).get('manager', {}).get('ManagedAccounts', {})
             now = dt.datetime.now(dt.timezone.utc)
             for index, name in enumerate(ROSTER):
-                if name.casefold() in jobs:
+                if not candidate_ready(name, live_names, jobs, credentials.get(name, {}).get('Password')):
                     continue
                 phase = next_phase(report(name), audits.get(name), server_day(), name.casefold() in PREPARATION)
                 optional_audit = phase is None and gear_audit_pending(name)
@@ -349,11 +354,18 @@ def main():
                     index = OPTIONS.get('preparation_priority', []).index(name) if name in OPTIONS.get('preparation_priority', []) else 100 + index
                     candidates.append((4 if optional_audit else {'audit': 0, 'seasonal': 1, 'glacial': 2, 'preparation': 3}[phase], index, name, phase))
             # Required dailies can preempt support, never a beneficiary's active farm.
+            # Recheck live accounts immediately before evicting support: manual
+            # or other controller launches may have occurred since candidate selection.
+            sessions = active_sessions()
+            live_names = set().union(*sessions.values()) if sessions else set()
+            candidates = [item for item in candidates if candidate_ready(item[2], live_names, jobs, credentials.get(item[2], {}).get('Password'))]
+            preempted = None
             owned = {j.proc.pid for j in jobs.values() if j.proc.poll() is None}
             if any(priority == 0 for priority, _, _, _ in candidates) and not has_slot(sessions, owned, MAX_ONLINE):
                 helper_key = next((key for key, j in jobs.items() if j.parent), None)
                 if helper_key is not None:
                     helper = jobs.pop(helper_key)
+                    preempted = helper.name
                     print('YIELD support slot to daily audit: ' + helper.name, flush=True)
                     close_group(helper.proc)
                     sessions = active_sessions()
@@ -362,6 +374,12 @@ def main():
                 if launch(name, phase, sessions):
                     launched = True
                     break
+            if not launched and preempted:
+                retry_after[preempted.casefold()] = time.monotonic() + 60
+                last_launch = time.monotonic()
+                print('Daily launch did not acquire the freed slot; support restart deferred.', flush=True)
+                time.sleep(3)
+                continue
             if not launched:
                 # A completed account helps one beneficiary instead of re-farming its own classes.
                 for worker in [j for j in jobs.values() if not j.parent and (j.phase != 'audit' or (j.name.casefold() in PREPARATION and (now - j.started).total_seconds() > 120))]:
