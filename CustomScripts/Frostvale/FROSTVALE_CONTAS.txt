@@ -1,5 +1,5 @@
 FROSTVALE — CONTROLE ATUAL DAS CONTAS
-Atualizado: 20/12/2026 09h59 (Maceió)
+Atualizado: 20/12/2026 14h34 (Maceió)
 
 Army/NSoD pausado; supervisor do Army desativado.
 Fila: até 6 contas online, com até 4 farms e ajudantes Butler. Inventário e banco conferidos antes de farmar.
@@ -25,7 +25,7 @@ Preparação: ArchPaladin: TEM | Dragon of Time: TEM | Forge Helm: TEM | Vim: TE
 
 CorsairMarineer — nível 100 — preparation: em execução
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
-Crypto Token: 0 | conferido em 20/12/2026 06h07
+Crypto Token: 0 | conferido em 20/12/2026 11h52
 
 Preparação: ArchPaladin: TEM | Dragon of Time: TEM | Forge Helm: TEM | Vim: TEM | Examen: TEM | Anima: TEM | Pneuma: TEM | Forge Cape: TEM | Absolution: FALTA
 
@@ -47,7 +47,7 @@ Preparação: Hollowborn Reaper's Scythe: TEM | Archfiend DeathLord: TEM | Stone
 
 rafaelx99 — nível 100 — preparation: em execução
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
-Crypto Token: 0 | conferido em 20/12/2026 03h07
+Crypto Token: 0 | conferido em 20/12/2026 11h52
 
 Preparação: Hollowborn Reaper's Scythe: TEM | Archfiend DeathLord: TEM | StoneCrusher: TEM | ArchPaladin: TEM | Lord of Order: TEM | Legion Revenant: FALTA
 
