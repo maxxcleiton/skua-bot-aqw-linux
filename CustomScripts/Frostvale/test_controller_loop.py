@@ -13,6 +13,7 @@ class ControllerIterationTest(unittest.TestCase):
             settings = {'manager': {'ManagedAccounts': {'external-alt': {'Password': 'test-placeholder'}}}}
             with patch.multiple(runner, STATE=state, audits_path=state/'audits', audits={}, jobs={},
                                 ROSTER=['external-alt'], PREPARATION=set(), GEAR_AUDITS=set(), last_launch=0.0), \
+                 patch.object(runner, 'refresh_options'), \
                  patch.object(runner, 'report', return_value=report), \
                  patch.object(runner, 'active_sessions', return_value={1: {'external-alt'}}), \
                  patch.object(runner, 'publish_state'), \

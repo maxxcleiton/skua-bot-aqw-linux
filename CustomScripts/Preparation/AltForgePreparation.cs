@@ -2,6 +2,7 @@
 //cs_include Scripts/CoreBots.cs
 //cs_include Scripts/CoreFarms.cs
 //cs_include Scripts/CoreAdvanced.cs
+//cs_include Scripts/Good/GearOfAwe/CoreAwe.cs
 //cs_include Scripts/Story/LordsofChaos/Core13LoC.cs
 using System;
 using System.Collections.Generic;
@@ -12,7 +13,7 @@ public class AltForgePreparation
 {
     public static readonly Dictionary<string, int> QuestIds = new() {
         {"Forge Helm",8828}, {"Vim",8824}, {"Examen",8825}, {"Anima",8826},
-        {"Pneuma",8827}, {"Forge Cape",8758}, {"Absolution",8743}
+        {"Pneuma",8827}, {"Forge Cape",8758}, {"Absolution",8743}, {"Vainglory",8744}
     };
     private CoreBots Core => CoreBots.Instance;
     private IScriptInterface Bot => IScriptInterface.Instance;
@@ -23,8 +24,8 @@ public class AltForgePreparation
         if (!QuestIds.TryGetValue(name, out int quest)) throw new ArgumentException(name);
         if (Core.isCompletedBefore(quest, log: false)) return;
         Core.Logger("FORGE_STAGE: " + name);
-        Farm.Experience(name == "Absolution" ? 90 : name == "Forge Helm" || name == "Forge Cape" ? 30 : 70);
-        new BlacksmithingPreparation().ReachRank(name == "Absolution" ? 9 : name == "Forge Helm" || name == "Forge Cape" ? 4 : 7);
+        Farm.Experience((name == "Absolution" || name == "Vainglory") ? 90 : name == "Forge Helm" || name == "Forge Cape" ? 30 : 70);
+        new BlacksmithingPreparation().ReachRank((name == "Absolution" || name == "Vainglory") ? 9 : name == "Forge Helm" || name == "Forge Cape" ? 4 : 7);
         if (name == "Forge Helm")
         {
             Core.EquipClass(ClassType.Solo);
@@ -56,6 +57,19 @@ public class AltForgePreparation
             Adv.BuyItem("therift", 1399, "Ascended Paladin");
             Adv.BuyItem("therift", 1399, "Ascended Paladin Sword");
             Core.ChainComplete(quest);
+        }
+        else if (name == "Vainglory")
+        {
+            Unlock("Absolution");
+            Core.EnsureAccept(quest);
+            var awe = new CoreAwe();
+            // CoreAwe selects the member/free quest and reuses existing relics/fragments.
+            awe.GetAweRelic("Pauldron", 4160, 15, 15, "gravestrike", "Ultra Akriloth");
+            awe.GetAweRelic("Breastplate", 4163, 10, 10, "aqlesson", "Carnax");
+            awe.GetAweRelic("Vambrace", 4166, 15, 15, "bloodtitan", "Ultra Blood Titan");
+            awe.GetAweRelic("Gauntlet", 4169, 25, 5, "alteonbattle", "ULTRA Alteon");
+            awe.GetAweRelic("Greaves", 4172, 10, 15, "bosschallenge", "Mutated Void Dragon");
+            Core.EnsureComplete(quest);
         }
         else
         {

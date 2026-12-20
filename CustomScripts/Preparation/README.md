@@ -51,7 +51,7 @@ cada desbloqueio já concluído. Quatro farms principais + Bengt + apoio da
 Rafael totalizam seis. As demais contas aguardam vaga e os helpers cedem a
 vez às diárias. Quando faltar trabalho autorizado, não manter clientes ociosos.
 
-AltForgePreparation.cs contém somente essas sete etapas, adaptadas do fonte
+AltForgePreparation.cs contém essas sete etapas e Vainglory, adaptadas do fonte
 oficial UnlockForgeEnhancements.cs instalado. Usa quests concluídas como
 checkpoints (não procura enhancements como se fossem itens no banco). Sobe
 Blacksmithing pelo método sem compra de vouchers de gold. Compra/rankeia as
@@ -95,3 +95,17 @@ fechava o apoio para liberar vaga, mas não podia abrir a conta duplicada e
 reabria o mesmo apoio. O teste de regressão executa uma iteração real do
 controlador em estado temporário e exige que nenhum cliente seja aberto ou
 fechado nesse cenário.
+
+## Vagas e Vainglory — 20/12/2026
+
+Corsair concluiu Absolution; seu apoio Blinxiie encerrou junto, deixando quatro
+clientes. Blinxiie e Bella receberam Vainglory como próximo alvo: nível90,
+Blacksmithing9 e Absolution; coleta dos cinco relics via CoreAwe oficial, com
+reuso dos materiais existentes. A auditoria confirma a quest8744 antes de
+iniciar a coleta. Desbloquear não muda o enhancement equipado automaticamente.
+
+O controlador relê scheduler.json quando o arquivo muda. Novos alvos entram
+na próxima decisão de fila, sem fechar sessões ativas; o plano de uma sessão
+já iniciada permanece até sua próxima etapa. Arquivos incompletos/inválidos
+preservam a última configuração válida. Instalar essa versão exigiu uma única
+reconexão dos clientes sob o serviço; sessões externas foram preservadas.

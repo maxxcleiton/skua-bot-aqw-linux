@@ -28,6 +28,33 @@ MAX_FARMS = max(1, min(MAX_ONLINE, int(OPTIONS.get('max_farms', 3))))
 BIN = '/home/max/Skua-Linux/Skua.Linux/bin/Debug/net10.0/Skua'
 
 
+_options_mtime = None
+
+def refresh_options():
+    """Apply a valid changed queue without disrupting any running client."""
+    global OPTIONS, PREPARATION, GEAR_AUDITS, MAX_ONLINE, MAX_FARMS, _options_mtime
+    path = ROOT / 'scheduler.json'
+    try:
+        mtime = path.stat().st_mtime_ns
+        if mtime == _options_mtime:
+            return
+        options = json.loads(path.read_text())
+        preparation = {n.casefold() for n in options.get('preparation_accounts', [])}
+        audits = {n.casefold() for n in options.get('gear_audit_accounts', [])}
+        online = max(1, min(6, int(options.get('max_online', 6))))
+        farms = max(1, min(online, int(options.get('max_farms', 3))))
+        targets = options.get('preparation_targets', {})
+        if not isinstance(targets, dict) or any(not isinstance(v, list) or
+                any(not isinstance(n, str) for n in v) for v in targets.values()):
+            raise ValueError('invalid preparation_targets')
+        float(options.get('launch_interval_seconds', 12))
+    except (OSError, ValueError, TypeError, AttributeError):
+        return  # Preserve the last valid queue during partial writes.
+    OPTIONS, PREPARATION, GEAR_AUDITS = options, preparation, audits
+    MAX_ONLINE, MAX_FARMS, _options_mtime = online, farms, mtime
+    print('Queue configuration loaded', flush=True)
+
+
 def slug(name):
     return ''.join(c if c.isalnum() else '_' for c in name.lower())
 
@@ -289,6 +316,7 @@ def main():
     save(audits_path, audits)
     publish_state()
     while True:
+        refresh_options()
         changed = False
         for key, job in list(jobs.items()):
             if key not in jobs:
