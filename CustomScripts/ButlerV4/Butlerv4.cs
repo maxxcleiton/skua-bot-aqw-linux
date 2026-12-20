@@ -1,9 +1,10 @@
 /*
 name: Butlerv4 (TCP)
-description: Follows a leader via Goto every ~1s. Connects via TCP for leader location data.
+description: Follows a leader using fresh TCP snapshots, with automatic recovery from stale connections.
 tags: butler, follow, goto, tcp
 */
 
+//cs_include /home/max/Skua-Linux/CustomScripts/ButlerV4/LeaderSnapshotReader.cs
 //cs_include Scripts/CoreBots.cs
 //cs_include Scripts/CoreAdvanced.cs
 
@@ -55,6 +56,7 @@ public class Butlerv4
     private TcpClient? _tcp;
     private NetworkStream? _stream;
     private System.IO.StreamReader? _streamReader;
+    private LeaderSnapshotReader? _snapshotReader;
     private string _tcpMap = "";
     private string _tcpRoom = "";
     private string _tcpFullMap = "";
@@ -113,15 +115,24 @@ public class Butlerv4
         }
 
         DontAttack();
-        FollowLeader();
-
-        Bot.Events.ExtensionPacketReceived -= ChatListener;
+        try { FollowLeader(); }
+        finally
+        {
+            Disconnect();
+            Bot.Events.ExtensionPacketReceived -= ChatListener;
+            Core.SetOptions(false);
+        }
     }
 
     private void FollowLeader()
     {
         while (!Bot.ShouldExit)
         {
+            if (int.TryParse(Environment.GetEnvironmentVariable("SKUA_FROSTVALE_LEADER_PID"), out int assignedPid))
+            {
+                try { using var process = System.Diagnostics.Process.GetProcessById(assignedPid); if (process.HasExited) return; }
+                catch (ArgumentException) { Core.Logger("[Butler] Assigned leader session ended; closing support."); return; }
+            }
             while (!Bot.ShouldExit && Bot.Player?.Alive != true)
             {
                 if (_wasAlive)
@@ -236,7 +247,7 @@ public class Butlerv4
     }
 
     private bool InLeaderPosition() =>
-        _tcp != null && _tcp.Connected && !_isParked && !_roomFull
+        _tcp != null && _tcp.Connected && _snapshotReader?.IsStale == false && !_isParked && !_roomFull
         && IsLeaderInSameCell()
         && string.Equals(_tcpRoom, Bot.Map?.RoomID.ToString(), StringComparison.Ordinal);
 
@@ -361,7 +372,10 @@ public class Butlerv4
             _stream.Write(hb, 0, hb.Length);
             _stream.Flush();
 
-            _streamReader.ReadLine(); // welcome
+            _stream.ReadTimeout = 3000;
+            if (_streamReader.ReadLine()?.TrimStart('\uFEFF') != "WELCOME") throw new IOException("Invalid leader handshake");
+            _stream.ReadTimeout = System.Threading.Timeout.Infinite;
+            _snapshotReader = new LeaderSnapshotReader(_tcp, _streamReader, TimeSpan.FromSeconds(10));
         }
         catch
         {
@@ -413,42 +427,36 @@ public class Butlerv4
             return;
         }
 
-        try
+        if (_snapshotReader == null || _snapshotReader.IsStale)
         {
-            while (_stream!.DataAvailable)
-            {
-                string? line = _streamReader!.ReadLine();
-                if (line == null)
-                {
-                    Disconnect();
-                    return;
-                }
-                var parts = line.Split('|');
-                if (parts.Length >= 9)
-                {
-                    if (_tcpMap != parts[0] || _tcpRoom != parts[1])
-                    {
-                        _leaderMapLocked = false;
-                        _missingFullMapLogged = false;
-                    }
-                    _tcpMap = parts[0] ?? "";
-                    _tcpRoom = parts[1] ?? "";
-                    _tcpFullMap = parts.Length >= 10 ? parts[9] : "";
-                    _tcpCell = parts[2] ?? "";
-                    _tcpPad = parts[3] ?? "";
-                    _tcpInCombat = parts[6] == "1";
-                    _tcpHasTarget = parts[7] == "1";
-                }
-            }
-        }
-        catch
-        {
+            Core.Logger("[Butler] No fresh leader snapshot or closed stream; reconnecting.");
             Disconnect();
+            return;
         }
+        string line = _snapshotReader.TakeLatest();
+        if (string.IsNullOrEmpty(line)) return;
+        var parts = line.Split('|');
+        if (parts.Length < 9) return;
+        if (_tcpMap != parts[0] || _tcpRoom != parts[1])
+        {
+            _leaderMapLocked = false;
+            _missingFullMapLogged = false;
+        }
+        _tcpMap = parts[0];
+        _tcpRoom = parts[1];
+        _tcpFullMap = parts.Length >= 10 ? parts[9] : "";
+        _tcpCell = parts[2];
+        _tcpPad = parts[3];
+        _tcpInCombat = parts[6] == "1";
+        _tcpHasTarget = parts[7] == "1";
     }
 
     private void Disconnect()
     {
+        _snapshotReader?.Dispose();
+        _snapshotReader = null;
+        _tcpMap = _tcpRoom = _tcpFullMap = _tcpCell = _tcpPad = "";
+        _tcpInCombat = _tcpHasTarget = false;
         _streamReader?.Close();
         _stream?.Close();
         _tcp?.Close();
