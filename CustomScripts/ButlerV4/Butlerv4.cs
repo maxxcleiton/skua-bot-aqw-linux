@@ -177,7 +177,7 @@ public class Butlerv4
                 Core.Logger($"[Butler] Locked zone — tcpMap=[{_tcpMap}] tcpRoom=[{_tcpRoom}]");
                 _leaderMapLocked = true;
                 if (JoinLeaderMap(_tcpMap, _tcpRoom))
-                    Core.Jump(_tcpCell, _tcpPad);
+                    Bot.Map.Jump(_tcpCell, _tcpPad);
                 _lockedZone = false;
                 continue;
             }
@@ -192,7 +192,7 @@ public class Butlerv4
             {
                 Core.Logger($"[Butler] PvP zone — tcpMap=[{_tcpMap}] tcpRoom=[{_tcpRoom}]");
                 if (JoinLeaderMap(_tcpMap, _tcpRoom))
-                    Core.Jump(_tcpCell, _tcpPad);
+                    Bot.Map.Jump(_tcpCell, _tcpPad);
                 _pvpZone = false;
                 continue;
             }
@@ -271,6 +271,9 @@ public class Butlerv4
             string.Equals(_tcpCell, Bot.Player?.Cell, StringComparison.OrdinalIgnoreCase))
             return;
 
+        // A follower must never use Core.Jump here: its unbounded retry loop
+        // can hold _gotoPending forever on an inaccessible cell, even after
+        // the leader has moved elsewhere. Map.Jump makes one bounded attempt.
         // Otherwise map/cell/pad differs → Goto to leader
         _lastGotoTime = now;
         _gotoPending = true;
@@ -283,7 +286,7 @@ public class Butlerv4
                 if (string.Equals(_tcpMap, Bot.Map?.Name, StringComparison.OrdinalIgnoreCase)
                     && string.Equals(_tcpRoom, Bot.Map?.RoomID.ToString(), StringComparison.Ordinal))
                 {
-                    Core.Jump(_tcpCell, _tcpPad);
+                    Bot.Map.Jump(_tcpCell, _tcpPad);
                     return;
                 }
                 if (Bot.Config!.Get<bool>("UseGoto") && !_leaderMapLocked)
@@ -297,7 +300,7 @@ public class Butlerv4
 
                     if (Bot.ShouldExit) return;
                     if (JoinLeaderMap(map, room) && !Bot.ShouldExit)
-                        Core.Jump(cell, pad);
+                        Bot.Map.Jump(cell, pad);
                 }
             }
             catch { }

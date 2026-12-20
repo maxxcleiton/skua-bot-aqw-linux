@@ -24,3 +24,24 @@ Os testes usam sockets locais reais e cobrem linhas já armazenadas pelo
 StreamReader após o handshake, conexão silenciosa, fragmentação de linhas,
 dados inválidos, recuperação com snapshot novo e EOF. O teste de EOF verifica
 que o leitor terminou, sem depender apenas de expirar o prazo de silêncio.
+
+## Movimento que não fica preso em célula antiga
+
+Em 20/12, uma segunda investigação coletou a pilha gerenciada do helper ativo:
+a tarefa TryGotoLeader estava dentro de CoreBots.Jump → ForCellChange. O
+Core.Jump repete até alcançar a célula, sem considerar que o líder mudou de
+mapa. Uma célula inacessível mantinha _gotoPending=true e impedia as próximas
+transferências, mesmo com snapshots TCP atualizados.
+
+O Butler usa agora Map.Jump nos quatro caminhos de seguimento. Essa API faz
+uma tentativa limitada, sem o loop externo do Core; quando termina, o próximo
+ciclo usa a posição atual do líder. O CoreBots global não foi modificado.
+
+Teste do Butler real com transporte de jogo simulado:
+
+    /home/max/.dotnet/dotnet run --project CustomScripts/ButlerV4/movement-tests/MovementTests.csproj
+
+O teste mantém a célula antiga inacessível, verifica que a tentativa libera o
+movimento e então muda o líder para outro mapa/célula. O código anterior falha
+nessa regressão; a versão atual passa. A validação no jogo deve conferir a
+posição e o combate e acompanhar as mudanças seguintes, não apenas o login.
