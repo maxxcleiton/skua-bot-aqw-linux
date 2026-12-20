@@ -42,9 +42,16 @@ public class BengtDailiesThenNulgath
     {
         string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Skua", "nation_state");
         Directory.CreateDirectory(dir);
-        File.WriteAllText(Path.Combine(dir, "bengt-routine.json"), JsonConvert.SerializeObject(new {
+        string payload = JsonConvert.SerializeObject(new {
             account = "bengt of worlds", observed_at = DateTimeOffset.UtcNow.ToString("O"), phase, status, error
-        }, Formatting.Indented));
+        }, Formatting.Indented);
+        File.WriteAllText(Path.Combine(dir, "bengt-routine.json"), payload);
+        if (phase == "all_dailies" && status == "finished")
+        {
+            string completed = Path.Combine(dir, "bengt-dailies-completed.json");
+            File.WriteAllText(completed + ".tmp", payload);
+            File.Move(completed + ".tmp", completed, true);
+        }
         Console.WriteLine($"BENGT_ROUTINE {phase}: {status}");
     }
 }

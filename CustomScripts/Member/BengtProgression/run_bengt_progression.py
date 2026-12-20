@@ -61,6 +61,13 @@ def main():
             day = dt.datetime.fromisoformat(r['observed_at']).astimezone(dt.timezone(dt.timedelta(hours=-5))).date()
         except (KeyError, ValueError):
             day = None
+        completed = read(CONFIG / 'nation_state/bengt-dailies-completed.json')
+        try:
+            completed_day = dt.datetime.fromisoformat(completed['observed_at']).astimezone(dt.timezone(dt.timedelta(hours=-5))).date()
+        except (KeyError, ValueError):
+            completed_day = None
+        if completed_day == today and completed.get('phase') == 'all_dailies' and completed.get('status') == 'finished':
+            break
         if day == today and r.get('phase') == 'nulgath' and r.get('status') in ['running', 'finished']:
             break
         if day == today and r.get('status') in ['failed', 'interrupted']:

@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../BengtDailiesThenNulgath.cs" Link="BengtDailiesThenNulgath.cs" />
+    <Reference Include="Newtonsoft.Json"><HintPath>../../../Skua.Linux/bin/Debug/net10.0/Newtonsoft.Json.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>
