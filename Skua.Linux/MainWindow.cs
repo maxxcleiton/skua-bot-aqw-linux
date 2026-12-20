@@ -200,6 +200,16 @@ public class MainWindow : Window
         };
     }
 
+    protected override void OnClosing(WindowClosingEventArgs e)
+    {
+        base.OnClosing(e);
+        if (!e.Cancel)
+        {
+            // Close the player before X11 destroys the host and its child windows.
+            _flashUtil.Dispose();
+        }
+    }
+
     private void EnsureTopLevelXid()
     {
         if (TryGetPlatformHandle()?.Handle is IntPtr handle && handle != IntPtr.Zero)

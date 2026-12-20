@@ -380,7 +380,10 @@ public class LinuxFlashUtil : IFlashUtil
             try
             {
                 if (!_flashProcess.HasExited)
+                {
                     _flashProcess.Kill();
+                    _flashProcess.WaitForExit(1000);
+                }
             }
             catch { }
             finally

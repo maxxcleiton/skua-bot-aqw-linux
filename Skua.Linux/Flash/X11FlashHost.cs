@@ -541,6 +541,14 @@ public class X11FlashHost : NativeControlHost
             {
                 if (_containerXid != IntPtr.Zero)
                 {
+                    // If the control is removed while the player is still alive,
+                    // move its window out before destroying the X11 container.
+                    if (_flashTopLevelXid != IntPtr.Zero &&
+                        GetParentWindow(_display, _flashTopLevelXid, out IntPtr root) == _containerXid &&
+                        root != IntPtr.Zero)
+                    {
+                        XReparentWindow(_display, _flashTopLevelXid, root, 120, 120);
+                    }
                     XDestroyWindow(_display, _containerXid);
                     _containerXid = IntPtr.Zero;
                 }
