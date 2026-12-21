@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-20T22:06:49.602390-03:00",
+  "updated_at": "2026-12-21T11:39:58.329572-03:00",
   "purpose": "Controle de padronização das contas e planejamento da próxima leva da NSoD; não é um handoff.",
   "instructions_for_future_updates": [
     "Ler accounts-state.json e CONTROLE_CONTAS.txt antes de iniciar novos farms.",
@@ -4332,7 +4332,7 @@
           "source": {
             "type": "frostvale_audit",
             "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
-            "observed_at": "2026-12-20T12:55:42.5694152+00:00",
+            "observed_at": "2026-12-21T14:26:06.6685717+00:00",
             "scope": "Inventário e banco carregados pelo script"
           },
           "evidence": {
@@ -4342,7 +4342,7 @@
             "source": {
               "type": "frostvale_audit",
               "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
-              "observed_at": "2026-12-20T12:55:42.5694152+00:00",
+              "observed_at": "2026-12-21T14:26:06.6685717+00:00",
               "scope": "Inventário e banco carregados pelo script"
             }
           }
@@ -4353,7 +4353,7 @@
           "source": {
             "type": "frostvale_audit",
             "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
-            "observed_at": "2026-12-20T12:55:42.5694152+00:00",
+            "observed_at": "2026-12-21T14:26:06.6685717+00:00",
             "scope": "Inventário e banco carregados pelo script"
           },
           "evidence": {
@@ -4363,7 +4363,7 @@
             "source": {
               "type": "frostvale_audit",
               "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
-              "observed_at": "2026-12-20T12:55:42.5694152+00:00",
+              "observed_at": "2026-12-21T14:26:06.6685717+00:00",
               "scope": "Inventário e banco carregados pelo script"
             }
           }
@@ -4374,7 +4374,7 @@
           "source": {
             "type": "frostvale_audit",
             "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
-            "observed_at": "2026-12-20T12:55:42.5694152+00:00",
+            "observed_at": "2026-12-21T14:26:06.6685717+00:00",
             "scope": "Inventário e banco carregados pelo script"
           },
           "evidence": {
@@ -4384,7 +4384,7 @@
             "source": {
               "type": "frostvale_audit",
               "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
-              "observed_at": "2026-12-20T12:55:42.5694152+00:00",
+              "observed_at": "2026-12-21T14:26:06.6685717+00:00",
               "scope": "Inventário e banco carregados pelo script"
             }
           }
@@ -4395,7 +4395,7 @@
           "source": {
             "type": "frostvale_audit",
             "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
-            "observed_at": "2026-12-20T12:55:42.5694152+00:00",
+            "observed_at": "2026-12-21T14:26:06.6685717+00:00",
             "scope": "Inventário e banco carregados pelo script"
           },
           "evidence": {
@@ -4404,7 +4404,7 @@
             "source": {
               "type": "frostvale_audit",
               "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
-              "observed_at": "2026-12-20T12:55:42.5694152+00:00",
+              "observed_at": "2026-12-21T14:26:06.6685717+00:00",
               "scope": "Inventário e banco carregados pelo script"
             }
           }
@@ -4419,14 +4419,14 @@
             "source": {
               "type": "frostvale_audit",
               "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
-              "observed_at": "2026-12-20T12:55:42.5694152+00:00",
+              "observed_at": "2026-12-21T14:26:06.6685717+00:00",
               "scope": "Inventário e banco carregados pelo script"
             }
           },
           "source": {
             "type": "frostvale_audit",
             "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
-            "observed_at": "2026-12-20T12:55:42.5694152+00:00",
+            "observed_at": "2026-12-21T14:26:06.6685717+00:00",
             "scope": "Inventário e banco carregados pelo script"
           }
         },
@@ -4436,7 +4436,7 @@
           "source": {
             "type": "frostvale_audit",
             "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
-            "observed_at": "2026-12-20T12:55:42.5694152+00:00",
+            "observed_at": "2026-12-21T14:26:06.6685717+00:00",
             "scope": "Inventário e banco carregados pelo script"
           }
         },
@@ -4446,7 +4446,7 @@
           "source": {
             "type": "frostvale_audit",
             "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
-            "observed_at": "2026-12-20T12:55:42.5694152+00:00",
+            "observed_at": "2026-12-21T14:26:06.6685717+00:00",
             "scope": "Inventário e banco carregados pelo script"
           }
         },
@@ -4456,7 +4456,7 @@
           "source": {
             "type": "frostvale_audit",
             "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
-            "observed_at": "2026-12-20T12:55:42.5694152+00:00",
+            "observed_at": "2026-12-21T14:26:06.6685717+00:00",
             "scope": "Inventário e banco carregados pelo script"
           },
           "evidence": {
@@ -4465,7 +4465,7 @@
             "source": {
               "type": "frostvale_audit",
               "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
-              "observed_at": "2026-12-20T12:55:42.5694152+00:00",
+              "observed_at": "2026-12-21T14:26:06.6685717+00:00",
               "scope": "Inventário e banco carregados pelo script"
             }
           }
@@ -4476,7 +4476,7 @@
           "source": {
             "type": "frostvale_audit",
             "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
-            "observed_at": "2026-12-20T12:55:42.5694152+00:00",
+            "observed_at": "2026-12-21T14:26:06.6685717+00:00",
             "scope": "Inventário e banco carregados pelo script"
           }
         },
@@ -4486,18 +4486,28 @@
           "source": {
             "type": "frostvale_audit",
             "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
-            "observed_at": "2026-12-20T12:55:42.5694152+00:00",
+            "observed_at": "2026-12-21T14:26:06.6685717+00:00",
             "scope": "Inventário e banco carregados pelo script"
           }
         },
         "dot": {
           "name": "Dragon of Time",
-          "status": "faltante_confirmado",
+          "status": "confirmado",
           "source": {
             "type": "frostvale_audit",
             "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
-            "observed_at": "2026-12-20T12:55:42.5694152+00:00",
+            "observed_at": "2026-12-21T14:26:06.6685717+00:00",
             "scope": "Inventário e banco carregados pelo script"
+          },
+          "evidence": {
+            "name": "Dragon of Time",
+            "location": "Inventário/banco",
+            "source": {
+              "type": "frostvale_audit",
+              "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
+              "observed_at": "2026-12-21T14:26:06.6685717+00:00",
+              "scope": "Inventário e banco carregados pelo script"
+            }
           }
         },
         "ldk": {
@@ -4506,7 +4516,7 @@
           "source": {
             "type": "frostvale_audit",
             "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
-            "observed_at": "2026-12-20T12:55:42.5694152+00:00",
+            "observed_at": "2026-12-21T14:26:06.6685717+00:00",
             "scope": "Inventário e banco carregados pelo script"
           }
         },
@@ -4526,7 +4536,7 @@
           "source": {
             "type": "frostvale_audit",
             "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
-            "observed_at": "2026-12-20T12:55:42.5694152+00:00",
+            "observed_at": "2026-12-21T14:26:06.6685717+00:00",
             "scope": "Inventário e banco carregados pelo script"
           },
           "evidence": {
@@ -4535,7 +4545,7 @@
             "source": {
               "type": "frostvale_audit",
               "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
-              "observed_at": "2026-12-20T12:55:42.5694152+00:00",
+              "observed_at": "2026-12-21T14:26:06.6685717+00:00",
               "scope": "Inventário e banco carregados pelo script"
             }
           }
@@ -4551,7 +4561,7 @@
           "source": {
             "type": "frostvale_audit",
             "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
-            "observed_at": "2026-12-20T12:55:42.5694152+00:00",
+            "observed_at": "2026-12-21T14:26:06.6685717+00:00",
             "scope": "Inventário e banco carregados pelo script"
           },
           "evidence": {
@@ -4560,7 +4570,7 @@
             "source": {
               "type": "frostvale_audit",
               "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
-              "observed_at": "2026-12-20T12:55:42.5694152+00:00",
+              "observed_at": "2026-12-21T14:26:06.6685717+00:00",
               "scope": "Inventário e banco carregados pelo script"
             }
           }
@@ -4658,7 +4668,7 @@
         "source": {
           "type": "frostvale_audit",
           "path": "/home/max/.config/Skua/frostvale_state/rafaelxbr999.json",
-          "observed_at": "2026-12-20T12:55:42.5694152+00:00",
+          "observed_at": "2026-12-21T14:26:06.6685717+00:00",
           "scope": "Inventário e banco carregados pelo script"
         }
       },
@@ -4678,7 +4688,6 @@
         "Army pausado por solicitação de 15/12/2026; priorizar a campanha Frostvale.",
         "As três classes-alvo já estão prontas; não refarmar.",
         "Preparação autorizada: obter Lord of Order.",
-        "Preparação autorizada: obter Dragon of Time.",
         "Preparação autorizada: obter Legion Revenant."
       ],
       "current_request": {
@@ -4704,15 +4713,17 @@
         "equipment_audit": null,
         "account": "rafaelxbr999",
         "phase": "preparation",
-        "status": "running",
-        "error": "",
-        "observed_at": "2026-12-20T12:55:42.5694152+00:00",
+        "status": "failed",
+        "error": "Legion entry is required; premium entry was not purchased automatically.",
+        "observed_at": "2026-12-21T14:26:06.6685717+00:00",
         "level": 100,
         "member": false,
         "classes": [
           "ArchPaladin",
           "Blood Sorceress",
           "Classic Ninja",
+          "Cryomancer",
+          "Dragon of Time",
           "Eternal Inversionist",
           "Frostval Barbarian",
           "Glacial Berserker",
@@ -4735,12 +4746,12 @@
           "StoneCrusher": true,
           "ArchPaladin": true,
           "Lord of Order": false,
-          "Dragon of Time": false,
+          "Dragon of Time": true,
           "Legion Revenant": false
         },
         "resources": {
           "Crypto Token": 0,
-          "Glacera Ice Token": 72,
+          "Glacera Ice Token": 0,
           "Infernal Ice Heart": 0,
           "Frost Sigil": 0
         }
@@ -4751,7 +4762,7 @@
         "StoneCrusher": true,
         "ArchPaladin": true,
         "Lord of Order": false,
-        "Dragon of Time": false,
+        "Dragon of Time": true,
         "Legion Revenant": false
       }
     },

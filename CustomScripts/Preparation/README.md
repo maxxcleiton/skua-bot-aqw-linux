@@ -124,3 +124,23 @@ Anonymous3301/VHL e Bella/ArchPaladin. Junto da líder e Bengt totalizam seis.
 MrPresident sozinho chegou à mesma instância, mas morreu; os outros três
 foram atribuídos para acrescentar suporte, mitigação e dano. Revalidar a
 sobrevivência e o ganho de Epic Hydra Fangs antes de estimar tempo restante.
+
+## Preparação da entrada Legion — 21/12/2026
+
+Max autorizou juntar 200 Combat Trophies na Rafaelxbr999. O alvo é somente o
+estoque dos troféus, sem comprar Undead Warrior, gastar AC ou entregar as quests
+de entrada. Saldo observado às 11h25: 1004 ACs, abaixo dos 1200 da compra.
+Dragon of Time foi obtida/rank10 às 11h15; é a classe escolhida neste farm.
+
+`LegionEntryTrophies.cs` usa CoreFarms.BludrutBrawlBoss com alvo200, reaproveita
+itens existentes e verifica o total antes de declarar conclusão. Relatório:
+~/.config/Skua/legion_entry_state/rafaelxbr999.json; log:
+~/.config/Skua/logs/rafaelxbr999_legion_trophies.log.
+O launcher usa credenciais locais, recusa login duplicado e respeita o teto6.
+Unit própria skua-rafael-legion-trophies.service; cliente fecha ao terminar.
+As associações external_support da força-tarefa DoT foram retiradas para não
+levar ajudantes ao PvP. Bengt e a fila de dailies não foram alteradas.
+
+Resultado validado em 21/12 às 12h38: 203/200 Combat Trophies, relatório
+finished sem erro; cliente encerrou normalmente após59min de script.
+Nenhuma compra/entrega de iniciação executada.
