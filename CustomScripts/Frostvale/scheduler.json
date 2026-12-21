@@ -36,7 +36,8 @@
       "Anima",
       "Pneuma",
       "Forge Cape",
-      "Absolution"
+      "Absolution",
+      "Vainglory"
     ],
     "Anonymous3301": [
       "ArchPaladin",
@@ -46,7 +47,8 @@
       "Anima",
       "Pneuma",
       "Forge Cape",
-      "Absolution"
+      "Absolution",
+      "Vainglory"
     ],
     "Max Cleiton": [
       "ArchPaladin",
@@ -57,7 +59,8 @@
       "Anima",
       "Pneuma",
       "Forge Cape",
-      "Absolution"
+      "Absolution",
+      "Vainglory"
     ],
     "CorsairMarineer": [
       "ArchPaladin",
@@ -68,7 +71,8 @@
       "Anima",
       "Pneuma",
       "Forge Cape",
-      "Absolution"
+      "Absolution",
+      "Vainglory"
     ],
     "rafaelx99": [
       "Hollowborn Reaper's Scythe",
@@ -76,7 +80,14 @@
       "StoneCrusher",
       "ArchPaladin",
       "Lord of Order",
-      "Legion Revenant"
+      "Legion Revenant",
+      "Forge Helm",
+      "Vim",
+      "Examen",
+      "Anima",
+      "Pneuma",
+      "Forge Cape",
+      "Absolution"
     ],
     "rafaelxbr999": [
       "Hollowborn Reaper's Scythe",
@@ -85,7 +96,13 @@
       "ArchPaladin",
       "Lord of Order",
       "Dragon of Time",
-      "Legion Revenant"
+      "Forge Helm",
+      "Vim",
+      "Examen",
+      "Anima",
+      "Pneuma",
+      "Forge Cape",
+      "Absolution"
     ],
     "Blinxiie": [
       "Forge Helm",
@@ -95,7 +112,8 @@
       "Pneuma",
       "Forge Cape",
       "Absolution",
-      "Vainglory"
+      "Vainglory",
+      "Valiance"
     ],
     "Bella of Worlds": [
       "Forge Helm",
@@ -114,25 +132,28 @@
       "Anima",
       "Pneuma",
       "Forge Cape",
-      "Absolution"
+      "Absolution",
+      "Vainglory"
     ]
   },
   "preparation_priority": [
     "rafaelx99",
+    "rafaelxbr999",
     "Blinxiie",
-    "Bella of Worlds",
     "The Borges Warrion",
     "Max Cleiton",
     "CorsairMarineer",
     "LeesDragon Prime",
     "Anonymous3301",
-    "rafaelxbr999"
+    "Bella of Worlds"
   ],
   "gear_audit_accounts": [
     "Blinxiie",
     "Bella of Worlds",
     "The Borges Warrion",
-    "Little_mett"
+    "Little_mett",
+    "rafaelx99",
+    "rafaelxbr999"
   ],
   "external_support": []
 }

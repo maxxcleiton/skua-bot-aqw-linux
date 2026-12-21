@@ -24,6 +24,8 @@ def next_phase(report, audited_day, today, preparation=False):
         return None
     if not targets or audited_day != today or (preparation and not report.get('preparation_targets')):
         return 'audit'
+    if report.get('status') == 'waiting_daily' and server_day(report.get('observed_at')) == today:
+        return None
     resources = report.get('resources', {})
     barbarian_ready = resources.get('Crypto Token', 0) >= 5 or resources.get('Infernal Ice Heart', 0) > 0
     if not targets.get('Northlands Monk', False) or (not targets.get('Frostval Barbarian', False) and barbarian_ready):

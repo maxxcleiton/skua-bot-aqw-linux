@@ -144,3 +144,26 @@ levar ajudantes ao PvP. Bengt e a fila de dailies não foram alteradas.
 Resultado validado em 21/12 às 12h38: 203/200 Combat Trophies, relatório
 finished sem erro; cliente encerrou normalmente após59min de script.
 Nenhuma compra/entrega de iniciação executada.
+
+## Nova fila Forge — 21/12/2026
+
+Autorizada por Max: auditar/liberar Forge Helm, Vim, Examen, Anima, Pneuma,
+Forge Cape e Absolution nas duas Rafaels; Vainglory em Borges, Max, Corsair,
+Lees e Anonymous; Valiance na Blinxiie. Desbloqueios existentes são pulados.
+A LR da Rafaelxbr999 sai da fila executável enquanto falta entrada Legion;
+continua pendência no planejamento. Sem compras de entrada com AC. LoO diária
+continua no plano dela. DoT rank10 passou à frente de Glacial na escolha de
+solo quando a conta possui DoT e não tem VDK/VHL. Bengt permanece em Lich.
+
+Valiance foi adaptada do método HerosValiance instalado, incluindo somente
+Fire Champion's Armor, DoT, Eternal Drakath, LoO e os materiais exigidos.
+Blacksmithing usa a rota própria de entrega confirmada até rank10. O fonte
+original e seus Cores não foram substituídos. A auditoria de preparação usa a
+quest8741 como prova. Dage's Scroll Fragment entra na diária da Blinxiie se
+Valiance/armadura Drakath ainda precisarem. Espera por fragmentos/diária LoO
+produz waiting_daily e cede o cliente; a fila só tenta novamente após o reset.
+Testes da fila cobrem essa espera e a reauditoria quando o plano muda.
+
+Prioridade inicial: Rafaelx99, Rafaelxbr999, Blinxiie e Borges; os demais entram
+nas vagas seguintes. Até4 farms principais + Bengt +1 Butler, teto global6.
+O grafo de includes tem61 fontes instaladas, sem dependências ausentes.

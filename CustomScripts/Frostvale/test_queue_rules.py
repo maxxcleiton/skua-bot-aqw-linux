@@ -65,6 +65,16 @@ class QueueRulesTests(unittest.TestCase):
         self.assertFalse(candidate_ready('offline-alt', set(), set(), False))
         self.assertTrue(candidate_ready('offline-alt', {'other-alt'}, set(), True))
 
+    def test_daily_blocked_forge_waits_without_reopening_same_day(self):
+        r = self.report()
+        r['preparation_targets'] = {'Valiance': False}
+        r['status'] = 'waiting_daily'
+        r['observed_at'] = '2026-12-21T16:00:00+00:00'
+        self.assertIsNone(next_phase(r, '2026-12-21', '2026-12-21', True))
+        self.assertEqual(next_phase(r, '2026-12-21', '2026-12-22', True), 'audit')
+        r['preparation_targets'] = None
+        self.assertEqual(next_phase(r, '2026-12-21', '2026-12-21', True), 'audit')
+
     def test_server_date_boundary(self):
         self.assertEqual(server_day('2026-12-15T04:59:00+00:00'), '2026-12-14')
         self.assertEqual(server_day('2026-12-15T05:01:00+00:00'), '2026-12-15')

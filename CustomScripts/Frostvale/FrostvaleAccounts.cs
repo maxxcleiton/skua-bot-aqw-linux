@@ -30,7 +30,7 @@ public class FrostvaleAccounts
             core.PrivateRooms = true;
             core.PrivateRoomNumber = 1315;
             core.FarmClass = Choose(bot, "ArchMage", "Legion Revenant", "ArchFiend", "Blaze Binder", "Eternal Inversionist", "Daimon", "Chaos Slayer Berserker", "Shaman");
-            core.SoloClass = Choose(bot, "Verus DoomKnight", "Void Highlord", "Glacial Berserker", "Legion Revenant", "ArchPaladin", "Dragon of Time", "Blaze Binder", "Eternal Inversionist");
+            core.SoloClass = Choose(bot, "Verus DoomKnight", "Void Highlord", "Dragon of Time", "Legion Revenant", "Glacial Berserker", "ArchPaladin", "Blaze Binder", "Eternal Inversionist");
             if (Environment.GetEnvironmentVariable("SKUA_EQUIPMENT_AUDIT") == "1")
             {
                 var forge = new System.Collections.Generic.Dictionary<string, int> {
@@ -89,6 +89,7 @@ public class FrostvaleAccounts
             else throw new InvalidOperationException("Unknown Frostvale phase: " + phase);
             status = bot.ShouldExit ? "interrupted" : "finished";
         }
+        catch (ForgeDailyPendingException ex) { status = "waiting_daily"; error = ex.Message; core.Logger("PREPARATION_WAIT: " + error); }
         catch (Exception ex) { status = "failed"; error = ex.Message; throw; }
         finally
         {

@@ -25,6 +25,10 @@ public class RafaelPreparation
         .Any(i => string.Equals(i.Name, name, StringComparison.OrdinalIgnoreCase));
     public void Dailies(IScriptInterface bot)
     {
+        if (GetTargets().Contains("Valiance") && !Owns(bot, "Valiance")
+            && !CoreBots.Instance.CheckInventory("Drakath Armor")
+            && !CoreBots.Instance.CheckInventory("Drakath the Eternal"))
+            new CoreDailies().DagesScrollFragment();
         if (GetTargets().Contains("Lord of Order") && !Owns(bot, "Lord of Order")) new LordOfOrder().GetLoO(false);
     }
     public void NextItem(IScriptInterface bot)

@@ -360,7 +360,7 @@ def main():
                 changed = True
                 continue
             r = fresh_result(job)
-            done = r.get('status') in ['finished', 'failed', 'interrupted']
+            done = r.get('status') in ['finished', 'failed', 'interrupted', 'waiting_daily']
             expired = job.phase == 'audit' and (dt.datetime.now(dt.timezone.utc) - job.started).total_seconds() > (7200 if job.name.casefold() in PREPARATION else 900)
             if done or expired or job.proc.poll() is not None:
                 finish(key, done and r.get('status') == 'finished')
