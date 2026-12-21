@@ -115,6 +115,12 @@ reconexão dos clientes sob o serviço; sessões externas foram preservadas.
 `external_support` em scheduler.json associa explicitamente Rafaelxbr999 ao
 MrPresident BR (Legion Revenant). Antes o controlador só atribuía ajudantes às
 suas próprias sessões; uma líder aberta por fora permanecia sem apoio. Agora
-resolve o socket da líder viva, abre um único ajudante dentro do teto global e
+resolve o socket da líder viva, abre cada ajudante configurado uma única vez dentro do teto global e
 vincula seu encerramento ao PID dessa líder. Não reinicia a líder externa nem
 reabre farms concluídos para ocupar vagas. O apoio encerra se a líder sai.
+
+Para Hydra90 da Rafaelxbr999: MrPresident/LR, Blinxiie/LoO,
+Anonymous3301/VHL e Bella/ArchPaladin. Junto da líder e Bengt totalizam seis.
+MrPresident sozinho chegou à mesma instância, mas morreu; os outros três
+foram atribuídos para acrescentar suporte, mitigação e dano. Revalidar a
+sobrevivência e o ganho de Epic Hydra Fangs antes de estimar tempo restante.

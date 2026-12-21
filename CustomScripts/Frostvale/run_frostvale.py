@@ -304,7 +304,7 @@ def external_support(sessions):
     """Support an explicitly configured leader opened outside this controller."""
     for entry in OPTIONS.get('external_support', []):
         leader, name, class_name = entry['leader'], entry['account'], entry['class']
-        if leader.casefold() in jobs or any(j.parent.casefold() == leader.casefold() for j in jobs.values()):
+        if leader.casefold() in jobs or name.casefold() in jobs:
             continue
         pid = next((pid for pid, names in sessions.items() if leader.casefold() in names), None)
         if pid is None or time.monotonic() < retry_after.get(name.casefold(), 0):
