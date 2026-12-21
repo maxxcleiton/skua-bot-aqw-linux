@@ -1,5 +1,5 @@
 FROSTVALE — CONTROLE ATUAL DAS CONTAS
-Atualizado: 21/12/2026 13h28 (Maceió)
+Atualizado: 21/12/2026 13h56 (Maceió)
 
 Army/NSoD pausado; supervisor do Army desativado.
 Fila: até 6 contas online, com até 4 farms e ajudantes Butler. Inventário e banco conferidos antes de farmar.
@@ -7,19 +7,19 @@ Prioridade: Northlands Monk e Frostval Barbarian, depois Glacial Berserker.
 Quando faltar Crypto Token, continuar após o reset diário do servidor.
 Relatórios mais recentes: /home/max/.config/Skua/frostvale_state
 
-Blinxiie — nível 100 — preparation: em execução
+Blinxiie — nível 100 — preparation: etapa concluída
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
-Crypto Token: 3 | conferido em 21/12/2026 13h28
+Crypto Token: 3 | conferido em 21/12/2026 13h29
 
-Preparação: Forge Helm: TEM | Vim: TEM | Examen: TEM | Anima: TEM | Pneuma: TEM | Forge Cape: TEM | Absolution: TEM | Vainglory: TEM | Valiance: FALTA
+Preparação: Forge Helm: TEM | Vim: TEM | Examen: TEM | Anima: TEM | Pneuma: TEM | Forge Cape: TEM | Absolution: TEM | Vainglory: TEM | Valiance: TEM
 
 Equipamentos: Archfiend DeathLord: TEM | Hollowborn Reaper's Scythe: TEM | Cape of Awe: TEM | Dark Star Cape: FALTA | Necrotic Sword of Doom: FALTA
 Forge desbloqueados: Forge Weapon, Lacerate, Smite, Praxis, Forge Cape, Absolution, Vainglory, Forge Helm, Vim, Examen, Anima, Pneuma
 Forge pendentes: Valiance, Elysium, Penitence
 
-Max Cleiton — nível 100 — conferência: etapa concluída
+Max Cleiton — nível 100 — preparation: em execução
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
-Crypto Token: 0 | conferido em 21/12/2026 13h26
+Crypto Token: 0 | conferido em 21/12/2026 13h55
 
 Preparação: ArchPaladin: TEM | Dragon of Time: TEM | Forge Helm: TEM | Vim: TEM | Examen: TEM | Anima: TEM | Pneuma: TEM | Forge Cape: TEM | Absolution: TEM | Vainglory: FALTA
 
@@ -41,7 +41,7 @@ Preparação: ArchPaladin: TEM | Forge Helm: TEM | Vim: TEM | Examen: TEM | Anim
 
 rafaelxbr999 — nível 100 — preparation: em execução
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
-Crypto Token: 0 | conferido em 21/12/2026 13h27
+Crypto Token: 0 | conferido em 21/12/2026 13h55
 
 Preparação: Hollowborn Reaper's Scythe: TEM | Archfiend DeathLord: TEM | StoneCrusher: TEM | ArchPaladin: TEM | Lord of Order: FALTA | Dragon of Time: TEM | Forge Helm: FALTA | Vim: FALTA | Examen: FALTA | Anima: FALTA | Pneuma: FALTA | Forge Cape: FALTA | Absolution: FALTA
 
@@ -51,7 +51,7 @@ Forge pendentes: Forge Weapon, Lacerate, Smite, Praxis, Valiance, Elysium, Forge
 
 rafaelx99 — nível 100 — preparation: em execução
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
-Crypto Token: 0 | conferido em 21/12/2026 13h28
+Crypto Token: 0 | conferido em 21/12/2026 13h55
 
 Preparação: Hollowborn Reaper's Scythe: TEM | Archfiend DeathLord: TEM | StoneCrusher: TEM | ArchPaladin: TEM | Lord of Order: TEM | Legion Revenant: TEM | Forge Helm: FALTA | Vim: FALTA | Examen: FALTA | Anima: FALTA | Pneuma: FALTA | Forge Cape: FALTA | Absolution: FALTA
 
