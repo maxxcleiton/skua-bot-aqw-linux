@@ -11,6 +11,7 @@ import subprocess
 import sys
 import time
 from dataclasses import dataclass
+from types import SimpleNamespace
 from queue_rules import TARGETS, campaign_pending, eligible_helper, has_slot, next_phase, server_day, candidate_ready
 
 ROOT = Path(__file__).resolve().parent
@@ -216,7 +217,7 @@ def fresh_result(job):
     return {}
 
 
-def launch(name, phase, sessions, parent='', class_name='', port=None):
+def launch(name, phase, sessions, parent='', class_name='', port=None, leader_pid=None):
     global last_launch
     owned = {j.proc.pid for j in jobs.values() if j.proc.poll() is None}
     names = set().union(*sessions.values()) if sessions else set()
@@ -238,6 +239,8 @@ def launch(name, phase, sessions, parent='', class_name='', port=None):
         script = ROOT / 'FrostvaleHelper.cs'
         env.update(SKUA_FROSTVALE_LEADER=parent, SKUA_FROSTVALE_HELPER_ACCOUNT=name,
                    SKUA_FROSTVALE_HELPER_CLASS=class_name, SKUA_BUTLER_LEADER_PORT=str(port))
+    if leader_pid is not None:
+        env['SKUA_FROSTVALE_LEADER_PID'] = str(leader_pid)
     logfile = CONFIG / 'logs' / ('frostvale_' + slug(name) + ('_helper' if parent else '') + '.log')
     try:
         with logfile.open('a') as output:
@@ -297,6 +300,23 @@ def can_retry(name, phase):
     return (item.get('day') != server_day() or item.get('count', 0) < 2) and time.monotonic() >= retry_after.get(name.casefold(), 0)
 
 
+def external_support(sessions):
+    """Support an explicitly configured leader opened outside this controller."""
+    for entry in OPTIONS.get('external_support', []):
+        leader, name, class_name = entry['leader'], entry['account'], entry['class']
+        if leader.casefold() in jobs or any(j.parent.casefold() == leader.casefold() for j in jobs.values()):
+            continue
+        pid = next((pid for pid, names in sessions.items() if leader.casefold() in names), None)
+        if pid is None or time.monotonic() < retry_after.get(name.casefold(), 0):
+            continue
+        if not eligible_helper(report(name), class_name):
+            continue
+        port = leader_port(SimpleNamespace(name=leader, proc=SimpleNamespace(pid=pid)))
+        if port and launch(name, 'helper', sessions, leader, class_name, port, leader_pid=pid):
+            return True
+    return False
+
+
 def main():
     global last_launch
     if '--status' in sys.argv:
@@ -318,11 +338,12 @@ def main():
     while True:
         refresh_options()
         changed = False
+        live_names = set().union(*active_sessions().values())
         for key, job in list(jobs.items()):
             if key not in jobs:
                 continue
             if job.parent:
-                if job.proc.poll() is not None or job.parent.casefold() not in jobs:
+                if job.proc.poll() is not None or (job.parent.casefold() not in jobs and job.parent.casefold() not in live_names):
                     finish(key, False)
                     changed = True
                 continue
@@ -408,6 +429,8 @@ def main():
                 print('Daily launch did not acquire the freed slot; support restart deferred.', flush=True)
                 time.sleep(3)
                 continue
+            if not launched:
+                launched = external_support(sessions)
             if not launched:
                 # A completed account helps one beneficiary instead of re-farming its own classes.
                 for worker in [j for j in jobs.values() if not j.parent and (j.phase != 'audit' or (j.name.casefold() in PREPARATION and (now - j.started).total_seconds() > 120))]:

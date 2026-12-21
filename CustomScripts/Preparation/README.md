@@ -109,3 +109,12 @@ na próxima decisão de fila, sem fechar sessões ativas; o plano de uma sessão
 já iniciada permanece até sua próxima etapa. Arquivos incompletos/inválidos
 preservam a última configuração válida. Instalar essa versão exigiu uma única
 reconexão dos clientes sob o serviço; sessões externas foram preservadas.
+
+## Apoio a líder externa — 20/12/2026
+
+`external_support` em scheduler.json associa explicitamente Rafaelxbr999 ao
+MrPresident BR (Legion Revenant). Antes o controlador só atribuía ajudantes às
+suas próprias sessões; uma líder aberta por fora permanecia sem apoio. Agora
+resolve o socket da líder viva, abre um único ajudante dentro do teto global e
+vincula seu encerramento ao PID dessa líder. Não reinicia a líder externa nem
+reabre farms concluídos para ocupar vagas. O apoio encerra se a líder sai.
