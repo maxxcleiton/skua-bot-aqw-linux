@@ -11,6 +11,7 @@ public class FakeBot : Skua.Core.Interfaces.IScriptInterface
     public FakeOptions Options { get; } = new();
     public FakeHouse House { get; } = new();
     public FakeSend Send { get; } = new();
+    public FakeQuests Quests { get; } = new();
     public FakeWait Wait { get; } = new();
     public FakeBot() { Map = new FakeMap(Player); }
 }
@@ -28,10 +29,11 @@ public class FakeMap(FakePlayer player)
 {
     public string Name="towerofdoom";
     public int RoomID=178717,JumpCalls,JoinCalls;
-    public bool Loading=false,BlockJumps;
-    public void Jump(string cell,string pad) { JumpCalls++; if (!BlockJumps) { player.Cell=cell;player.Pad=pad; } }
+    public bool Loading=false,BlockJumps,TowerGateRequired;
+    public void Jump(string cell,string pad) { JumpCalls++; if (!BlockJumps && (!TowerGateRequired || FakeRuntime.Bot.Quests.Progress >= 9)) { player.Cell=cell;player.Pad=pad; } }
     public void JoinPacket(string map,string cell,string pad) { JoinCalls++;Name=map.Split('-')[0];RoomID=99;player.Cell=cell;player.Pad=pad; }
 }
+public class FakeQuests { public int Progress,Slot; public void UpdateQuest(int value,int slot) { Progress=value;Slot=slot; } }
 public class FakeCombat { public void Attack(string target) { } public void CancelTarget() { } }
 public class FakeConfig { public T Get<T>(string name) => default!; }
 public class FakeEvents { public event Action<dynamic>? ExtensionPacketReceived; }
@@ -60,6 +62,6 @@ namespace Skua.Core.Interfaces
     {
         public static IScriptInterface Instance => FakeRuntime.Bot;
         bool ShouldExit {get;} FakePlayer Player {get;} FakeMap Map {get;} FakeCombat Combat {get;} FakeConfig Config {get;}
-        FakeEvents Events {get;} FakeOptions Options {get;} FakeHouse House {get;} FakeSend Send {get;} FakeWait Wait {get;}
+        FakeQuests Quests {get;} FakeEvents Events {get;} FakeOptions Options {get;} FakeHouse House {get;} FakeSend Send {get;} FakeWait Wait {get;}
     }
 }

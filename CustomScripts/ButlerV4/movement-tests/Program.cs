@@ -22,3 +22,12 @@ await Move();
 Assert(FakeRuntime.Bot.Map.Name=="charredpath" && FakeRuntime.Bot.Map.RoomID==99 && FakeRuntime.Bot.Player.Cell=="r5","A new leader map must supersede the denied old cell");
 Assert(FakeRuntime.Bot.Map.JoinCalls==1 && FakeRuntime.Bot.Map.JumpCalls==2,"Follower should transfer then jump once to the current cell");
 Console.WriteLine("PASS actual Butler follows the next leader map after an inaccessible old cell");
+
+FakeRuntime.Bot.Map.Name="towerofdoom9";FakeRuntime.Bot.Map.RoomID=123;
+FakeRuntime.Bot.Map.TowerGateRequired=true;FakeRuntime.Bot.Player.Cell="Prison";
+FakeRuntime.Bot.Quests.Progress=0;
+Set("_tcpMap","towerofdoom9");Set("_tcpRoom","123");Set("_tcpCell","r10");Set("_tcpPad","Left");Set("_tcpFullMap","towerofdoom9-1315");
+await Move();
+Assert(FakeRuntime.Bot.Quests.Progress==9 && FakeRuntime.Bot.Quests.Slot==159,"Tower entry must prepare the same progress slot as the official DragonOfTime script");
+Assert(FakeRuntime.Bot.Player.Cell=="r10","Follower must leave Prison and enter the leader boss cell");
+Console.WriteLine("PASS Tower9 access preparation lets the actual Butler reach Dread Fang from Prison");

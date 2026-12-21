@@ -283,6 +283,7 @@ public class Butlerv4
             try
             {
                 if (Bot.ShouldExit) return;
+                PrepareLeaderMap(_tcpMap);
                 if (string.Equals(_tcpMap, Bot.Map?.Name, StringComparison.OrdinalIgnoreCase)
                     && string.Equals(_tcpRoom, Bot.Map?.RoomID.ToString(), StringComparison.Ordinal))
                 {
@@ -320,8 +321,21 @@ public class Butlerv4
     /// Older broadcasters can still be followed with Goto, but do not supply
     /// enough information to enter a locked map directly.
     /// </summary>
+    private void PrepareLeaderMap(string map)
+    {
+        // Mirror DragonOfTime/CoreBots tower entry preparation before direct
+        // JoinPacket/Jump; otherwise the game sends followers to Prison.
+        const string tower = "towerofdoom";
+        if (!map.StartsWith(tower, StringComparison.OrdinalIgnoreCase)) return;
+        string suffix = map[tower.Length..];
+        int floor = 1;
+        if (suffix.Length > 0 && (!int.TryParse(suffix, out floor) || floor < 2 || floor > 10)) return;
+        Bot.Quests.UpdateQuest(floor, 159);
+    }
+
     private bool JoinLeaderMap(string map, string room)
     {
+        PrepareLeaderMap(map);
         if (string.IsNullOrWhiteSpace(map) || map == "unknown"
             || !int.TryParse(room, out int roomId) || roomId <= 0)
             return false;

@@ -45,3 +45,14 @@ O teste mantém a célula antiga inacessível, verifica que a tentativa libera o
 movimento e então muda o líder para outro mapa/célula. O código anterior falha
 nessa regressão; a versão atual passa. A validação no jogo deve conferir a
 posição e o combate e acompanhar as mudanças seguintes, não apenas o login.
+
+## Tower of Doom — 21/12/2026
+
+A equipe terminou os 125 Epic Hydra Fangs da Rafaelxbr999: quest7720 Rend
+concluída em 20/12 às 22h16m47. No estágio Dragon's Will, a líder chegou ao
+Dread Fang em towerofdoom9/r10, mas todos os apoios ficaram em Prison/Right.
+O seguimento por JoinPacket/Map.Jump não executava a preparação de entrada
+usada pelo DragonOfTime/CoreBots. PrepareLeaderMap agora prepara o progresso
+da torre antes do salto, inclusive quando já está na instância correta.
+O teste de movimento inclui um bloqueio de torre que só libera r10 após essa
+preparação. Saltos continuam limitados, sem reintroduzir Core.Jump.
