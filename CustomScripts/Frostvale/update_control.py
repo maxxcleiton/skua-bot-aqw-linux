@@ -92,7 +92,7 @@ def update():
         if report:
             targets = ' | '.join(n + ': ' + ('TEM' if report['targets'].get(n) else 'FALTA') for n in KEYS)
             phase = {'audit': 'conferência', 'seasonal': 'classes sazonais', 'glacial': 'Glacial Berserker'}.get(report['phase'], report['phase'])
-            status = {'running': 'em execução', 'finished': 'etapa concluída', 'interrupted': 'interrompido', 'failed': 'falhou'}.get(report['status'], report['status'])
+            status = {'running': 'em execução', 'finished': 'etapa concluída', 'interrupted': 'interrompido', 'failed': 'falhou', 'waiting_daily': 'aguardando diária'}.get(report['status'], report['status'])
             observed = dt.datetime.fromisoformat(report['observed_at']).astimezone(dt.timezone(dt.timedelta(hours=-3))).strftime('%d/%m/%Y %Hh%M')
             lines += [name + f" — nível {report['level']} — {phase}: {status}", targets, 'Crypto Token: ' + str(report['resources'].get('Crypto Token', 0)) + ' | conferido em ' + observed, '']
             if report.get('preparation_targets'):
