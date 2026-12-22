@@ -1,5 +1,5 @@
 FROSTVALE — CONTROLE ATUAL DAS CONTAS
-Atualizado: 21/12/2026 13h56 (Maceió)
+Atualizado: 22/12/2026 14h38 (Maceió)
 
 Army/NSoD pausado; supervisor do Army desativado.
 Fila: até 6 contas online, com até 4 farms e ajudantes Butler. Inventário e banco conferidos antes de farmar.
@@ -17,47 +17,47 @@ Equipamentos: Archfiend DeathLord: TEM | Hollowborn Reaper's Scythe: TEM | Cape 
 Forge desbloqueados: Forge Weapon, Lacerate, Smite, Praxis, Forge Cape, Absolution, Vainglory, Forge Helm, Vim, Examen, Anima, Pneuma
 Forge pendentes: Valiance, Elysium, Penitence
 
-Max Cleiton — nível 100 — preparation: em execução
+Max Cleiton — nível 100 — preparation: etapa concluída
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
-Crypto Token: 0 | conferido em 21/12/2026 13h55
+Crypto Token: 0 | conferido em 22/12/2026 00h23
 
-Preparação: ArchPaladin: TEM | Dragon of Time: TEM | Forge Helm: TEM | Vim: TEM | Examen: TEM | Anima: TEM | Pneuma: TEM | Forge Cape: TEM | Absolution: TEM | Vainglory: FALTA
+Preparação: ArchPaladin: TEM | Dragon of Time: TEM | Forge Helm: TEM | Vim: TEM | Examen: TEM | Anima: TEM | Pneuma: TEM | Forge Cape: TEM | Absolution: TEM | Vainglory: TEM
 
-CorsairMarineer — nível 100 — conferência: etapa concluída
+CorsairMarineer — nível 100 — preparation: etapa concluída
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
-Crypto Token: 0 | conferido em 21/12/2026 13h27
+Crypto Token: 0 | conferido em 22/12/2026 08h45
 
-Preparação: ArchPaladin: TEM | Dragon of Time: TEM | Forge Helm: TEM | Vim: TEM | Examen: TEM | Anima: TEM | Pneuma: TEM | Forge Cape: TEM | Absolution: TEM | Vainglory: FALTA
+Preparação: ArchPaladin: TEM | Dragon of Time: TEM | Forge Helm: TEM | Vim: TEM | Examen: TEM | Anima: TEM | Pneuma: TEM | Forge Cape: TEM | Absolution: TEM | Vainglory: TEM
 
 Ashanyaa — nível 100 — classes sazonais: etapa concluída
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
 Crypto Token: 0 | conferido em 18/12/2026 08h43
 
-Anonymous3301 — nível 100 — conferência: etapa concluída
+Anonymous3301 — nível 100 — preparation: etapa concluída
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
-Crypto Token: 0 | conferido em 21/12/2026 13h27
+Crypto Token: 0 | conferido em 22/12/2026 13h09
 
-Preparação: ArchPaladin: TEM | Forge Helm: TEM | Vim: TEM | Examen: TEM | Anima: TEM | Pneuma: TEM | Forge Cape: TEM | Absolution: TEM | Vainglory: FALTA
+Preparação: ArchPaladin: TEM | Forge Helm: TEM | Vim: TEM | Examen: TEM | Anima: TEM | Pneuma: TEM | Forge Cape: TEM | Absolution: TEM | Vainglory: TEM
 
-rafaelxbr999 — nível 100 — preparation: em execução
+rafaelxbr999 — nível 100 — preparation: etapa concluída
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
-Crypto Token: 0 | conferido em 21/12/2026 13h55
+Crypto Token: 0 | conferido em 22/12/2026 14h38
 
-Preparação: Hollowborn Reaper's Scythe: TEM | Archfiend DeathLord: TEM | StoneCrusher: TEM | ArchPaladin: TEM | Lord of Order: FALTA | Dragon of Time: TEM | Forge Helm: FALTA | Vim: FALTA | Examen: FALTA | Anima: FALTA | Pneuma: FALTA | Forge Cape: FALTA | Absolution: FALTA
+Preparação: Hollowborn Reaper's Scythe: TEM | Archfiend DeathLord: TEM | StoneCrusher: TEM | ArchPaladin: TEM | Lord of Order: FALTA | Dragon of Time: TEM | Forge Helm: TEM | Vim: TEM | Examen: TEM | Anima: TEM | Pneuma: TEM | Forge Cape: TEM | Absolution: TEM
 
 Equipamentos: Archfiend DeathLord: TEM | Hollowborn Reaper's Scythe: TEM | Cape of Awe: FALTA | Dark Star Cape: TEM | Necrotic Sword of Doom: FALTA
-Forge desbloqueados: nenhum dos conferidos
-Forge pendentes: Forge Weapon, Lacerate, Smite, Praxis, Valiance, Elysium, Forge Cape, Absolution, Vainglory, Penitence, Forge Helm, Vim, Examen, Anima, Pneuma
+Forge desbloqueados: Forge Cape, Forge Helm, Vim, Examen, Anima, Pneuma
+Forge pendentes: Forge Weapon, Lacerate, Smite, Praxis, Valiance, Elysium, Absolution, Vainglory, Penitence
 
-rafaelx99 — nível 100 — preparation: em execução
+rafaelx99 — nível 100 — preparation: etapa concluída
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
-Crypto Token: 0 | conferido em 21/12/2026 13h55
+Crypto Token: 0 | conferido em 22/12/2026 07h37
 
-Preparação: Hollowborn Reaper's Scythe: TEM | Archfiend DeathLord: TEM | StoneCrusher: TEM | ArchPaladin: TEM | Lord of Order: TEM | Legion Revenant: TEM | Forge Helm: FALTA | Vim: FALTA | Examen: FALTA | Anima: FALTA | Pneuma: FALTA | Forge Cape: FALTA | Absolution: FALTA
+Preparação: Hollowborn Reaper's Scythe: TEM | Archfiend DeathLord: TEM | StoneCrusher: TEM | ArchPaladin: TEM | Lord of Order: TEM | Legion Revenant: TEM | Forge Helm: TEM | Vim: TEM | Examen: TEM | Anima: TEM | Pneuma: TEM | Forge Cape: TEM | Absolution: TEM
 
 Equipamentos: Archfiend DeathLord: TEM | Hollowborn Reaper's Scythe: TEM | Cape of Awe: FALTA | Dark Star Cape: TEM | Necrotic Sword of Doom: FALTA
-Forge desbloqueados: nenhum dos conferidos
-Forge pendentes: Forge Weapon, Lacerate, Smite, Praxis, Valiance, Elysium, Forge Cape, Absolution, Vainglory, Penitence, Forge Helm, Vim, Examen, Anima, Pneuma
+Forge desbloqueados: Forge Cape, Forge Helm, Vim, Examen, Anima, Pneuma
+Forge pendentes: Forge Weapon, Lacerate, Smite, Praxis, Valiance, Elysium, Absolution, Vainglory, Penitence
 
 Little_mett — nível 100 — conferência: etapa concluída
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
@@ -67,21 +67,21 @@ Equipamentos: Archfiend DeathLord: TEM | Hollowborn Reaper's Scythe: TEM | Cape 
 Forge desbloqueados: Forge Weapon, Lacerate, Smite, Praxis, Valiance, Elysium, Forge Cape, Absolution, Vainglory, Penitence, Forge Helm, Vim, Examen, Anima, Pneuma
 Forge pendentes: nenhum dos conferidos
 
-The Borges Warrion — nível 100 — preparation: em execução
+The Borges Warrion — nível 100 — preparation: etapa concluída
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
-Crypto Token: 3 | conferido em 21/12/2026 13h28
+Crypto Token: 3 | conferido em 22/12/2026 00h25
 
-Preparação: Forge Helm: TEM | Vim: TEM | Examen: TEM | Anima: TEM | Pneuma: TEM | Forge Cape: TEM | Absolution: TEM | Vainglory: FALTA
+Preparação: Forge Helm: TEM | Vim: TEM | Examen: TEM | Anima: TEM | Pneuma: TEM | Forge Cape: TEM | Absolution: TEM | Vainglory: TEM
 
 Equipamentos: Archfiend DeathLord: TEM | Hollowborn Reaper's Scythe: TEM | Cape of Awe: TEM | Dark Star Cape: TEM | Necrotic Sword of Doom: FALTA
 Forge desbloqueados: Forge Weapon, Lacerate, Smite, Praxis, Forge Cape, Absolution, Forge Helm, Vim, Examen, Anima, Pneuma
 Forge pendentes: Valiance, Elysium, Vainglory, Penitence
 
-LeesDragon Prime — nível 100 — conferência: etapa concluída
+LeesDragon Prime — nível 100 — preparation: etapa concluída
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
-Crypto Token: 8 | conferido em 21/12/2026 13h27
+Crypto Token: 8 | conferido em 22/12/2026 11h43
 
-Preparação: ArchPaladin: TEM | Forge Helm: TEM | Vim: TEM | Examen: TEM | Anima: TEM | Pneuma: TEM | Forge Cape: TEM | Absolution: TEM | Vainglory: FALTA
+Preparação: ArchPaladin: TEM | Forge Helm: TEM | Vim: TEM | Examen: TEM | Anima: TEM | Pneuma: TEM | Forge Cape: TEM | Absolution: TEM | Vainglory: TEM
 
 Bella of Worlds — nível 100 — preparation: etapa concluída
 Northlands Monk: TEM | Frostval Barbarian: TEM | Glacial Berserker: TEM
