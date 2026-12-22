@@ -2,6 +2,9 @@
 name: Bengt member progression
 description: Obtain missing BeastMaster, King's Echo and Lich with explicit dungeon equipment.
 */
+//cs_include /home/max/Skua-Linux/CustomScripts/Member/BengtProgression/vendor/InfernalArena.cs
+//cs_include /home/max/Skua-Linux/CustomScripts/Member/BengtProgression/vendor/InfernalArenaMerge.cs
+//cs_include /home/max/Skua-Linux/CustomScripts/Member/BengtProgression/vendor/Grimgaol.cs
 //cs_include /home/max/Skua-Linux/CustomScripts/Member/BengtProgression/vendor/BeastMaster[Mem].cs
 //cs_include /home/max/Skua-Linux/CustomScripts/Member/BengtProgression/vendor/KingsEcho.cs
 //cs_include /home/max/Skua-Linux/CustomScripts/Member/BengtProgression/vendor/Lich.cs

@@ -136,3 +136,28 @@ A coleta ainda está em execução. O retorno real das alts permanece pendente a
 a ordem de retirar os quatro clientes temporários, retomar Lich e só então
 reativar Frostvale passou no teste isolado de conclusão. O controlador finito
 permanece ativo para executar essa transição sem depender desta conversa.
+
+
+## Arena Infernal e retomada da Lich — 22/12/2026
+
+Cervus Malus ficou na quest9374 desde11h26, com o protótipo forçando AP.
+A arena é individual (regra oficial Artix: https://www.aq.com/gamedesignnotes/aqw-8sept23-infernalarena-9297),
+portanto não tentar colocar alts nessa instância. Cópias protegidas de
+InfernalArena, InfernalArenaMerge e Grimgaol entram primeiro no wrapper,
+preservando-as de updates oficiais e da deduplicação por nome dos includes.
+
+- Cervus: VDK com SmartEnhance/Ravenous. Abate e missão confirmados às15h40m32,
+  cerca de64s após início da luta corrigida (antes, mais de4h sem concluir).
+- Key: VHL em modo Def, Health Vamp, helm Healer sem penalidade Forge e
+  Absolution. Primeira configuração Atk/Anima não sustentou; configuração
+  Def concluiu às15h49m23,231,9s e2 mortes. O HP máximo chegou a5160.
+- Scythe: LoO com Health Vamp, evitando o problema de acerto da lâmina.
+- Coleta no merge reutiliza as mesmas configurações; Duo usa VDK.
+- Grimgaol reaplica CheckConfig depois dos pré-requisitos: arena modifica
+  o mesmo equipamento que o dungeon exige (inclusive a arma Elysium).
+
+Os três combates de história têm limite de10min e estado em
+`~/.config/Skua/member_state/infernal-arena.json`. Não confundir esse relógio
+com o estado global da classe: Lich só conclui com posse confirmada e rank10.
+Validação: scripts reais compilaram no cliente; quests9374 e9375 concluídas
+no servidor. Coleta/Grimgaol/Lich continuam sendo acompanhados nesta execução.
