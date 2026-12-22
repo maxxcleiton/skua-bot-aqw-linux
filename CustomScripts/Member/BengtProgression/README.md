@@ -38,3 +38,27 @@ Teste do wrapper C# real, com jogo simulado e configuração temporária isolada
 Requer o cliente já compilado (referência à Newtonsoft.Json.dll dele). Verifica
 que falha/interrupção das dailies não gera confirmação e que estoque
 interrompido depois não apaga a prova de dailies concluídas.
+
+## MoreSkulls sem progresso — diagnóstico de 22/12/2026
+
+A Bengt não progredia no Nicto's Necronomicon: o início da coleta continuava
+0/66 Pristine Skulls. Amostra real de08h46–09h20: 32 mortes, 31 recuperações
+grandes de HP do boss; HP entre625691 e666321, sem abate. Repetir
+isCompletedBefore(10288) nos logs não demonstrava progresso.
+
+O protótipo oficial usado entrava no retângulo anunciado por zoneSet A/B,
+que é a área perigosa do Colossal Vordred. Também selecionava a quest inicial
+10287 com base na conclusão da repetível10288, em vez da própria10287.
+Cópias protegidas em vendor/MoreSkullsBoss.cs e ColossalWaresMerge.cs são usadas
+pelo Lich.cs próprio; não altera arquivos oficiais nem os farms das alts.
+
+A versão própria sai da área perigosa sem espera bloqueante por morte do boss,
+pausa skills durante Noxious Decay (cura convertida em dano) e seleciona10289
+para member após concluir10287. Não repete os pré-requisitos de guerra já
+concluídos. Telemetria a cada5s em member_state/moreskulls.json mostra skulls,
+pristine, mortes, entregas, HP e idade do último progresso. Dez minutos sem
+material/quest nova encerram com erro explícito, em vez de um loop indefinido.
+
+Teste de regras: dotnet run --project moreskulls-tests/RulesTests.csproj.
+Cobre passagem da quest inicial à repetível member/free, áreas A/B alternadas
+e construtor público exigido pelo descobridor de opções do Skua.
