@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from unittest.mock import MagicMock
 
 import run_bengt_support as support
 
@@ -38,6 +39,37 @@ class SupportRecoveryTests(unittest.TestCase):
                     support.main()
             self.assertEqual(unit.call_args.args, ('start', 'skua-frostvale.service'))
             self.assertEqual(support.read(queue / 'runner-attempts.state')['alt|preparation']['count'], 1)
+
+    def test_completion_retires_team_before_resuming_lich_and_farms(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            state = root / 'member_state'
+            (state / 'support').mkdir(parents=True)
+            (root / 'logs').mkdir()
+            queue = root / 'frostvale_state'
+            queue.mkdir()
+            accounts = {name: {'Password': 'dummy'} for name, _ in support.TEAM}
+            (root / 'Skua.settings.json').write_text(support.json.dumps({'manager': {'ManagedAccounts': accounts}}))
+            for name, _ in support.TEAM:
+                slug = ''.join(c if c.isalnum() else '_' for c in name.lower())
+                (state / 'support' / (slug + '.json')).write_text('{"map":"moreskulls","cell":"r2"}')
+            (state / 'moreskulls.json').write_text('{"status":"finished","pristine":66}')
+            events = []
+            processes = [MagicMock() for _ in range(len(support.TEAM) + 1)]
+            for process in processes:
+                process.poll.return_value = None
+            with patch.object(support, 'CONFIG', root), patch.object(support, 'STATE', state), \
+                    patch.object(support, 'bounded_launch', side_effect=processes), \
+                    patch.object(support, 'fresh', return_value=True), \
+                    patch.object(support.time, 'sleep'), patch.object(support.signal, 'signal'), \
+                    patch.object(support, 'stop_group', side_effect=lambda proc: events.append(('retire', proc))), \
+                    patch.object(support, 'unit', side_effect=lambda *args: events.append(args)):
+                self.assertEqual(support.main(), 0)
+            retired = [event[1] for event in events if event[0] == 'retire']
+            self.assertCountEqual(retired, processes)
+            last_retirement = max(i for i, event in enumerate(events) if event[0] == 'retire')
+            self.assertLess(last_retirement, events.index(('start', 'skua-bengt-progression.service')))
+            self.assertEqual(events[-1], ('start', 'skua-frostvale.service'))
 
 
 if __name__ == '__main__':

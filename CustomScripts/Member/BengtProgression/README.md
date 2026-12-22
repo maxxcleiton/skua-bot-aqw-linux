@@ -94,8 +94,8 @@ Não iniciar outra campanha simultânea: há lock exclusivo e limite de sessões
 `SKUA_BENGT_RESUME_PHASE=lich` permite retomar sem repetir as etapas de classes
 já confirmadas no relatório, preservando a verificação viva de posse no wrapper.
 Teste de recuperação: `python3 -m unittest discover -s CustomScripts/Member/BengtProgression -p test_bengt_support.py`
-(3 testes: perfil de credenciais existente, conclusão antiga rejeitada e retomada
-da fila em falha de startup).
+(4 testes: perfil de credenciais existente, conclusão antiga rejeitada, retomada
+da fila em falha de startup e ordem de encerramento/retomada após sucesso simulado).
 
 A primeira preparação com cinco ajudantes encerrou às10h18 pelo timeout de5min,
 antes de todos confirmarem r2. Retomada da fila confirmada no journal; nenhum
@@ -123,3 +123,16 @@ pela fila anterior (fallback do perfil MrPresident BR), sem expor senhas.
 Credenciais são conferidas antes de interromper farms. A inicialização paralela
 do líder aguarda uma confirmação exclusiva da campanha em support-ready.txt,
 impedindo um arquivo antigo de liberar combate sem a equipe pronta.
+
+### Validação viva do grupo de quatro
+
+Às10h34m38 iniciou a coleta; às10h34m52 a Bengt concluiu10287, que estava
+travada. Às10h36m37 o relatório novo confirmou8/66 Pristine Skulls,6 skulls
+temporários,5 entregas (incluindo a missão inicial) e **zero mortes da Bengt**
+nessa execução. VDK, LR, LoO e AP confirmados na mesma MoreSkulls-1317,
+instância371981, servidor Twig. Antes:0/66 após a amostra de34min e32 mortes.
+
+A coleta ainda está em execução. O retorno real das alts permanece pendente até66;
+a ordem de retirar os quatro clientes temporários, retomar Lich e só então
+reativar Frostvale passou no teste isolado de conclusão. O controlador finito
+permanece ativo para executar essa transição sem depender desta conversa.
