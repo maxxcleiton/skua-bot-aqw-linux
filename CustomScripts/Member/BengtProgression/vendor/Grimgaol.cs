@@ -205,13 +205,13 @@ public class Grimgaol
         // Skip Enhancements
         new Option<bool>("SkipEnhancements", "Skip Item Enhancing", "If enabled, will not enhance items for the run (this doesnt mean skip enhancements you dont have... these enhancements are **VERY** important).", false ),
         new Option<bool>( "RoomTimers", "Time each room?", "If enabled, this will log the time for each room into chat/the Logs > scripts tab.", false ),
-        
+
         // Helms
         new Option<string>("ForgeHelm", "Helm: Forge", "insert Name of your Forge Helm"),
         new Option<string>("WizHelm", "Helm: Wizard", "insert Name of your Wizard Helm"),
         new Option<string>("HealerHelm", "Helm: HealerHelm", "insert Name of your HealerHelm Helm"),
 
-        //Weapons       
+        //Weapons
         new Option<string>("Elysium", "Weapon: Elysium", "insert Name of your Elysium Weapon"),
 
         // Capes
@@ -434,7 +434,7 @@ public class Grimgaol
             if (Bot.Player != null)
                 switch (Bot.Player.Cell)
                 {
-                    // Grimskull? 
+                    // Grimskull?
                     case "Enter":
                         RKE(Bot.Player.Cell);
                         RecordSplit("Enter — Grimskull?");
@@ -445,7 +445,7 @@ public class Grimgaol
                         }
                         break;
 
-                    // Grim Bomb  
+                    // Grim Bomb
                     case "r2":
                         if (!Core.CheckInventory(legionrevenant))
                             RDoT(Bot.Player.Cell);
@@ -458,7 +458,7 @@ public class Grimgaol
                         }
                         break;
 
-                    // Empress Angler 
+                    // Empress Angler
                     case "r3":
                         R3();
                         RecordSplit("r3 — Empress Angler");
@@ -469,7 +469,7 @@ public class Grimgaol
                         }
                         break;
 
-                    // Treasure Chest 
+                    // Treasure Chest
                     case "r4":
                         RDoT(Bot.Player.Cell);
                         RecordSplit("r4 — Treasure Chest");
@@ -480,7 +480,7 @@ public class Grimgaol
                         }
                         break;
 
-                    // Reinforced Shelleton  
+                    // Reinforced Shelleton
                     case "r5":
                         if (Core.CheckInventory(legionrevenant))
                             RLR(Bot.Player.Cell);
@@ -493,7 +493,7 @@ public class Grimgaol
                         }
                         break;
 
-                    // Fell Statue 
+                    // Fell Statue
                     case "r6":
                         RDoT(Bot.Player.Cell);
                         RecordSplit("r6 — Fell Statue");
@@ -504,7 +504,7 @@ public class Grimgaol
                         }
                         break;
 
-                    // Emperor Angler 
+                    // Emperor Angler
                     case "r7":
                         RDoT(Bot.Player.Cell);
                         RecordSplit("r7 — Emperor Angler");
@@ -515,7 +515,7 @@ public class Grimgaol
                         }
                         break;
 
-                    // Treasure Chest 
+                    // Treasure Chest
                     case "r8":
                         RDoT(Bot.Player.Cell);
                         RecordSplit("r8 — Treasure Chest");
@@ -526,7 +526,7 @@ public class Grimgaol
                         }
                         break;
 
-                    // Rick, Grim Soldier 
+                    // Rick, Grim Soldier
                     case "r9":
                         RDoT(Bot.Player.Cell);
                         RecordSplit("r9 — Rick, Grim Soldier");
@@ -537,7 +537,7 @@ public class Grimgaol
                         }
                         break;
 
-                    // Mechro Lich + Rampaging Cyborg  
+                    // Mechro Lich + Rampaging Cyborg
                     case "r10":
                         R10();
                         RecordSplit("r10 — Mechro Lich + Cyborg");
@@ -548,7 +548,7 @@ public class Grimgaol
                         }
                         break;
 
-                    // Mechabinky & Raxborg 
+                    // Mechabinky & Raxborg
                     case "r11":
                         RKE(Bot.Player.Cell);
                         RecordSplit($"r11 — Mechabinky &amp; Raxborg");
@@ -559,7 +559,7 @@ public class Grimgaol
                         }
                         break;
 
-                    // Grimskull 
+                    // Grimskull
                     case "r12":
                         RKE(Bot.Player.Cell);
                         RecordSplit("r12 — Grimskull (Final Boss)");
@@ -772,7 +772,7 @@ public class Grimgaol
                 continue;
             }
 
-            //aura check 
+            //aura check
             bool hasConcealedBlade = Bot.Player.HasTarget && Bot.Target?.Auras.Any(x => x != null && x.Name == "Concealed Blade") == true;
             bool hasBottomFeeder = Bot.Player.HasTarget && Bot.Target?.Auras.Any(x => x != null && x.Name == "Bottom Feeder") == true;
             if (hasConcealedBlade && !hasBottomFeeder)

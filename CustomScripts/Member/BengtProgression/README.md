@@ -151,7 +151,8 @@ preservando-as de updates oficiais e da deduplicação por nome dos includes.
 - Key: VHL em modo Def, Health Vamp, helm Healer sem penalidade Forge e
   Absolution. Primeira configuração Atk/Anima não sustentou; configuração
   Def concluiu às15h49m23,231,9s e2 mortes. O HP máximo chegou a5160.
-- Scythe: LoO com Health Vamp, evitando o problema de acerto da lâmina.
+- Scythe: LoO com Health Vamp. Quest9376 concluída às15h51m59 em129,3s,
+  zero mortes; evita o problema de acerto da lâmina.
 - Coleta no merge reutiliza as mesmas configurações; Duo usa VDK.
 - Grimgaol reaplica CheckConfig depois dos pré-requisitos: arena modifica
   o mesmo equipamento que o dungeon exige (inclusive a arma Elysium).
@@ -161,3 +162,7 @@ Os três combates de história têm limite de10min e estado em
 com o estado global da classe: Lich só conclui com posse confirmada e rank10.
 Validação: scripts reais compilaram no cliente; quests9374 e9375 concluídas
 no servidor. Coleta/Grimgaol/Lich continuam sendo acompanhados nesta execução.
+
+A preparação compartilhada para o merge precisa religar Bot.Skills.Start após
+carregar a rotação. Sem isso, o HuntMonster genérico fica só no ataque automático.
+Correção aplicada e recompilada no cliente, mantendo as quests da arena concluídas.

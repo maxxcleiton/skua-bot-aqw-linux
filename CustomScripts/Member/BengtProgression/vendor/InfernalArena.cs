@@ -120,7 +120,7 @@ public class InfernalArena
         #region Fuck these guys
 
 
-        // Reviled Returner 9373        
+        // Reviled Returner 9373
         Core.Logger("Boss: [Deadly Duo]");
         Story.KillQuest(9373, "infernalarena", "Deadly Duo");
 
@@ -170,6 +170,7 @@ public class InfernalArena
         if (!Bot.Player.InCombat) Bot.Player.Rest(true);
         Bot.Skills.LoadAdvanced(className, false, className == "Void Highlord" || className == "Verus DoomKnight"
             ? Skua.Core.Models.Skills.ClassUseMode.Def : Skua.Core.Models.Skills.ClassUseMode.Base);
+        Bot.Skills.Start();
     }
 
     private void Fight(int quest, string monster, string className, string cell, WeaponSpecial? weapon = null)
