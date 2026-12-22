@@ -166,3 +166,21 @@ no servidor. Coleta/Grimgaol/Lich continuam sendo acompanhados nesta execução.
 A preparação compartilhada para o merge precisa religar Bot.Skills.Start após
 carregar a rotação. Sem isso, o HuntMonster genérico fica só no ataque automático.
 Correção aplicada e recompilada no cliente, mantendo as quests da arena concluídas.
+
+
+### Na'al e observabilidade da fila
+
+O merge também pede Champion's Seal x1. Na'al foi concluído às16h09m07:
+122,8s,1 morte, selo x1 confirmado e vida3245/3245. VHL com Health Vamp,
+Anima/Penitence e rotação `1 | 2 | 4`: não usar Unshackle durante as fases de
+DoT, pois ele retira a defesa de Shackle. O estoque existente de Potent
+Revitalize Elixir foi reutilizado; não presumir buff ativo só por equipar.
+`BengtNaalFarm.cs` permite fazer somente esse requisito sem carregar Grimgaol.
+A missão9377 é aceita e concluída juntamente da coleta do selo.
+
+O wrapper agora publica `member_state/bengt-live.json` a cada10s: mapa/célula,
+classe, HP/maxHP, alvo/HP, timer de skills, rank/REP Grimskull Trolling e posse/CP
+da Lich. Consultar esse arquivo junto do estado da unit; o bengt.json anterior
+só indicava início/fim da etapa e ficava horas com timestamp antigo. O monitor
+é cancelado no finally e não pode impedir a limpeza se a leitura falhar.
+Relatório vivo foi validado no cliente às16h17; REP inicial ainda0.

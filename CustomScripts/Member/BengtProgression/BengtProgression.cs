@@ -15,12 +15,15 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
 
 public class BengtProgression
 {
     public bool DontPreconfigure = true;
     public string OptionsStorage = "BengtMemberProgression";
     public List<IOption> Options = new Grimgaol().Options;
+    private readonly object liveLock = new();
     private static readonly string[] Targets = { "BeastMaster", "King's Echo", "Lich" };
     private static bool Owns(IScriptInterface bot, string name) => bot.Inventory.Items.Concat(bot.Bank.Items)
         .Any(i => string.Equals(i.Name, name, StringComparison.OrdinalIgnoreCase));
@@ -31,6 +34,7 @@ public class BengtProgression
         string phase = Environment.GetEnvironmentVariable("SKUA_BENGT_MEMBER_PHASE") ?? "beastmaster";
         string target = phase == "beastmaster" ? "BeastMaster" : phase == "kings_echo" ? "King's Echo" : phase == "lich" ? "Lich" : throw new InvalidOperationException("Unknown phase");
         string status = "running", error = "";
+        using var monitor = new CancellationTokenSource();
         try
         {
             core.SetOptions();
@@ -42,6 +46,13 @@ public class BengtProgression
             core.PrivateRoomNumber = 1317;
             core.BankingBlackList.AddRange(Targets);
             Save(bot, phase, status, error);
+            _ = Task.Run(async () => {
+                while (!monitor.IsCancellationRequested && !bot.ShouldExit)
+                {
+                    try { SaveLive(bot, phase, "running"); } catch { }
+                    try { await Task.Delay(10000, monitor.Token); } catch (OperationCanceledException) { break; }
+                }
+            });
             core.Logger("BENGT MEMBER: " + phase);
             if (!Owns(bot, target))
             {
@@ -65,8 +76,36 @@ public class BengtProgression
             else status = "finished";
         }
         catch (Exception ex) { status = "failed"; error = ex.Message; throw; }
-        finally { Save(bot, phase, status, error); core.SetOptions(false); }
+        finally
+        {
+            monitor.Cancel();
+            try { SaveLive(bot, phase, status); } catch { }
+            Save(bot, phase, status, error);
+            core.SetOptions(false);
+        }
     }
+    private void SaveLive(IScriptInterface bot, string phase, string status)
+    {
+        lock (liveLock)
+        {
+            string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Skua", "member_state");
+            Directory.CreateDirectory(dir);
+            var rep = bot.Reputation.FactionList.FirstOrDefault(f => f.Name == "Grimskull Trolling");
+            var lich = bot.Inventory.Items.Concat(bot.Bank.Items).FirstOrDefault(i => i.Name == "Lich");
+            var target = bot.Player.Target;
+            string path = Path.Combine(dir, "bengt-live.json");
+            File.WriteAllText(path + ".tmp", JsonConvert.SerializeObject(new {
+                observed_at = DateTimeOffset.UtcNow.ToString("O"), phase, status,
+                map = bot.Map.FullName, cell = bot.Player.Cell, class_name = bot.Player.CurrentClass?.Name,
+                hp = bot.Player.Health, max_hp = bot.Player.MaxHealth, boss = target?.Name, boss_hp = target?.HP,
+                skills_running = bot.Skills.TimerRunning, grimskull_rank = rep?.Rank ?? 0,
+                grimskull_total_rep = rep?.TotalRep ?? 0, grimskull_rank_rep = rep?.Rep ?? 0,
+                lich_owned = lich != null, lich_class_points = lich?.Quantity ?? 0
+            }, Formatting.Indented));
+            File.Move(path + ".tmp", path, true);
+        }
+    }
+
     private static void ConfigureDungeon(IScriptInterface bot)
     {
         var items = bot.Inventory.Items.Concat(bot.Bank.Items).Where(i => !i.Upgrade)

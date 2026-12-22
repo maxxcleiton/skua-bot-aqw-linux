@@ -153,6 +153,8 @@ public class InfernalArena
         }
         #endregion Fuck these guysa
     }
+    public void FarmNaal(string item, int quantity) => Fight(9377, "Na'al", "Void Highlord", "r24", WeaponSpecial.Health_Vamp, item, quantity);
+
     public void PrepareCombat(string className, WeaponSpecial? weapon = null, bool trueDamage = false)
     {
         Bot.Skills.Stop();
@@ -167,18 +169,42 @@ public class InfernalArena
             if (cape != null && Core.isCompletedBefore(8743, log: false))
                 Adv.EnhanceItem(cape.Name, EnhancementType.Lucky, cSpecial: CapeSpecial.Absolution, logging: true);
         }
+        if (!trueDamage && className == "Void Highlord" && weapon == WeaponSpecial.Health_Vamp)
+        {
+            var cape = Bot.Inventory.Items.FirstOrDefault(i => i.Equipped && i.Category.ToString() == "Cape");
+            if (cape != null && Core.isCompletedBefore(8822, log: false))
+                Adv.EnhanceItem(cape.Name, EnhancementType.Lucky, cSpecial: CapeSpecial.Penitence, logging: true);
+        }
         if (!Bot.Player.InCombat) Bot.Player.Rest(true);
         Bot.Skills.LoadAdvanced(className, false, className == "Void Highlord" || className == "Verus DoomKnight"
             ? Skua.Core.Models.Skills.ClassUseMode.Def : Skua.Core.Models.Skills.ClassUseMode.Base);
+        // Never remove Shackle's defence via Unshackle during Na'al's lethal DoTs.
+        if (!trueDamage && className == "Void Highlord" && weapon == WeaponSpecial.Health_Vamp)
+            Bot.Skills.LoadAdvanced("1 | 2 | 4");
         Bot.Skills.Start();
     }
 
-    private void Fight(int quest, string monster, string className, string cell, WeaponSpecial? weapon = null)
+    private void Fight(int quest, string monster, string className, string cell, WeaponSpecial? weapon = null, string? item = null, int quantity = 1)
     {
-        if (Core.isCompletedBefore(quest)) return;
+        bool storyDone = Core.isCompletedBefore(quest);
+        if (item == null && storyDone) return;
+        if (item != null && Core.CheckInventory(item, quantity)) return;
         if (!Core.CheckInventory(className)) throw new InvalidOperationException("Missing class: " + className);
         PrepareCombat(className, weapon, quest == 9375);
-        Core.EnsureAccept(quest);
+        if (!storyDone) Core.EnsureAccept(quest);
+        if (item != null) Core.AddDrop(item);
+        if (quest == 9377)
+        {
+            const string elixir = "Potent Revitalize Elixir";
+            Core.BankingBlackList.Add(elixir);
+            if (!Core.CheckInventory(elixir, 10)) Adv.BuyItem("alchemyacademy", 2036, elixir, 10, shopItemID: 8642);
+            if (Core.CheckInventory(elixir, 1))
+            {
+                Bot.Inventory.EquipItem(elixir);
+                if (Bot.Inventory.IsEquipped(elixir)) Core.UsePotion();
+                Core.Logger("BENGT_NAAL: Revitalize equipped/used; remaining=" + Bot.Inventory.GetQuantity(elixir));
+            }
+        }
         Core.Join("infernalarena", cell, "Left");
         DateTime started = DateTime.UtcNow, nextReport = DateTime.MinValue;
         int deaths = 0; bool alive = true;
@@ -191,7 +217,9 @@ public class InfernalArena
                 observed_at = DateTimeOffset.UtcNow.ToString("O"), quest, monster, status, class_name = Bot.Player.CurrentClass?.Name,
                 hp = Bot.Player.Health, max_hp = Bot.Player.MaxHealth, boss_hp = Bot.Player.Target?.HP ?? 0, deaths,
                 elapsed_s = (DateTime.UtcNow-started).TotalSeconds, map = Bot.Map.FullName, cell = Bot.Player.Cell,
-                contrarium = Bot.Self.HasActiveAura("Contrarium")
+                item, item_quantity = item == null ? 0 : Bot.Inventory.GetQuantity(item), target_quantity = quantity, skills_running = Bot.Skills.TimerRunning,
+                contrarium = Bot.Self.HasActiveAura("Contrarium"),
+                auras = quest == 9377 ? Bot.Self.Auras.Select(a => a.Name).ToArray() : Array.Empty<string>()
             }, Formatting.Indented));
             File.Move(path + ".tmp", path, true);
         }
@@ -210,7 +238,8 @@ public class InfernalArena
             if (Bot.Player.Cell != cell) Bot.Map.Jump(cell, "Left");
             if (!Bot.Skills.TimerRunning) Bot.Skills.Start();
             if (!Bot.Player.HasTarget) Bot.Combat.Attack(monster);
-            if (Bot.Quests.CanCompleteFullCheck(quest) && Core.EnsureComplete(quest))
+            if (!storyDone && Bot.Quests.CanCompleteFullCheck(quest) && Core.EnsureComplete(quest)) storyDone = true;
+            if ((item == null && storyDone) || (item != null && Bot.Inventory.GetQuantity(item) >= quantity))
             { Report("finished"); Core.Logger($"BENGT_ARENA_DONE: {monster}; seconds={(DateTime.UtcNow-started).TotalSeconds:F1}; deaths={deaths}"); return; }
             if (DateTime.UtcNow >= nextReport) { Report("running"); nextReport = DateTime.UtcNow.AddSeconds(5); }
             Bot.Sleep(300);
