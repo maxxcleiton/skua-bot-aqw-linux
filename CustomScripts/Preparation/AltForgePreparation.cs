@@ -2,8 +2,12 @@
 //cs_include Scripts/CoreBots.cs
 //cs_include Scripts/CoreFarms.cs
 //cs_include Scripts/CoreAdvanced.cs
+//cs_include Scripts/CoreStory.cs
 //cs_include Scripts/Good/GearOfAwe/CoreAwe.cs
 //cs_include Scripts/Story/LordsofChaos/Core13LoC.cs
+//cs_include Scripts/Story/SepulchureSaga/CoreSepulchure.cs
+//cs_include Scripts/Story/Yokai.cs
+//cs_include Scripts/Legion/YamiNoRonin/CoreYnR.cs
 //cs_include Scripts/Other/Armor/FireChampionsArmor.cs
 //cs_include Scripts/Chaos/EternalDrakathSet.cs
 //cs_include Scripts/Evil/SepulchuresOriginalHelm.cs
@@ -18,6 +22,7 @@ using Skua.Core.Interfaces;
 public class AltForgePreparation
 {
     public static readonly Dictionary<string, int> QuestIds = new() {
+        {"Forge Weapon",8738}, {"Lacerate",8739}, {"Smite",8740}, {"Praxis",9171},
         {"Forge Helm",8828}, {"Vim",8824}, {"Examen",8825}, {"Anima",8826},
         {"Pneuma",8827}, {"Forge Cape",8758}, {"Absolution",8743}, {"Vainglory",8744}, {"Valiance",8741}
     };
@@ -25,6 +30,7 @@ public class AltForgePreparation
     private IScriptInterface Bot => IScriptInterface.Instance;
     private CoreFarms Farm = new();
     private CoreAdvanced Adv = new();
+    private CoreStory Story = new();
     public void Unlock(string name)
     {
         if (!QuestIds.TryGetValue(name, out int quest)) throw new ArgumentException(name);
@@ -33,6 +39,13 @@ public class AltForgePreparation
         if (name == "Valiance")
         {
             UnlockValiance();
+            return;
+        }
+        if (name == "Forge Weapon" || name == "Lacerate" || name == "Smite" || name == "Praxis")
+        {
+            UnlockBasicWeapon(name, quest);
+            if (!Bot.ShouldExit && !Core.isCompletedBefore(quest, log: false))
+                throw new InvalidOperationException("Forge quest returned without completion: " + name);
             return;
         }
         Farm.Experience((name == "Absolution" || name == "Vainglory") ? 90 : name == "Forge Helm" || name == "Forge Cape" ? 30 : 70);
@@ -102,6 +115,117 @@ public class AltForgePreparation
         }
         if (!Bot.ShouldExit && !Core.isCompletedBefore(quest, log: false))
             throw new InvalidOperationException("Forge quest returned without completion: " + name);
+    }
+    private void UnlockBasicWeapon(string name, int quest)
+    {
+        if (name == "Forge Weapon")
+        {
+            Farm.Experience(30);
+            new Core13LoC().Escherion();
+            new BlacksmithingPreparation().ReachRank(4);
+            Core.EquipClass(ClassType.Solo);
+            Core.EnsureAccept(quest);
+            Core.KillEscherion("1st Lord Of Chaos Helm");
+            Core.KillVath("Chaos Dragonlord Helm");
+            Core.KillKitsune("Chaos Shogun Helmet");
+            Core.HuntMonster("wolfwing", "Wolfwing", "Wolfwing Mask", isTemp: false);
+            Core.EnsureComplete(quest);
+        }
+        else if (name == "Lacerate")
+        {
+            if (!Bot.Quests.IsUnlocked(quest))
+            {
+                Core.EquipClass(ClassType.Solo);
+                if (!Bot.Quests.IsUnlocked(92))
+                {
+                    if (!Bot.Quests.IsUnlocked(91))
+                    {
+                        Core.EnsureAccept(90);
+                        Core.HuntMonster("pirates", "Shark Bait", "Pirate Medallion", 12);
+                        Core.EnsureComplete(90);
+                    }
+                    Core.EnsureAccept(91);
+                    Core.KillMonster("greenguardwest", "West1", "Left", "Kittarian", "Kittarian's Wallet", 2);
+                    Core.KillMonster("greenguardwest", "West9", "Left", "River Fishman", "River Fishman's Wallet", 2);
+                    Core.KillMonster("greenguardwest", "West10", "Left", "Slime", "Slime-Soaked Wallet", 2);
+                    Core.KillMonster("greenguardwest", "West3", "Left", "Frogzard", "Frogzard's Lint Hoard", 2);
+                    Core.KillMonster("greenguardwest", "West12", "Up", "Big Bad Boar", "Big Bad Boar's Wallet");
+                    Core.EnsureComplete(91);
+                }
+                if (!Story.QuestProgression(92))
+                {
+                    Core.EnsureAccept(92);
+                    Core.HuntMonster("greenguardwest", "Breken the Vile", "Breken the Vile's Sword", 1);
+                    Core.HuntMonster("greenguardwest", "Ogug Stoneaxe", "Ogug Stoneaxe's Helmet", 1);
+                    Core.EnsureComplete(92);
+                }
+            }
+            Farm.Experience(40);
+            new BlacksmithingPreparation().ReachRank(5);
+            Core.EnsureAccept(quest);
+            Core.EquipClass(ClassType.Solo);
+            Core.HuntMonster("graveyard", "Big Jack Sprat", "Undead Plague Spear", isTemp: false);
+            Core.HuntMonster("river", "Kuro", "Kuro's Wrath", isTemp: false);
+            if (!Core.CheckInventory("Massive Horc Cleaver"))
+            {
+                Core.AddDrop("Massive Horc Cleaver");
+                Core.EnsureAccept(279);
+                Core.HuntMonster("warhorc", "Horc Master", "Boss Prize");
+                Core.EnsureComplete(279);
+            }
+            if (!Core.CheckInventory("Sword in the Stone"))
+            {
+                Core.AddDrop("Sword in the Stone");
+                Core.EnsureAccept(316);
+                Core.GetMapItem(54, 7, "greenguardeast");
+                Core.HuntMonster("greenguardeast", "Spider", "Tiny Sword");
+                Core.EnsureComplete(316);
+            }
+            if (!Core.CheckInventory("Forest Axe"))
+            {
+                Core.AddDrop("Forest Axe");
+                Core.EnsureAccept(301);
+                Core.GetMapItem(55, 4, "farm");
+                Core.HuntMonster("farm", "Mosquito", "Mosquito Juice");
+                Core.EnsureComplete(301);
+            }
+            Farm.BlackKnightOrb();
+            Core.EnsureComplete(quest);
+        }
+        else if (name == "Smite")
+        {
+            Farm.Experience(60);
+            new BlacksmithingPreparation().ReachRank(6);
+            new CoreSepulchure().ShadowfallRise();
+            Core.EnsureAccept(quest);
+            Core.EquipClass(ClassType.Solo);
+            Core.HuntMonster("shadowattack", "Death", "Death's Power", 3, isTemp: false);
+            Core.KillEscherion("Chaotic Power", 7);
+            Core.HuntMonster("shadowrealmpast", "Pure Shadowscythe", "Empowered Essence", 50, isTemp: false);
+            Core.HuntMonster("undergroundlabb", "Ultra Battle Gem", "Gem Power", 25, false);
+            Adv.BuyItem("alchemyacademy", 2116, "Power Tonic", 10);
+            Core.EnsureComplete(quest);
+        }
+        else if (name == "Praxis")
+        {
+            Core.EnsureAccept(quest);
+            new BlacksmithingPreparation().ReachRank(6);
+            Adv.BuyItem("thespan", 439, "Thief of Hours Armor");
+            Adv.BuyItem("yulgar", 69, "Hashashin Armor");
+            Adv.BuyItem("dragonkoiz", 95, "Imperial Chunin Clone");
+            Core.EquipClass(ClassType.Solo);
+            Core.HuntMonster("ectocave", "Ektorax", "Dragon Rogue", isTemp: false);
+            new CoreYnR().Yami(3);
+            Core.EquipClass(ClassType.Farm);
+            new YokaiQuests().Quests();
+            Core.AddDrop("Dragon Shinobi Token");
+            Core.RegisterQuests(7924);
+            while (!Bot.ShouldExit && !Core.CheckInventory("Dragon Shinobi Token", 100))
+                Core.HuntMonster("shadowfortress", "1st Head of Orochi", "Perfect Orochi Scales", 10, isTemp: false);
+            Core.CancelRegisteredQuests();
+            Adv.BuyItem("shadowfortress", 1968, 59465, shopItemID: 6869);
+            Core.EnsureComplete(quest);
+        }
     }
     private void UnlockValiance()
     {
