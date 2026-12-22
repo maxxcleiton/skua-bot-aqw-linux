@@ -39,6 +39,11 @@ def unit(*args):
     subprocess.run(['systemctl', '--user', *args], check=True, timeout=40)
 
 
+def leader_profile(accounts):
+    # Same locally verified credential convention as run_bengt_progression.py.
+    return accounts.get('bengt of worlds') or accounts.get('Bengt of Worlds') or accounts['MrPresident BR']
+
+
 def stop_group(proc):
     try:
         os.killpg(proc.pid, signal.SIGTERM)
@@ -64,13 +69,19 @@ def main():
     children = []
     leader = None
     complete = False
+    accounts = read(CONFIG / 'Skua.settings.json')['manager']['ManagedAccounts']
+    profile = leader_profile(accounts)
+    for name, _ in TEAM:
+        if not accounts.get(name, {}).get('Password'):
+            raise ValueError('Missing local credentials: ' + name)
+    if not profile.get('Password'):
+        raise ValueError('Missing local Bengt credentials.')
     queue = CONFIG / 'frostvale_state'
     snapshot = read(queue / 'runner-state.json')
     snapshot['saved_at'] = started.isoformat()
     (queue / 'bengt-support-resume.json').write_text(json.dumps(snapshot, indent=2) + '\n')
     try:
         unit('stop', 'skua-frostvale.service', 'skua-bengt-progression.service')
-        accounts = read(CONFIG / 'Skua.settings.json')['manager']['ManagedAccounts']
         for name, class_name in TEAM:
             env = os.environ.copy()
             env['SKUA_BENGT_HELPER_CLASS'] = class_name
@@ -82,6 +93,13 @@ def main():
             children.append(proc)
             print('START support: ' + name + ' / ' + class_name, flush=True)
             time.sleep(12)
+        env = os.environ.copy()
+        env['SKUA_BENGT_SUPPORT_ROOM'] = '1317'
+        env['SKUA_BENGT_SUPPORT_TOKEN'] = started.isoformat()
+        with (CONFIG / 'logs' / 'bengt_support_leader.log').open('a') as log:
+            leader = bounded_launch([BIN, '-u', 'bengt of worlds', '-p', profile['Password'],
+                '-s', 'Twig', '--run-script', str(ROOT / 'BengtSkullFarm.cs'), '--auto-close'],
+                env=env, stdout=log, stderr=log, start_new_session=True)
         deadline = time.monotonic() + 600
         while True:
             ready = []
@@ -91,16 +109,10 @@ def main():
                 ready.append(fresh(r, started) and r.get('map') == 'moreskulls' and r.get('cell') == 'r2')
             if all(ready):
                 break
-            if any(p.poll() is not None for p in children) or time.monotonic() > deadline:
+            if leader.poll() is not None or any(p.poll() is not None for p in children) or time.monotonic() > deadline:
                 raise RuntimeError('Support did not confirm boss-room access; restoring farms.')
             time.sleep(5)
-        profile = next(v for k, v in accounts.items() if k.casefold() == 'bengt of worlds')
-        env = os.environ.copy()
-        env['SKUA_BENGT_SUPPORT_ROOM'] = '1317'
-        with (CONFIG / 'logs' / 'bengt_support_leader.log').open('a') as log:
-            leader = bounded_launch([BIN, '-u', 'bengt of worlds', '-p', profile['Password'],
-                '-s', 'Twig', '--run-script', str(ROOT / 'BengtSkullFarm.cs'), '--auto-close'],
-                env=env, stdout=log, stderr=log, start_new_session=True)
+        (STATE / 'support-ready.txt').write_text(started.isoformat())
         print('All helpers ready; Bengt joining room 1317 on Twig.', flush=True)
         deadline = time.monotonic() + 6 * 3600
         startup_deadline = time.monotonic() + 600

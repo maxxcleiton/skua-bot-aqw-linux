@@ -74,7 +74,7 @@ nos relatórios locais. A checagem real da MrPresident confirmou acesso sem
 member à célula r2 às10h08 de22/12; não houve compra de acesso.
 
 Cada ajudante usa as mesmas áreas seguras do boss e pausa skills quando algum
-jogador recebe Noxious Decay. O líder só abre após os três confirmarem r2;
+jogador recebe Noxious Decay. O líder carrega em paralelo e só inicia o combate após os três confirmarem r2;
 o limite global de seis clientes continua obrigatório. Relatórios de apoio
 ficam em `member_state/support/`, com mapa completo, instância, classe e HP.
 
@@ -94,7 +94,8 @@ Não iniciar outra campanha simultânea: há lock exclusivo e limite de sessões
 `SKUA_BENGT_RESUME_PHASE=lich` permite retomar sem repetir as etapas de classes
 já confirmadas no relatório, preservando a verificação viva de posse no wrapper.
 Teste de recuperação: `python3 -m unittest discover -s CustomScripts/Member/BengtProgression -p test_bengt_support.py`
-(2 testes: conclusão antiga rejeitada e retomada da fila em falha de startup).
+(3 testes: perfil de credenciais existente, conclusão antiga rejeitada e retomada
+da fila em falha de startup).
 
 A primeira preparação com cinco ajudantes encerrou às10h18 pelo timeout de5min,
 antes de todos confirmarem r2. Retomada da fila confirmada no journal; nenhum
@@ -115,3 +116,10 @@ de compilação. A coleta em grupo agora inicia `BengtSkullFarm.cs` diretamente:
 carrega apenas MoreSkulls e os cores necessários. Ao confirmar66 itens, o
 controlador retoma Lich pela unit normal e devolve as alts à fila. Assim a coleta
 não depende de preparar toda a árvore de includes de Lich antes do combate.
+
+Correção adicional validada: esta instalação não mantém perfil chamado Bengt no
+ManagedAccounts. A coleta usa a mesma resolução de credenciais locais já usada
+pela fila anterior (fallback do perfil MrPresident BR), sem expor senhas.
+Credenciais são conferidas antes de interromper farms. A inicialização paralela
+do líder aguarda uma confirmação exclusiva da campanha em support-ready.txt,
+impedindo um arquivo antigo de liberar combate sem a equipe pronta.
