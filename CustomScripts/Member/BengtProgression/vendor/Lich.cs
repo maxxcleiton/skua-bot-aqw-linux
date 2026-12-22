@@ -5,6 +5,7 @@ tags: Lich, class, pre-requisites, necronomicon, nictos, klaatu, verata, necromi
 */
 
 #region Includes Area
+//cs_include /home/max/Skua-Linux/CustomScripts/Member/BengtProgression/BengtOwnedBoosts.cs
 //cs_include Scripts/CoreBots.cs
 //cs_include Scripts/CoreStory.cs
 //cs_include Scripts/CoreAdvanced.cs
@@ -257,6 +258,7 @@ public class Lich
                 Core.Logger("You have the Lich Class, but not at max rank. Rank up to 10.");
                 Adv.GearStore(EnhAfter: true);
                 Adv.SmartEnhance("Lich");
+                BengtOwnedBoosts.ClassPoints(Bot);
                 Farm.Experience(rankUpClass: true);
                 Adv.GearStore(true, EnhAfter: true);
             }
@@ -289,6 +291,7 @@ public class Lich
                 Core.Logger("Ranking up Lich Class.");
                 Adv.GearStore(EnhAfter: true);
                 Adv.SmartEnhance("Lich");
+                BengtOwnedBoosts.ClassPoints(Bot);
                 Farm.Experience(rankUpClass: true);
                 Adv.GearStore(true, EnhAfter: true);
             }

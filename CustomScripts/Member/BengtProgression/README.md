@@ -184,3 +184,22 @@ da Lich. Consultar esse arquivo junto do estado da unit; o bengt.json anterior
 só indicava início/fim da etapa e ficava horas com timestamp antigo. O monitor
 é cancelado no finally e não pode impedir a limpeza se a leitura falhar.
 Relatório vivo foi validado no cliente às16h17; REP inicial ainda0.
+
+
+### Reputação Grimskull Trolling
+
+Primeira rodada concluída às16h34, tempo interno11m21,96s, REP938/rank2.
+O CBO da Bengt não tem doRepBoost; ToggleBoost sozinho não o ativa. O buscador
+padrão também compara nomes de boost sem ignorar maiúsculas. O helper
+BengtOwnedBoosts escolhe consumíveis próprios ServerUse por nome sem diferenciar
+maiúsculas, prioriza a pilha maior, retira do banco e usa o gerenciador de boosts.
+Rep ativa=True confirmada no jogo às16h38; o wrapper publica esse estado.
+Seleciona outra pilha na reentrada; se acabar o estoque, desliga a tentativa
+automática em vez de insistir num ID sem unidades. Não compra boosts premium.
+O mesmo helper será usado para CP ao elevar a Lich ao rank10.
+
+Antes da entrega, Grimgaol equipa Awescended Omni Wings (rep:1.50),
+em vez da Cape of Awe de combate (rep:1.25). O ganho dessa entrega ainda
+precisa ser conferido no próximo ciclo. O teste de trocar DoT/Absolution para
+Healer causou mortes/reset na Empress; revertido ao Wizard do ciclo concluído.
+Não repetir essa alteração só porque SmartEnhance genérico prefere Healer.

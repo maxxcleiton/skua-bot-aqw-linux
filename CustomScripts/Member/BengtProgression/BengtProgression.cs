@@ -2,6 +2,7 @@
 name: Bengt member progression
 description: Obtain missing BeastMaster, King's Echo and Lich with explicit dungeon equipment.
 */
+//cs_include /home/max/Skua-Linux/CustomScripts/Member/BengtProgression/BengtOwnedBoosts.cs
 //cs_include /home/max/Skua-Linux/CustomScripts/Member/BengtProgression/vendor/InfernalArena.cs
 //cs_include /home/max/Skua-Linux/CustomScripts/Member/BengtProgression/vendor/InfernalArenaMerge.cs
 //cs_include /home/max/Skua-Linux/CustomScripts/Member/BengtProgression/vendor/Grimgaol.cs
@@ -10,6 +11,7 @@ description: Obtain missing BeastMaster, King's Echo and Lich with explicit dung
 //cs_include /home/max/Skua-Linux/CustomScripts/Member/BengtProgression/vendor/Lich.cs
 using Skua.Core.Interfaces;
 using Skua.Core.Options;
+using Skua.Core.Models;
 using Newtonsoft.Json;
 using System;
 using System.IO;
@@ -98,7 +100,8 @@ public class BengtProgression
                 observed_at = DateTimeOffset.UtcNow.ToString("O"), phase, status,
                 map = bot.Map.FullName, cell = bot.Player.Cell, class_name = bot.Player.CurrentClass?.Name,
                 hp = bot.Player.Health, max_hp = bot.Player.MaxHealth, boss = target?.Name, boss_hp = target?.HP,
-                skills_running = bot.Skills.TimerRunning, grimskull_rank = rep?.Rank ?? 0,
+                skills_running = bot.Skills.TimerRunning, rep_boost_active = bot.Boosts.IsBoostActive(BoostType.Reputation),
+                class_boost_active = bot.Boosts.IsBoostActive(BoostType.Class), grimskull_rank = rep?.Rank ?? 0,
                 grimskull_total_rep = rep?.TotalRep ?? 0, grimskull_rank_rep = rep?.Rep ?? 0,
                 lich_owned = lich != null, lich_class_points = lich?.Quantity ?? 0
             }, Formatting.Indented));

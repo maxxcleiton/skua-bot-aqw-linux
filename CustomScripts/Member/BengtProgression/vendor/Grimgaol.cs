@@ -5,6 +5,7 @@ tags: grimgoal, dungeon, why, did, we, make, this, Testing, WIP, beta
 */
 
 #region includes
+//cs_include /home/max/Skua-Linux/CustomScripts/Member/BengtProgression/BengtOwnedBoosts.cs
 //cs_include Scripts/Chaos/DrakathsArmor.cs
 //cs_include Scripts/Chaos/EternalDrakathSet.cs
 //cs_include Scripts/CoreAdvanced.cs
@@ -377,9 +378,11 @@ public class Grimgaol
 
         Core.Logger($"Farming rank {rank} Grimskull Trolling reputation.");
 
+        BengtOwnedBoosts.Reputation(Bot);
         Farm.ToggleBoost(BoostType.Reputation);
         while (!Bot.ShouldExit && Farm.FactionRank("Grimskull Trolling") < rank)
         {
+            BengtOwnedBoosts.Reputation(Bot);
             if (!Bot.Quests.IsDailyComplete(9469) && Core.HasWebBadge("SkullCrusher"))
                 Core.EnsureAccept(9469);
 
@@ -589,6 +592,12 @@ public class Grimgaol
             EndRun();
         }
 
+        // Combat uses Penitence; claim reputation with the owned +50% REP cape.
+        if (Core.CheckInventory("Awescended Omni Wings"))
+        {
+            Bot.Wait.ForCombatExit();
+            Core.Equip("Awescended Omni Wings");
+        }
         Core.EnsureComplete(
             !Core.HasWebBadge("SkullCrusher") ? 9466 : (Core.IsMember ? 9468 : 9467)
         );
