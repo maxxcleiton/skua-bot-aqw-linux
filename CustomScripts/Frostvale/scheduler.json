@@ -25,7 +25,8 @@
     "rafaelxbr999",
     "Blinxiie",
     "Bella of Worlds",
-    "The Borges Warrion"
+    "The Borges Warrion",
+    "Ashanyaa"
   ],
   "preparation_targets": {
     "LeesDragon Prime": [
@@ -136,6 +137,16 @@
       "Absolution",
       "Vainglory",
       "Valiance"
+    ],
+    "Ashanyaa": [
+      "Forge Helm",
+      "Vim",
+      "Examen",
+      "Anima",
+      "Pneuma",
+      "Forge Cape",
+      "Absolution",
+      "Vainglory"
     ]
   },
   "preparation_priority": [
@@ -143,6 +154,7 @@
     "rafaelxbr999",
     "Blinxiie",
     "The Borges Warrion",
+    "Ashanyaa",
     "Max Cleiton",
     "CorsairMarineer",
     "LeesDragon Prime",
