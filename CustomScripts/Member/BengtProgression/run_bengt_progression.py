@@ -86,7 +86,15 @@ def main():
         return 1
     accounts = read(CONFIG / 'Skua.settings.json')['manager']['ManagedAccounts']
     profile = accounts.get('bengt of worlds') or accounts.get('Bengt of Worlds') or accounts['MrPresident BR']
-    for phase, target in PLAN:
+    plan = PLAN
+    resume_phase = os.environ.get('SKUA_BENGT_RESUME_PHASE')
+    if resume_phase:
+        index = next((i for i, (phase, _) in enumerate(PLAN) if phase == resume_phase), None)
+        confirmed = read(STATE / 'bengt.json').get('targets', {})
+        if index is None or any(not confirmed.get(target) for _, target in PLAN[:index]):
+            raise RuntimeError('Cannot resume past unconfirmed class prerequisites.')
+        plan = PLAN[index:]
+    for phase, target in plan:
         # Every stage loads inventory and bank again; old reports never substitute for a live ownership check.
         while len(live_accounts()) >= 6:
             time.sleep(5)
@@ -102,7 +110,7 @@ def main():
                 proc = launch_when_available([BIN, '-u', 'bengt of worlds', '-p', profile['Password'],
                     '-s', 'Twig', '--run-script', str(ROOT / 'BengtProgression.cs'), '--auto-close'],
                     cwd='/home/max/Skua-Linux', env=env, stdout=output, stderr=output, start_new_session=True)
-                startup_deadline = time.monotonic() + 180
+                startup_deadline = time.monotonic() + 600
                 startup_error = ''
                 while proc.poll() is None:
                     result = read(STATE / 'bengt.json')
@@ -115,7 +123,7 @@ def main():
                             startup_error = 'Script failed to compile/start; see local stage log.'
                             break
                     if time.monotonic() >= startup_deadline:
-                        startup_error = 'No script startup report within 180 seconds.'
+                        startup_error = 'No script startup report within 600 seconds.'
                         break
                     time.sleep(2)
                 if startup_error:

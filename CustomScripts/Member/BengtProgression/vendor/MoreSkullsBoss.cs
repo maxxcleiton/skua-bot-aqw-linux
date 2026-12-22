@@ -10,6 +10,8 @@ tags: null
 //cs_include /home/max/Skua-Linux/CustomScripts/Member/BengtProgression/vendor/MoreSkullsRules.cs
 using System;
 using System.IO;
+using System.Threading;
+using System.Threading.Tasks;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System.Linq.Expressions;
@@ -72,7 +74,9 @@ public class MoreSkullsWorldBoss
     }
 
     private volatile string currentZone = "";
-    private int deaths, turnins;
+    private int deaths, turnins, movementVersion, actorId;
+    private long decayUntilTicks;
+    private bool protectParty;
 
     public void Setup(int? quant = null)
     {
@@ -80,7 +84,16 @@ public class MoreSkullsWorldBoss
         if (!Bot.Player.IsMember && !Core.isSeasonalMapActive("moreskulls")) return;
         int target = quant ?? GetMaxPristineSkull();
         if (Core.CheckInventory("Pristine Skull", target)) return;
+        bool assisted = Environment.GetEnvironmentVariable("SKUA_BENGT_SUPPORT_ROOM") == "1317";
+        protectParty = assisted;
         Core.EquipClass(ClassType.Solo);
+        Adv.SmartEnhance(Core.SoloClass);
+        actorId = Bot.Player.ID;
+        bool previousPrivate = Core.PrivateRooms;
+        Core.PrivateRooms = assisted;
+        if (assisted) Core.PrivateRoomNumber = 1317;
+        Core.Join("whitemap");
+        Core.Join("moreskulls", "r2", "Left", publicRoom: !assisted);
         Core.AddDrop("Pristine Skull");
         Core.BankingBlackList.Add("Pristine Skull");
         bool oldAttackWithoutTarget = Bot.Options.AttackWithoutTarget;
@@ -116,11 +129,12 @@ public class MoreSkullsWorldBoss
                 var point = MoreSkullsRules.SafePoint(currentZone);
                 if (point.HasValue && MoreSkullsRules.InDanger(currentZone, Bot.Player.Position.X, Bot.Player.Position.Y))
                     Bot.Player.WalkTo(point.Value.X, point.Value.Y);
-                bool decay = Bot.Self.HasActiveAura("Noxious Decay");
+                bool decay = DateTime.UtcNow.Ticks < Interlocked.Read(ref decayUntilTicks);
                 if (decay && !pausedForDecay) { Bot.Skills.Stop(); pausedForDecay = true; }
                 if (!decay && pausedForDecay) { Bot.Skills.Start(); pausedForDecay = false; }
                 if (accepted != quest) { Core.EnsureAccept(quest); accepted = quest; }
                 if (!Bot.Player.HasTarget) Bot.Combat.Attack("*");
+                if (decay && Bot.Skills.TimerRunning) Bot.Skills.Stop();
                 if ((DateTime.UtcNow - lastQuestCheck).TotalSeconds >= 2)
                 {
                     lastQuestCheck = DateTime.UtcNow;
@@ -147,8 +161,65 @@ public class MoreSkullsWorldBoss
         finally
         {
             Bot.Events.ExtensionPacketReceived -= OnBossEvent;
+            Core.PrivateRooms = previousPrivate;
             Bot.Options.AttackWithoutTarget = oldAttackWithoutTarget;
             if (pausedForDecay && !Bot.ShouldExit) Bot.Skills.Start();
+        }
+    }
+
+    public void RunSupport(IScriptInterface bot, string className)
+    {
+        protectParty = true;
+        Core.SetOptions(disableClassSwap: true);
+        Bot.Bank.Load();
+        if (!Core.CheckInventory(className)) throw new InvalidOperationException("Missing support class: " + className);
+        Core.Equip(className);
+        Bot.Wait.ForItemEquip(className);
+        Adv.SmartEnhance(className);
+        Bot.Skills.LoadAdvanced(className, false);
+        actorId = Bot.Player.ID;
+        Core.PrivateRooms = true;
+        Core.PrivateRoomNumber = 1317;
+        Core.Join("moreskulls", "r2", "Left");
+        if (Bot.Player.Cell != "r2") Bot.Map.Jump("r2", "Left");
+        bool paused = false;
+        DateTime nextReport = DateTime.MinValue;
+        Bot.Events.ExtensionPacketReceived += OnBossEvent;
+        Core.Logger("BENGT_SUPPORT_READY: " + className);
+        try
+        {
+            while (!Bot.ShouldExit)
+            {
+                if (!Bot.Player.Alive) { Bot.Sleep(200); continue; }
+                if (Bot.Map.Name != "moreskulls") Core.Join("moreskulls", "r2", "Left");
+                if (Bot.Player.Cell != "r2") Bot.Map.Jump("r2", "Left");
+                var point = MoreSkullsRules.SafePoint(currentZone);
+                if (point.HasValue && MoreSkullsRules.InDanger(currentZone, Bot.Player.Position.X, Bot.Player.Position.Y))
+                    Bot.Player.WalkTo(point.Value.X, point.Value.Y);
+                bool decay = DateTime.UtcNow.Ticks < Interlocked.Read(ref decayUntilTicks);
+                if (decay) { if (Bot.Skills.TimerRunning) Bot.Skills.Stop(); paused = true; }
+                else if (paused || !Bot.Skills.TimerRunning) { Bot.Skills.Start(); paused = false; }
+                if (!Bot.Player.HasTarget) Bot.Combat.Attack("*");
+                if (DateTime.UtcNow >= nextReport)
+                {
+                    string folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Skua", "member_state", "support");
+                    Directory.CreateDirectory(folder);
+                    string slug = new string(Bot.Player.Username.ToLowerInvariant().Select(c => char.IsLetterOrDigit(c) ? c : '_').ToArray());
+                    File.WriteAllText(Path.Combine(folder, slug + ".json"), JsonConvert.SerializeObject(new {
+                        observed_at = DateTimeOffset.UtcNow.ToString("O"), account = Bot.Player.Username,
+                        map = Bot.Map.Name, full_map = Bot.Map.FullName, room_id = Bot.Map.RoomID, cell = Bot.Player.Cell, class_name = Bot.Player.CurrentClass?.Name,
+                        hp = Bot.Player.Health, boss_hp = Bot.Player.Target?.HP ?? 0
+                    }));
+                    nextReport = DateTime.UtcNow.AddSeconds(5);
+                }
+                Bot.Sleep(150);
+            }
+        }
+        finally
+        {
+            Bot.Events.ExtensionPacketReceived -= OnBossEvent;
+            Bot.Skills.Stop();
+            Core.SetOptions(false);
         }
     }
 
@@ -156,9 +227,33 @@ public class MoreSkullsWorldBoss
     {
         if ((string?)packet["params"]?.type != "json") return;
         dynamic? data = packet["params"]?.dataObj;
-        if ((string?)data?.cmd != "event") return;
+        string? cmd = data?.cmd?.ToString();
+        if (cmd == "ct" && data?.a != null)
+        {
+            foreach (dynamic effect in data.a)
+            {
+                string? affected = (string?)effect?.tInf;
+                if (affected == null || !affected.StartsWith("p:") || (!protectParty && affected != "p:" + actorId) || effect?.auras == null) continue;
+                foreach (dynamic aura in effect.auras)
+                {
+                    if ((string?)aura?.nam != "Noxious Decay") continue;
+                    Interlocked.Exchange(ref decayUntilTicks, DateTime.UtcNow.AddSeconds(4.5).Ticks);
+                    _ = Task.Run(() => { if (!Bot.ShouldExit) Bot.Skills.Stop(); });
+                }
+            }
+        }
+        if (cmd != "event") return;
         string? zone = data?.args?.zoneSet?.ToString();
-        if (zone != null) currentZone = zone.Trim();
+        if (zone == null) return;
+        currentZone = zone.Trim();
+        int version = Interlocked.Increment(ref movementVersion);
+        var point = MoreSkullsRules.SafePoint(currentZone);
+        if (!point.HasValue) return;
+        // Do not wait behind inventory/quest polling: the charge lasts only 4s.
+        _ = Task.Run(() => {
+            if (version != Volatile.Read(ref movementVersion) || Bot.ShouldExit) return;
+            Bot.Player.WalkTo(point.Value.X, point.Value.Y);
+        });
     }
 
     private void WriteProgress(string status, int quest, int target, DateTime lastProgress)
@@ -169,9 +264,9 @@ public class MoreSkullsWorldBoss
         File.WriteAllText(path + ".tmp", JsonConvert.SerializeObject(new {
             observed_at = DateTimeOffset.UtcNow.ToString("O"), status, quest, target,
             pristine = Bot.Inventory.GetQuantity("Pristine Skull"), skulls = Bot.TempInv.GetQuantity("Colossal Vordred's Skull"),
-            deaths, turnins, progress_age_s = (DateTime.UtcNow-lastProgress).TotalSeconds,
-            hp = Bot.Player.Health, boss_hp = Bot.Player.Target?.HP ?? 0, zone = currentZone,
-            decay = Bot.Self.HasActiveAura("Noxious Decay")
+            deaths, turnins, class_name = Bot.Player.CurrentClass?.Name, undead_minion = Bot.Self.HasActiveAura("Undead Minion"), progress_age_s = (DateTime.UtcNow-lastProgress).TotalSeconds,
+            hp = Bot.Player.Health, boss_hp = Bot.Player.Target?.HP ?? 0, map = Bot.Map.FullName, room_id = Bot.Map.RoomID, zone = currentZone,
+            decay = DateTime.UtcNow.Ticks < Interlocked.Read(ref decayUntilTicks)
         }, Formatting.Indented));
         File.Move(path + ".tmp", path, true);
     }
@@ -183,6 +278,7 @@ public class MoreSkullsWorldBoss
         if (Core.isCompletedBefore(10287))
             return;
 
+        if (Core.isCompletedBefore(10284, log: false) && Core.isCompletedBefore(10281, log: false)) return;
         Adv.GearStore(EnhAfter: true);
         Core.EquipClass(ClassType.Farm);
 
