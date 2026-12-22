@@ -178,7 +178,7 @@ Revitalize Elixir foi reutilizado; não presumir buff ativo só por equipar.
 `BengtNaalFarm.cs` permite fazer somente esse requisito sem carregar Grimgaol.
 A missão9377 é aceita e concluída juntamente da coleta do selo.
 
-O wrapper agora publica `member_state/bengt-live.json` a cada10s: mapa/célula,
+O wrapper agora publica `member_state/bengt-live.json` a cada30s: mapa/célula,
 classe, HP/maxHP, alvo/HP, timer de skills, rank/REP Grimskull Trolling e posse/CP
 da Lich. Consultar esse arquivo junto do estado da unit; o bengt.json anterior
 só indicava início/fim da etapa e ficava horas com timestamp antigo. O monitor
@@ -199,7 +199,14 @@ automática em vez de insistir num ID sem unidades. Não compra boosts premium.
 O mesmo helper será usado para CP ao elevar a Lich ao rank10.
 
 Antes da entrega, Grimgaol equipa Awescended Omni Wings (rep:1.50),
-em vez da Cape of Awe de combate (rep:1.25). O ganho dessa entrega ainda
-precisa ser conferido no próximo ciclo. O teste de trocar DoT/Absolution para
+em vez da Cape of Awe de combate (rep:1.25). Às16h59, o ciclo deu12.000 REP
+(repetível + diária), total12.938/rank4; tempo interno13m09,23s. O ganho da
+repetível isolada ainda precisa ser medido no ciclo seguinte. O teste de trocar DoT/Absolution para
 Healer causou mortes/reset na Empress; revertido ao Wizard do ciclo concluído.
 Não repetir essa alteração só porque SmartEnhance genérico prefere Healer.
+
+A compra de Verata consulta Cashfear/2362, resolve o ShopItemID60505 e espera
+pelo ID real do item; aceita os nomes Necronomicon e o antigo Necromicon.
+Evita esperar indefinidamente por uma grafia divergente após alcançar rank10.
+O monitor passou de10 para30s para reduzir chamadas ao cliente (~0,588s por
+amostra medidos). Aplicado no começo do ciclo seguinte, preservando a REP.

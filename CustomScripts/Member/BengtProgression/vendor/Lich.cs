@@ -126,6 +126,8 @@ tags: Lich, class, pre-requisites, necronomicon, nictos, klaatu, verata, necromi
 //cs_include Scripts/Prototypes/Grimgaol.cs
 #endregion
 
+using System;
+using System.Linq;
 using System.Threading.Tasks;
 using Newtonsoft.Json.Linq;
 using Skua.Core.Interfaces;
@@ -234,7 +236,7 @@ public class Lich
 
     public void VeratasNecropnomicon()
     {
-        if (Core.CheckInventory("Verata's Necromicon"))
+        if (Core.CheckInventory("Verata's Necronomicon") || Core.CheckInventory("Verata's Necromicon"))
             return;
 
         if (Farm.FactionRank("Grimskull Trolling") < 10)
@@ -244,8 +246,15 @@ public class Lich
             );
             GrimGaolRun.DoGrimGaol();
         }
-        Core.BuyItem("gaolcell", 2362, "Verata's Necromicon", shopItemID: 60505);
-        Bot.Wait.ForPickup("Verata's Necromicon");
+        var items = Core.GetShopItems("gaolcell", 2362);
+        var book = items.FirstOrDefault(i => i.ShopItemID == 60505 && i.Name.StartsWith("Verata", StringComparison.OrdinalIgnoreCase))
+            ?? items.FirstOrDefault(i => string.Equals(i.Name, "Verata's Necronomicon", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(i.Name, "Verata's Necromicon", StringComparison.OrdinalIgnoreCase));
+        if (book == null) throw new InvalidOperationException("Verata book was not found in Cashfear shop; inspect actual shop data.");
+        Core.Logger($"BENGT_VERATA: {book.Name}; item={book.ID}; shopItem={book.ShopItemID}");
+        Core.BuyItem("gaolcell", 2362, book.ID, shopItemID: book.ShopItemID);
+        Bot.Wait.ForPickup(book.ID);
+        if (!Core.CheckInventory(book.ID)) throw new InvalidOperationException("Verata book purchase was not confirmed.");
     }
 
     public void LichClass(bool rankup = true)

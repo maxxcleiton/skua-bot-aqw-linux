@@ -52,7 +52,7 @@ public class BengtProgression
                 while (!monitor.IsCancellationRequested && !bot.ShouldExit)
                 {
                     try { SaveLive(bot, phase, "running"); } catch { }
-                    try { await Task.Delay(10000, monitor.Token); } catch (OperationCanceledException) { break; }
+                    try { await Task.Delay(30000, monitor.Token); } catch (OperationCanceledException) { break; }
                 }
             });
             core.Logger("BENGT MEMBER: " + phase);
