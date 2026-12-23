@@ -8,7 +8,23 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path('/home/max/Skua-Linux/CustomScripts')))
-from session_slots import launch_when_available, live_accounts
+from session_slots import launch_when_available
+
+
+def bengt_is_online() -> bool:
+    for entry in Path('/proc').iterdir():
+        if not entry.name.isdigit():
+            continue
+        try:
+            args = (entry / 'cmdline').read_bytes().split(b'\x00')
+            decoded = [a.decode('utf-8', 'ignore') for a in args]
+            if any('Skua' in a for a in decoded[:1]):
+                for i, a in enumerate(decoded[:-1]):
+                    if a == '-u' and decoded[i + 1].strip().lower() == 'bengt of worlds':
+                        return True
+        except OSError:
+            continue
+    return False
 
 CONFIG = Path.home() / '.config' / 'Skua'
 BIN = '/home/max/Skua-Linux/Skua.Linux/bin/Debug/net10.0/Skua'
@@ -17,7 +33,7 @@ LOG = CONFIG / 'logs' / 'bengt_vordred.log'
 
 
 def main() -> int:
-    if 'bengt of worlds' in live_accounts():
+    if bengt_is_online():
         print('Bengt is already online; refusing duplicate login.', flush=True)
         return 1
     settings = json.loads((CONFIG / 'Skua.settings.json').read_text(encoding='utf-8'))
