@@ -24,6 +24,8 @@ public class BengtVordred
     public void ScriptMain(IScriptInterface bot)
     {
         Core.SetOptions();
+        Core.PrivateRooms = true;
+        Core.PrivateRoomNumber = 1315;
         SaveState("running", "");
         try
         {
