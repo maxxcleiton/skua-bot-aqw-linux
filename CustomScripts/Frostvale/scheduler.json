@@ -92,7 +92,8 @@
       "Forge Weapon",
       "Lacerate",
       "Smite",
-      "Praxis"
+      "Praxis",
+      "Vainglory"
     ],
     "rafaelxbr999": [
       "Hollowborn Reaper's Scythe",
@@ -111,7 +112,8 @@
       "Forge Weapon",
       "Lacerate",
       "Smite",
-      "Praxis"
+      "Praxis",
+      "Vainglory"
     ],
     "Blinxiie": [
       "Forge Helm",
@@ -152,7 +154,11 @@
       "Pneuma",
       "Forge Cape",
       "Absolution",
-      "Vainglory"
+      "Vainglory",
+      "Forge Weapon",
+      "Lacerate",
+      "Smite",
+      "Praxis"
     ]
   },
   "preparation_priority": [
@@ -174,7 +180,12 @@
     "Little_mett",
     "rafaelx99",
     "rafaelxbr999",
-    "Ashanyaa"
+    "Ashanyaa",
+    "Anonymous3301",
+    "CorsairMarineer",
+    "LeesDragon Prime",
+    "Max Cleiton",
+    "MrPresident BR"
   ],
   "external_support": []
 }
