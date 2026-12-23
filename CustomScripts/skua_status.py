@@ -29,6 +29,29 @@ def load_json(path: Path):
         return None
 
 
+def tail_log_activity(log_name: str) -> str:
+    log_path = CONFIG / "logs" / log_name
+    if not log_path.exists():
+        return "(sem log)"
+    try:
+        with log_path.open("rb") as f:
+            f.seek(0, 2)
+            size = f.tell()
+            f.seek(max(0, size - 200_000))
+            chunk = f.read().decode("utf-8", "ignore")
+    except Exception:
+        return "(erro ao ler log)"
+    lines = chunk.splitlines()
+    script_lines = [l.strip() for l in lines if "[Script]" in l]
+    last_errors = sum(1 for l in lines[-40:] if "Error #1009" in l or "Error #2134" in l)
+    if script_lines:
+        hint = f" | ALERTA: {last_errors} erros seguidos no fim do log" if last_errors >= 10 else ""
+        return script_lines[-1][:140] + hint
+    if last_errors >= 10:
+        return f"ALERTA: sem [Script] recente e {last_errors} erros no fim do log"
+    return "(sem [Script] nos últimos 200KB)"
+
+
 def main() -> None:
     print("=== SERVIÇOS & DISCO ===")
     for u in (
@@ -95,6 +118,17 @@ def main() -> None:
                 f"  {acc:18s} | {d.get('phase')}:{d.get('status')} | "
                 f"prep {done_n}/{len(pt)} | falta: {todo}"
             )
+
+
+    print("\n=== ATIVIDADE NOS LOGS (últimos 200KB) ===")
+    for label, log_file in (
+        ("bengt_vordred", "bengt_vordred.log"),
+        ("ashanyaa", "frostvale_ashanyaa.log"),
+        ("mrpresident_br", "frostvale_mrpresident_br_helper.log"),
+        ("blinxiie", "frostvale_blinxiie_helper.log"),
+    ):
+        if (CONFIG / "logs" / log_file).exists():
+            print(f"  {label:15s}: {tail_log_activity(log_file)}")
 
 
 if __name__ == "__main__":
