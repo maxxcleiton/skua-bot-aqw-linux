@@ -38,7 +38,8 @@
       "Pneuma",
       "Forge Cape",
       "Absolution",
-      "Vainglory"
+      "Vainglory",
+      "Valiance"
     ],
     "Anonymous3301": [
       "ArchPaladin",
@@ -49,7 +50,8 @@
       "Pneuma",
       "Forge Cape",
       "Absolution",
-      "Vainglory"
+      "Vainglory",
+      "Valiance"
     ],
     "Max Cleiton": [
       "ArchPaladin",
@@ -65,7 +67,8 @@
       "Forge Weapon",
       "Lacerate",
       "Smite",
-      "Praxis"
+      "Praxis",
+      "Valiance"
     ],
     "CorsairMarineer": [
       "ArchPaladin",
@@ -81,7 +84,8 @@
       "Forge Weapon",
       "Lacerate",
       "Smite",
-      "Praxis"
+      "Praxis",
+      "Valiance"
     ],
     "rafaelx99": [
       "Hollowborn Reaper's Scythe",
@@ -101,7 +105,8 @@
       "Lacerate",
       "Smite",
       "Praxis",
-      "Vainglory"
+      "Vainglory",
+      "Valiance"
     ],
     "rafaelxbr999": [
       "Hollowborn Reaper's Scythe",
@@ -121,7 +126,8 @@
       "Lacerate",
       "Smite",
       "Praxis",
-      "Vainglory"
+      "Vainglory",
+      "Valiance"
     ],
     "Blinxiie": [
       "Forge Helm",
@@ -142,7 +148,8 @@
       "Pneuma",
       "Forge Cape",
       "Absolution",
-      "Vainglory"
+      "Vainglory",
+      "Valiance"
     ],
     "The Borges Warrion": [
       "Forge Helm",
@@ -152,7 +159,8 @@
       "Pneuma",
       "Forge Cape",
       "Absolution",
-      "Vainglory"
+      "Vainglory",
+      "Valiance"
     ],
     "Ashanyaa": [
       "Forge Helm",
@@ -166,7 +174,8 @@
       "Forge Weapon",
       "Lacerate",
       "Smite",
-      "Praxis"
+      "Praxis",
+      "Valiance"
     ]
   },
   "preparation_priority": [
@@ -195,11 +204,5 @@
     "Max Cleiton",
     "MrPresident BR"
   ],
-  "external_support": [
-    {
-      "leader": "bengt of worlds",
-      "account": "Blinxiie",
-      "class": "Legion Revenant"
-    }
-  ]
+  "external_support": []
 }
